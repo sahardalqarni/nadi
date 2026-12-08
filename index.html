@@ -19,7 +19,7 @@
    IDEA: لوحة ألعاب ناعمة من الصلصال (clay) — كروت باستيل منفوخة
    PICTURE: نجمة مبتسمة، دائرة موية تتعبّى بموجة، جسم أبيض عليه حلقات القياس
    COLOUR and TYPE: بنفسجي لافندر + وردي + سماوي + أصفر باستيل، أخضر للتقدّم وأصفر للتنبيه · Baloo Bhaijaan 2 للعناوين + IBM Plex Sans Arabic
-   LAYOUT: عمود واحد للجوال، شريط سفلي عائم، أزرار ٤٨ بكسل وأكثر */
+   LAYOUT: عمود واحد للجوال، شريط سفلي عائم، أزرار 48 بكسل وأكثر */
 :root{color-scheme:light dark;
 --bg:light-dark(#F4F1FC,#17142A);--bg2:light-dark(#EAE4FB,#211C3A);--card:light-dark(#FFFFFF,#231F3B);--card2:light-dark(#FBFAFF,#1F1B35);--soft:light-dark(#EEEAFB,#2E2949);
 --ink:light-dark(#2B2545,#EEEBFA);--ink2:light-dark(#5A5380,#BDB6E0);--mute:light-dark(#6E6890,#A9A3C8);--pri:light-dark(#7A69DA,#B3A8F2);--pri-ink:light-dark(#FFFFFF,#17142A);
@@ -356,13 +356,13 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 const $=s=>document.querySelector(s);
 const K='saharGym.v1';
 const ARD='٠١٢٣٤٥٦٧٨٩';
-const ar=v=>String(v).replace(/[0-9]/g,d=>ARD[d]).replace(/\./g,'٫');
+const ar=v=>String(v);
 const fmt=(n,d=1)=>n==null||n===''||isNaN(n)?'—':ar(Math.round(n*10**d)/10**d);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pday=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
-const LOC='ar-SA-u-ca-gregory-nu-arab';
+const LOC='ar-SA-u-ca-gregory-nu-latn';
 const fdate=x=>new Date(x).toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'});
 const sdate=x=>new Date(x).toLocaleDateString(LOC,{day:'numeric',month:'short'});
 const ftime=x=>new Date(x).toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'});
@@ -373,7 +373,7 @@ const H48=48*3600e3, DAYMS=864e5;
 
 /* ---------- البيانات الثابتة ---------- */
 const BM=[
-{id:'legpress',name:'جهاز ضغط الأرجل',en:'Leg Press',mu:'الأرداف والفخذ',how:'ظهرك ملصوق بالمسند ورجولك فوق في المنصة بعرض الحوض. انزلي لين الركبة ٩٠ درجة وادفعي من الكعب.',q:'leg press glute focus form'},
+{id:'legpress',name:'جهاز ضغط الأرجل',en:'Leg Press',mu:'الأرداف والفخذ',how:'ظهرك ملصوق بالمسند ورجولك فوق في المنصة بعرض الحوض. انزلي لين الركبة 90 درجة وادفعي من الكعب.',q:'leg press glute focus form'},
 {id:'latpull',name:'جهاز السحب العلوي',en:'Lat Pulldown',mu:'الظهر',how:'امسكي البار أعرض من كتوفك، صدرك لفوق، واسحبي لأعلى صدرك بالكوع مو باليد.',q:'lat pulldown proper form'},
 {id:'row',name:'جهاز السحب الأرضي',en:'Seated Row',mu:'منتصف الظهر',how:'ظهرك مستقيم، اسحبي المقبض لبطنك واضغطي لوحي الكتف لورا، ورجّعي ببطء.',q:'seated row form'},
 {id:'cable',name:'الكيبل',en:'Cable',mu:'متعدد',how:'بكرة ارتفاعها يتعدّل. غيّري المقبض حسب التمرين، وخلي الحركة بطيئة ومتحكّمة.',q:'cable machine exercises women'},
@@ -502,7 +502,7 @@ function actCard(day){const d=S.draft,done=(d?.sets||[]).length,total=dayEx(day)
  <div class="act-s"><i>💧</i><b>${fmt(wTot(k)/1000,1)}</b><small>لتر موية<br>اليوم</small></div></section>
  <section class="card actc"><div class="exh" style="align-items:center"><h3>نشاطي هالأسبوع 📈</h3><small class="mute">جولات + كلاسات</small></div>
  <svg viewBox="0 0 ${W} ${H}" class="aline"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F27BA0" stop-opacity=".35"/><stop offset="1" stop-color="#F27BA0" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${T+(H-T-B)*f}" y2="${T+(H-T-B)*f}" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('')}<path d="${area}" fill="url(#ag)"/><path class="aln" d="${ln}" fill="none" stroke="#E2648F" stroke-width="3" stroke-linecap="round"/>${pts.map((q,i)=>`${q.n&&q.n===best||!i?`<circle cx="${X(i)}" cy="${Y(q.n)}" r="5" fill="#E2648F" stroke="#fff" stroke-width="2"/>`:''}<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)"${!i?' font-weight="700"':''}>${q.l}</text>${q.n?`<text x="${X(i)}" y="${Y(q.n)-9}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${ar(q.n)}</text>`:''}`).join('')}</svg>
- <p class="mute" style="margin:4px 0 0;font-size:13px">${best?'كل نقطة = جولات التمرين، والكلاس محسوب ٣ 🌸':'أول جولة تسجلينها بتطلع هنا 🌱'}</p></section>`}
+ <p class="mute" style="margin:4px 0 0;font-size:13px">${best?'كل نقطة = جولات التمرين، والكلاس محسوب 3 🌸':'أول جولة تسجلينها بتطلع هنا 🌱'}</p></section>`}
 const CHEER=['يلا بيبو! 💪','أنتِ قدها 🔥','كفو عليك 💜','ولا أحلى! ✨','جسمك يشكرك 🌸','استمري يا بيبو 🚀','فخورة فيك 🥹💜','نار عليك 🔥🔥','خطوة خطوة 🎯','بيبو مو طبيعية 😍'];
 const BURST=['💜','✨','💪','🌸','⭐️','💖','🔥'];
 function cheer(em,el){const ills=[...document.querySelectorAll('#main .ill, .splash .ill')].filter(x=>{const b=x.getBoundingClientRect();return b.bottom>40&&b.top<innerHeight-80&&b.width});const t=el||ills[0];if(!t)return;
@@ -543,7 +543,7 @@ function badges(){const done=S.sessions.length,pastCls=S.classes.filter(c=>new D
  const anyPR=(()=>{const best={};let pr=false;sorted().forEach(s=>{const m={};s.sets.forEach(x=>{m[x.ex]=Math.max(m[x.ex]||0,x.w)});Object.entries(m).forEach(([k,w])=>{if(best[k]!=null&&w>best[k])pr=true;best[k]=Math.max(best[k]||0,w)})});return pr})();
  const wDays=Object.keys(S.wml).filter(k=>wTot(k)>=goalOf(k)*1000).sort();
  let run=0,best=0,prev=null;wDays.forEach(k=>{const d=pday(k);run=prev&&(d-prev)/DAYMS<1.5?run+1:1;best=Math.max(best,run);prev=d});
- return[['🎉','أول تمرين',done>=1],['🏅','١٠ تمارين',done>=10],['🥇','٢٥ تمرين',done>=25],['💎','٥٠ تمرين',done>=50],['🧘‍♀️','أول كلاس',pastCls>=1],['🎀','١٠ كلاسات',pastCls>=10],['👑','أسبوع كامل (٣ أيام)',fullWeek],['📈','أول زيادة وزن',anyPR],['📏','أول قياس',S.measurements.length>=1],['💧','كمّلتي دائرة الموية',wDays.length>=1],['🌊','موية ٧ أيام ورا بعض',best>=7]]}
+ return[['🎉','أول تمرين',done>=1],['🏅','10 تمارين',done>=10],['🥇','25 تمرين',done>=25],['💎','50 تمرين',done>=50],['🧘‍♀️','أول كلاس',pastCls>=1],['🎀','10 كلاسات',pastCls>=10],['👑','أسبوع كامل (3 أيام)',fullWeek],['📈','أول زيادة وزن',anyPR],['📏','أول قياس',S.measurements.length>=1],['💧','كمّلتي دائرة الموية',wDays.length>=1],['🌊','موية 7 أيام ورا بعض',best>=7]]}
 const weekCount=()=>{const ws=weekStart(dkey());return S.sessions.filter(s=>new Date(s.date)>=ws).length};
 const wavePath=()=>{let d='M-160 0';for(let i=0;i<14;i++)d+=` q20 ${i%2?7:-7} 40 0`;return d+' V260 H-160Z'};
 function waterRing(home){const k=dkey(),ml=wTot(k),g=goalOf(k)*1000,left=Math.max(0,g-ml),p=Math.min(1,ml/g),pp=Math.min(1,UI.wPrev??0);
@@ -557,7 +557,7 @@ function waterRing(home){const k=dkey(),ml=wTot(k),g=goalOf(k)*1000,left=Math.ma
  <g clip-path="url(#wcl)"><g class="wlev" style="transform:translateY(${lvl(pp)}px)" data-y="${lvl(p)}"><path class="wv1" d="${wavePath()}" fill="#7FD6E2" opacity=".6"/><path class="wv2" d="${wavePath()}" fill="#B5EEF2" opacity=".45"/></g></g>
  <g class="knob" style="transform:rotate(${360*pp}deg);opacity:${p>0?1:0}" data-r="${360*p}"><circle cx="120" cy="20" r="13" fill="var(--card)" stroke="#3FB5C9" stroke-width="4"/></g>
  </svg><div class="ringc">${p>=1?'<span class="dropi">🎉</span><b>كمّلتيها!</b><span>شاطرة يا بيبو 💜</span>':`<span class="dropi">💧</span><b>${wq(left)}</b><span>باقي عشان تكمّلين الدائرة</span>`}</div></div>
- <div class="wq3"><button class="wt" data-act="wq" data-ml="250"><i>🥛</i><b>كوب</b><small>٢٥٠ مل</small></button><button class="wt" data-act="wq" data-ml="330"><i>🥤</i><b>علبة</b><small>٣٣٠ مل</small></button><button class="wt" data-act="wq" data-ml="500"><i>🍶</i><b>قارورة</b><small>٥٠٠ مل</small></button></div></section>`}
+ <div class="wq3"><button class="wt" data-act="wq" data-ml="250"><i>🥛</i><b>كوب</b><small>250 مل</small></button><button class="wt" data-act="wq" data-ml="330"><i>🥤</i><b>علبة</b><small>330 مل</small></button><button class="wt" data-act="wq" data-ml="500"><i>🍶</i><b>قارورة</b><small>500 مل</small></button></div></section>`}
 function miniRing(){const k=dkey(),p=Math.min(1,wTot(k)/(goalOf(k)*1000)),pp=Math.min(1,UI.wPrev??0),R=42,C=2*Math.PI*R,lvl=x=>84-66*x;
  return `<svg viewBox="0 0 100 100" class="wring mini" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE7EF"/><stop offset="1" stop-color="#3FB5C9"/></linearGradient><clipPath id="wcl2"><circle cx="50" cy="50" r="33"/></clipPath></defs>
  <circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--card)" stroke-width="9"/><circle class="warc" cx="50" cy="50" r="${R}" fill="none" stroke="url(#wg2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" data-o="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 50 50)"/>
@@ -569,7 +569,7 @@ function dash(day){const A=weekAch(),d=S.draft,L=hrList().at(-1),wc=weekCount(),
  return `<div class="anim-in"><section class="hero"><div><h2>${greetTxt()}</h2><p>${esc(qDay())}</p>${(()=>{const cv=!(S.draft?.sets?.length)&&clsCover(day);return cv?`<a class="btn go" href="#classes">يومك كلاس ✨ 🧘‍♀️</a>`:`<button class="btn go" data-act="goex">ابدئي تمرين اليوم ▶</button>`})()}</div><div class="hero-i">${ILL('curl')}</div></section>${songCard()}${actCard(day)}
  <div class="tiles">
   <button class="tile t-lav" data-act="goex"><i>🏋️‍♀️</i><span>تمرين اليوم</span><b>${clsCover(day)&&!done?'كلاس ✨':DS[day]}</b><small>${done?`${ar(done)} من ${ar(total)} جولة`:esc(DAYS[day].n)}</small><span class="tbar"><span style="width:${total?Math.min(100,done/total*100):0}%"></span></span></button>
-  <button class="tile t-pink" data-act="gohr"><i class="hb">💗</i><span>النبض</span><b class="cnt" data-to="${L?.avg??''}">${L?.avg!=null?'٠':'—'}</b><small>${L?'نبضة/د · '+esc(L.label||''):'أضيفي قراءة ✍️'}</small></button>
+  <button class="tile t-pink" data-act="gohr"><i class="hb">💗</i><span>النبض</span><b class="cnt" data-to="${L?.avg??''}">${L?.avg!=null?'0':'—'}</b><small>${L?'نبضة/د · '+esc(L.label||''):'أضيفي قراءة ✍️'}</small></button>
   <div class="tile t-sky" data-act="gowater" role="link" tabindex="0">${miniRing()}<span>الموية 💧</span><b>${fmt(ml/1000,2)} ل</b><small>${left?'باقي '+wq(left):'كمّلتي الهدف 🎉'}</small><button class="btn sm wplus" data-act="wq" data-ml="250">+ كوب 🥛</button></div>
   <button class="tile t-yel ach" data-act="achv"><i class="spin">🏆</i><span>إنجازاتي هالأسبوع</span><ul><li>🏋️‍♀️ <b>${ar(A.gym)}</b> ${A.gym===1?'يوم':'أيام'} نادي</li><li>🧘‍♀️ <b>${ar(A.cls)}</b> كلاس</li><li>💧 <b>${ar(A.wat)}</b> ${A.wat===1?'يوم':'أيام'} موية كاملة</li>${A.prs?`<li>📈 <b>${ar(A.prs)}</b> زيادة وزن</li>`:''}</ul><small class="achm">${A.msg}</small></button>
  </div>
@@ -821,9 +821,9 @@ const hrList=()=>S.hr.slice().sort((a,b)=>a.date<b.date?-1:1);
 function heartCard(){const hs=hrList(),L=hs.at(-1),miss=sorted().filter(s=>!S.hr.some(h=>h.sid===s.id)).at(-1),bpm=L?.avg||70;
  return `<section class="card hrcard" id="hrcard"><div class="exh"><h3>النبض</h3><button class="btn sm pri" data-act="hrnew">+ قراءة</button></div>
  <div class="hrtop"><div class="hbeat" style="--b:${(60/Math.max(40,Math.min(200,bpm))).toFixed(3)}s"><span class="ring"></span><span class="ring r2"></span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.8-7.5-10.8A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.9C19.5 16.2 12 21 12 21z"/></svg></div>
- <div><b class="cnt big2" data-to="${L?.avg??''}">${L?.avg!=null?'٠':'—'}</b><span class="mute"> نبضة/د</span><p class="mute">${L?`${esc(L.label||'آخر قراءة')} · ${fdate(L.date)}`:'أضيفي أول قراءة من ساعتك'}</p></div></div>
+ <div><b class="cnt big2" data-to="${L?.avg??''}">${L?.avg!=null?'0':'—'}</b><span class="mute"> نبضة/د</span><p class="mute">${L?`${esc(L.label||'آخر قراءة')} · ${fdate(L.date)}`:'أضيفي أول قراءة من ساعتك'}</p></div></div>
  ${miss&&Date.now()-new Date(miss.date)<7*DAYMS?banner('info',`تمرين ${DS[miss.day]} (${fdate(miss.date)}) بدون أرقام نبض.`,`<button class="btn sm" data-act="hrfor" data-sid="${miss.id}">أضيفيها</button>`):''}
- <div class="stats" style="margin-top:12px">${Object.entries(HM).map(([k,[n]])=>`<button class="${UI.hm===k?'on':''}" data-act="hrm" data-k="${k}"><span>${n}</span><b class="cnt" data-to="${L?.[k]??''}">${L?.[k]!=null?'٠':'—'}</b></button>`).join('')}</div>
+ <div class="stats" style="margin-top:12px">${Object.entries(HM).map(([k,[n]])=>`<button class="${UI.hm===k?'on':''}" data-act="hrm" data-k="${k}"><span>${n}</span><b class="cnt" data-to="${L?.[k]??''}">${L?.[k]!=null?'0':'—'}</b></button>`).join('')}</div>
  <p class="mute" style="margin-top:10px">${HM[UI.hm][0]} مع الوقت · اضغطي على الخط تشوفين القراءة</p><div class="fig" style="height:180px"><svg id="hrc"></svg></div>
  ${hs.length?`<details><summary>كل القراءات (${ar(hs.length)})</summary>${hs.slice().reverse().slice(0,30).map(h=>`<div class="li"><div class="grow"><b>${esc(h.label||'قراءة')}</b><p class="mute">${fdate(h.date)} · ${ftime(h.date)}</p><p>متوسط ${fmt(h.avg,0)} · أعلى ${fmt(h.max,0)} · ${fmt(h.kcal,0)} سعرة</p></div><button class="btn sm" data-act="hredit" data-id="${h.id}">تعديل</button></div>`).join('')}</details>`:''}</section>`}
 function countUp(){const els=document.querySelectorAll('.cnt[data-to]');const t0=performance.now(),D=900;
@@ -841,11 +841,11 @@ function vWater(){const k=dkey(),ml=wTot(k),g=goalOf(k),L=ml/1000,p=Math.min(1,L
  <section class="card"><h3>كمية ثانية؟ ✍️</h3>
  <div class="wadd"><input class="inp" id="wN" inputmode="decimal" placeholder="الرقم" aria-label="الكمية"><div class="seg" style="margin:0;grid-template-columns:repeat(3,minmax(0,1fr))"><button class="${UI.wu==='cup'?'on':''}" data-act="wu" data-k="cup">كوب</button><button class="${UI.wu==='l'?'on':''}" data-act="wu" data-k="l">لتر</button><button class="${UI.wu==='ml'?'on':''}" data-act="wu" data-k="ml">مل</button></div></div>
  <button class="btn pri big" data-act="wadd" style="margin-top:8px">أضيفي</button>
- <p class="mute" style="margin-top:6px">الكوب = ٢٥٠ مل. مثلاً: ٢ كوب، أو ٠٫٥ لتر، أو ٣٣٠ مل.</p>
- <div class="row" style="margin-top:8px"><button class="btn sm grow" data-act="wq" data-ml="250">+١ كوب</button><button class="btn sm grow" data-act="wq" data-ml="330">+٣٣٠ مل</button><button class="btn sm grow" data-act="wq" data-ml="500">+½ لتر</button><button class="btn sm grow" data-act="wq" data-ml="1000">+١ لتر</button></div>
+ <p class="mute" style="margin-top:6px">الكوب = 250 مل. مثلاً: 2 كوب، أو 0.5 لتر، أو 330 مل.</p>
+ <div class="row" style="margin-top:8px"><button class="btn sm grow" data-act="wq" data-ml="250">+1 كوب</button><button class="btn sm grow" data-act="wq" data-ml="330">+330 مل</button><button class="btn sm grow" data-act="wq" data-ml="500">+½ لتر</button><button class="btn sm grow" data-act="wq" data-ml="1000">+1 لتر</button></div>
  ${log.length?`<h3 style="margin-top:16px">سجل اليوم</h3>${log.map((x,i)=>({...x,i})).reverse().map(x=>`<div class="li" style="align-items:center"><span>${ftime(x.t)}</span><b>${wq(x.ml)}</b><button class="btn sm ghost" data-act="wdel" data-i="${x.i}" aria-label="حذف">✕</button></div>`).join('')}`:''}</section>
- <section class="card"><label class="tog"><span>اليوم يوم نادي (الهدف ٢٫٥ لتر)</span><input type="checkbox" data-act="gymday" ${isGym(k)?'checked':''}></label></section>
- <section class="card"><h3>آخر ٧ أيام</h3>${wk}</section>
+ <section class="card"><label class="tog"><span>اليوم يوم نادي (الهدف 2.5 لتر)</span><input type="checkbox" data-act="gymday" ${isGym(k)?'checked':''}></label></section>
+ <section class="card"><h3>آخر 7 أيام</h3>${wk}</section>
  <section class="card"><h3>تذكير الموية</h3>
  <label class="tog"><span>ذكّريني أشرب</span><input type="checkbox" data-act="wrem" ${S.settings.wRem?'checked':''}></label>
  ${S.settings.wRem?`${wrow('wEvery','كل','ساعة',1,4,v=>ar(v))}${wrow('wFrom','من الساعة','',6,14,hh)}${wrow('wTo','لين الساعة','',16,24,hh)}
@@ -854,7 +854,7 @@ function vWater(){const k=dkey(),ml=wTot(k),g=goalOf(k),L=ml/1000,p=Math.min(1,L
 const hh=v=>{const h=v%24,ap=h<12?'ص':'م',x=h%12||12;return ar(x)+' '+ap};
 function wrow(k,lab,unit,min,max,disp){const v=S.settings[k];return `<div class="set-r"><span>${lab}</span><div class="step"><button data-act="ws" data-k="${k}" data-d="1" data-min="${min}" data-max="${max}" aria-label="زيادة">+</button><output>${disp(v)}${unit?`<small>${unit}</small>`:''}</output><button data-act="ws" data-k="${k}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="نقص">−</button></div></div>`}
 function notifUI(){
- if(!('Notification' in window))return `<p class="mute">إشعارات الجوال تشتغل لما تكون الأداة مضافة للشاشة الرئيسية من سفاري (آيفون iOS ١٦٫٤ وأحدث). الحين التذكير يطلع داخل الأداة.</p>`;
+ if(!('Notification' in window))return `<p class="mute">إشعارات الجوال تشتغل لما تكون الأداة مضافة للشاشة الرئيسية من سفاري (آيفون iOS 16.4 وأحدث). الحين التذكير يطلع داخل الأداة.</p>`;
  const pm=Notification.permission;
  if(pm==='granted')return `<div class="row"><span class="chip ok">✓ الإشعارات مفعّلة</span><button class="btn sm" data-act="wtest">جرّبي إشعار</button></div><p class="mute" style="margin-top:6px">الإشعار يطلع والأداة مفتوحة أو شغالة بالخلفية. لو سكّرتيها تماماً من قائمة التطبيقات، الآيفون ما يسمح لها ترسل.</p>`;
  if(pm==='denied')return `<p class="mute">الإشعارات مقفلة. فعّليها من: الإعدادات ← الإشعارات ← ناديي.</p>`;
