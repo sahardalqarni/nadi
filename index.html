@@ -78,6 +78,7 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .finish{margin-top:16px}
 .restbar{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;max-width:608px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pri);color:var(--pri-ink);border-radius:18px;padding:10px 16px;box-shadow:0 6px 24px #0003}
 .restbar[hidden]{display:none}
+.greet{margin:6px 0 4px;font-size:20px;font-weight:700}.greet span{display:block;font-size:15px;font-weight:500;color:var(--mute)}
 .wban{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:8;max-width:608px;margin:auto;background:#3F8FA8;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 8px 28px #0004;animation:drop .4s ease-out}
 .wban[hidden]{display:none}.wban p{margin:0 0 8px;font-weight:600;font-size:17px}.wban .btn{background:#fff3;color:#fff;border:0}
 @keyframes drop{from{transform:translateY(-20px);opacity:0}}
@@ -298,9 +299,10 @@ function measureDue(){const l=lastMeasure();if(!l)return true;return (Date.now()
 function relT(x){const d=Math.round((new Date(x)-Date.now())/3600e3);if(Math.abs(d)<24)return d>=0?'بعد '+ar(Math.max(d,1))+' ساعة':'قبل '+ar(Math.abs(d))+' ساعة';const dd=Math.round(d/24);return dd>0?'بعد '+ar(dd)+(dd===1?' يوم':' أيام'):'قبل '+ar(-dd)+(dd===-1?' يوم':' أيام')}
 const banner=(cls,t,b='')=>`<div class="banner ${cls}"><p>${t}</p>${b}</div>`;
 
+function greet(){const h=new Date().getHours(),g=h<12?'صباح الخير يا بيبو ☀️🌸':h<17?'هلا بيبو 💪✨':'مساء الخير يا بيبو 🌙💜';const m=['يلا نتمرن 🏋️‍♀️','جسمك يستاهل 🍑','خطوة خطوة توصلين 🎯','اليوم يومك 🔥','ابدئي وبتحسين بالفرق 💫'];return `<p class="greet">${g}<span>${m[new Date().getDate()%m.length]}</span></p>`}
 function vToday(){
  const d=S.draft,day=d?d.day:(UI.day||nextDay()),nd=nextDay();
- let h='';
+ let h=greet();
  const cf=legClassNear();
  if(day==='A'&&cf)h+=banner('',`عندك كلاس أرجل «${esc(cf.name)}» ${relT(cf.at)}. الأفضل يكون بينه وبين يوم أ يومين.`,`<button class="btn sm" data-act="pick" data-day="B">العبي يوم ب بداله</button>`);
  if(measureDue())h+=banner('info',S.measurements.length?'جا وقت القياس، صار لك ١٤ يوم.':'سجّلي أول قياس عشان نتابع الفرق.','<a class="btn sm" href="#body">قيسي</a>');
@@ -320,10 +322,10 @@ function exCard(bid){
  const sg=suggest(e),c=UI.cur[e.id]||(UI.cur[e.id]={w:sg.w,r:e.r[1]});
  const done=sets.length>=e.s;
  const lastTxt=sg.last?`${fmt(topW(sg.last))} كجم<small class="mute"> × ${sg.last.sets.map(x=>ar(x.r)).join('، ')}</small>`:'—';
- const tip=sg.first?`أول مرة: الوزن المقترح تقديري. اختاري وزن تقدرين تسوين فيه ${ar(e.r[1])} صح وآخر تكرارين صعبين.`
-  :sg.up?`كمّلتي كل الجولات بأعلى تكرار مرتين ورا بعض. زيدي ${ar(stepOf(e))} كجم 💪`
-  :sg.once?'كمّلتيها مرة. لو كمّلتيها اليوم بعد، المرة الجاية نزيد الوزن.'
-  :`ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
+ const tip=sg.first?`🌱 أول مرة: الوزن المقترح تقديري. اختاري وزن تقدرين تسوين فيه ${ar(e.r[1])} صح وآخر تكرارين صعبين.`
+  :sg.up?`كمّلتي كل الجولات بأعلى تكرار مرتين ورا بعض. زيدي ${ar(stepOf(e))} كجم يا بيبو 🔥💪`
+  :sg.once?'⭐️ كمّلتيها مرة. لو كمّلتيها اليوم بعد، المرة الجاية نزيد الوزن.'
+  :`🎯 ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
  return `<article class="card ex${done?' done':''}">
  <div class="exh"><div><h3>${esc(e.n)}</h3><p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${sw?'<span class="chip warn">بديل</span>':''}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
  <div class="meta"><div><span class="mute">آخر مرة</span><b>${lastTxt}</b></div><div class="sg"><span class="mute">المقترح اليوم</span><b>${fmt(sg.w)} كجم${sg.up?' <span class="chip ok">+'+ar(stepOf(e))+'</span>':''}</b></div></div>
@@ -343,7 +345,7 @@ let restIv;
 function startRest(sec,name){UI.rest={end:Date.now()+sec*1000,name};clearInterval(restIv);paintRest();restIv=setInterval(paintRest,250)}
 function paintRest(){const b=$('#restbar');if(!UI.rest){b.hidden=true;return}
  const left=Math.ceil((UI.rest.end-Date.now())/1000);
- if(left<=0){UI.rest=null;clearInterval(restIv);b.hidden=true;beep(880,.25);say("Next set. Let's go");toast('خلصت الراحة، يلا الجولة الجاية');return}
+ if(left<=0){UI.rest=null;clearInterval(restIv);b.hidden=true;beep(880,.25);say("Next set, Bibo. Let's go");toast('خلصت الراحة يا بيبو، يلا الجولة الجاية 🔥');return}
  b.hidden=UI.tab!=='today';b.innerHTML=`<span>راحة · ${esc(UI.rest.name)}</span><b>${ar(Math.floor(left/60))}:${ar(pad(left%60))}</b><button class="btn sm" data-act="restskip" style="background:#fff3;color:inherit;border:0">تخطّي</button>`}
 
 /* ---------- العدّاد الصوتي ---------- */
@@ -369,7 +371,7 @@ function tBuild(){const st=S.settings,ev=[],tp=st.tempo*1000;let t=0;
    if(st.beat)ev.push({t:tt+tp/4,f:hat},{t:tt+tp/2,f:kick},{t:tt+tp*3/4,f:hat});t+=tp}
   if(s<st.sets){const end=t+st.rest*1000;ev.push({t,f:()=>{T.ph='rest';T.restEnd=end;say('Nice work. Rest '+st.rest+' seconds')}});
    ev.push({t:end-10000,f:()=>say('Ten seconds left')});[3,2,1].forEach(k=>ev.push({t:end-k*1000,f:()=>beep(660)}));t=end}
-  else ev.push({t,f:()=>{T.ph='done';say('Great job! You are done');beep(990,.3)}},{t:t+3000,f:()=>tStop()})}
+  else ev.push({t,f:()=>{T.ph='done';say('Great job Bibo! You are done');beep(990,.3)}},{t:t+3000,f:()=>tStop()})}
  return ev.sort((a,b)=>a.t-b.t)}
 const tEl=()=>performance.now()-T.t0-T.pTot-(T.paused?performance.now()-T.pAt:0);
 function tStart(){ac();say(' ');T.ev=tBuild();T.i=0;T.t0=performance.now();T.pTot=0;T.paused=false;T.on=true;clearInterval(T.iv);T.iv=setInterval(tTick,30);wake(true);render()}
@@ -515,7 +517,7 @@ function vWater(){const k=dkey(),ml=wTot(k),g=goalOf(k),L=ml/1000,p=Math.min(1,L
  return `<p class="wquote">${esc(wPhrase())}</p><section class="card" style="text-align:center"><p class="mute">هدف اليوم ${fmt(g)} لتر${isGym(k)?' (يوم نادي)':''}</p><p style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0">${fmt(L,2)} <span style="font-size:20px">لتر</span></p><p class="mute">${ar(Math.round(ml))} مل · ${fmt(ml/250,1)} كوب</p>
  <div class="wbar${p>=1?' full':''}" style="margin-top:10px"><div style="width:${p*100}%"></div></div>
  <div class="cups" style="justify-content:center">${Array.from({length:Math.max(n,c)},(_,i)=>cup(i<c)).join('')}</div>
- ${p>=1?'<p style="color:var(--ok);font-weight:600">وصلتي الهدف 👏</p>':`<p class="mute">باقي ${fmt(g-L,2)} لتر</p>`}</section>
+ ${p>=1?'<p style="color:var(--ok);font-weight:600">وصلتي الهدف يا بيبو! 🎉💧👏</p>':`<p class="mute">باقي ${fmt(g-L,2)} لتر</p>`}</section>
  <section class="card"><h3>أضيفي اللي شربتيه</h3>
  <div class="wadd"><input class="inp" id="wN" inputmode="decimal" placeholder="الرقم" aria-label="الكمية"><div class="seg" style="margin:0;grid-template-columns:repeat(3,minmax(0,1fr))"><button class="${UI.wu==='cup'?'on':''}" data-act="wu" data-k="cup">كوب</button><button class="${UI.wu==='l'?'on':''}" data-act="wu" data-k="l">لتر</button><button class="${UI.wu==='ml'?'on':''}" data-act="wu" data-k="ml">مل</button></div></div>
  <button class="btn pri big" data-act="wadd" style="margin-top:8px">أضيفي</button>
@@ -537,12 +539,13 @@ function notifUI(){
  if(pm==='granted')return `<div class="row"><span class="chip ok">✓ الإشعارات مفعّلة</span><button class="btn sm" data-act="wtest">جرّبي إشعار</button></div><p class="mute" style="margin-top:6px">الإشعار يطلع والأداة مفتوحة أو شغالة بالخلفية. لو سكّرتيها تماماً من قائمة التطبيقات، الآيفون ما يسمح لها ترسل.</p>`;
  if(pm==='denied')return `<p class="mute">الإشعارات مقفلة. فعّليها من: الإعدادات ← الإشعارات ← ناديي.</p>`;
  return `<button class="btn pri big" data-act="wperm">فعّلي إشعارات الموية</button>`}
-const WMSG=['العضل يبني نفسه بالموية، كوب الحين 💧','كوب الحين = طاقة أحلى في الجولة الجاية','بشرتك بتشكرك على هالكوب 🌿','الأرداف تكبر بالتمرين… والموية تساعدها 😉','لا تنتظرين العطش، العطش يعني تأخرتي','كوب صغير الحين أسهل من لتر آخر الليل','الموية تخفف شد العضلات بعد التمرين، يلا كوب','التعب والصداع أحياناً مجرد عطش، جربي كوب','كل كوب خطوة لجسم أقوى ومتناسق','يلا يا بطلة، كوب موية وكمّلي يومك','جسمك يشتغل عشانك، عطيه موية','قرّبتي من هدفك، كوب كمان 💙','دقيقة لنفسك: كوب موية ونفس عميق','الموية سر الطاقة اللي تدورينها','أنتي قدّها، والكوب أسهل شي اليوم'];
+const WMSG=['بيبو، العضل يبني نفسه بالموية… كوب الحين 💧💪','كوب الحين = طاقة أحلى في الجولة الجاية يا بيبو ⚡️🏋️‍♀️','بشرتك بتشكرك يا بيبو، اشربي كوب ✨🌿','الأرداف تكبر بالتمرين… والموية تساعدها 🍑💧','بيبو لا تنتظرين العطش! العطش يعني تأخرتي ⏰💦','كوب صغير الحين أسهل من لتر آخر الليل 🥤😉','يا بيبو، الموية تخفف شد العضلات بعد التمرين 🧘‍♀️💙','التعب والصداع أحياناً مجرد عطش… جربي كوب يا بيبو 🤍💧','كل كوب خطوة لجسم أقوى ومتناسق 🌸💪','يلا بيبو، كوب موية وكمّلي يومك بنشاط 🚀💧','جسمك يشتغل عشانك يا بيبو، عطيه موية 💦🥰','قرّبتي من هدفك يا بيبو، كوب كمان! 🎯💙','دقيقة لنفسك: كوب موية ونفس عميق 🌊😌','الموية سر الطاقة اللي تدورينها يا بيبو 🔋✨','بيبو قدّها! والكوب أسهل شي تسوينه الحين 💁‍♀️💧','ترطيب = مزاج أحلى 😍🫧 يلا يا بيبو','شوي شوي يا بيبو، كوب ورا كوب توصلين 🐢💧🏁','الموية تلمّع عيونك وبشرتك ✨👀 اشربي يا بيبو'];
 const wPhrase=()=>WMSG[Math.floor(Math.random()*WMSG.length)];
 function wDue(){const st=S.settings,k=dkey();if(!st.wRem)return false;const d=new Date(),h=d.getHours()+d.getMinutes()/60;if(h<st.wFrom||h>=st.wTo)return false;if(wTot(k)/1000>=goalOf(k))return false;
  const a=S.wml[k]||[],last=a.length?a.at(-1).t:0,start=new Date().setHours(st.wFrom,0,0,0)-st.wEvery*3600e3;return Date.now()-Math.max(last,st.wLastRem||0,start)>=st.wEvery*3600e3}
-async function notify(body){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag:'water',renotify:true,icon:$('#ati').href};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.showNotification('وقت الموية 💧',o);else new Notification('وقت الموية 💧',o)}catch(e){}}
-function wBan(m){const b=$('#wban');b.innerHTML=`<p>💧 ${esc(m)}</p><div class="row"><button class="btn sm" data-act="wbcup">+ كوب</button><button class="btn sm ghost" data-act="wbx">بعدين</button></div>`;b.hidden=false}
+async function notify(body){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag:'water',renotify:true,icon:$('#ati').href};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.showNotification('بيبو، وقت الموية 💧🥤',o);else new Notification('بيبو، وقت الموية 💧🥤',o)}catch(e){}}
+function wBan(m){const b=$('#wban');b.innerHTML=`<p>${esc(m)}</p><div class="row"><button class="btn sm" data-act="wbcup">+ كوب</button><button class="btn sm ghost" data-act="wbx">بعدين</button></div>`;b.hidden=false;clearTimeout(wbT);wbT=setTimeout(()=>{b.hidden=true},30000)}
+let wbT;
 function wCheck(){if(!wDue())return;S.settings.wLastRem=Date.now();save();const m=wPhrase();notify(m);wBan(m)}
 
 const wq=ml=>ml<1000?ar(Math.round(ml))+' مل':fmt(ml/1000,2)+' لتر';
@@ -582,7 +585,7 @@ const A={
  pick(b){const d=b.dataset.day;if(S.draft&&S.draft.sets.length&&S.draft.day!==d){ask('عندك جولات مسجّلة لليوم. تبين تحذفينها وتبدلين اليوم؟','احذفي وبدّلي',()=>{S.draft=null;UI.day=d;save();render()});return}S.draft=null;UI.day=d;save();render()},
  st(b){const e=exOf(b.dataset.ex),c=UI.cur[b.dataset.ex],d=+b.dataset.d;if(b.dataset.f==='w')c.w=Math.max(0,Math.round((c.w+d*stepOf(e))*10)/10);else c.r=Math.max(1,Math.min(50,c.r+d));render()},
  log(b){const id=b.dataset.ex,base=b.dataset.base,e=exOf(id,base),c=UI.cur[id],dr=ensureDraft();dr.sets.push({ex:id,base,w:c.w,r:c.r});S.gymDays[dkey()]=true;save();
-  const n=dr.sets.filter(x=>x.base===base).length;if(n<e.s){ac();startRest(e.rest,e.n)}else{UI.rest=null;paintRest();toast('خلّصتي '+e.n+' 👏')}render()},
+  const n=dr.sets.filter(x=>x.base===base).length;if(n<e.s){ac();startRest(e.rest,e.n)}else{UI.rest=null;paintRest();toast('برافو بيبو! خلّصتي '+e.n+' 🎉💪')}render()},
  delset(b){ask('تحذفين هالجولة؟','احذفي',()=>{S.draft.sets.splice(+b.dataset.i,1);save();render()})},
  swap(b){const dr=ensureDraft(),base=b.dataset.base;if(dr.swaps[base])delete dr.swaps[base];else dr.swaps[base]=exOf(base).alt;save();render()},
  totimer(b){const e=exOf(b.dataset.ex,b.dataset.base),st=S.settings;st.reps=e.r[1];st.sets=e.s;st.rest=Math.min(120,Math.max(60,e.rest));st.from=e.n;save();location.hash='timer'},
@@ -593,7 +596,7 @@ const A={
  restskip(){UI.rest=null;clearInterval(restIv);paintRest()},
  hrsave(b){const dv=$('#hD').value,o={label:$('#hL').value.trim(),date:new Date(dv||Date.now()).toISOString(),avg:toNum($('#hA').value),max:toNum($('#hM').value),kcal:toNum($('#hK').value)};
   if(o.avg==null&&o.max==null&&o.kcal==null){toast('اكتبي رقم واحد على الأقل');return}
-  const id=b.dataset.id;if(id)Object.assign(S.hr.find(x=>x.id===id),o);else{o.id=uid();if(b.dataset.sid)o.sid=b.dataset.sid;S.hr.push(o)}save();closeSheet();toast('انحفظت');render()},
+  const id=b.dataset.id;if(id)Object.assign(S.hr.find(x=>x.id===id),o);else{o.id=uid();if(b.dataset.sid)o.sid=b.dataset.sid;S.hr.push(o)}save();closeSheet();toast('انحفظت 💓');render()},
  hrdel(b){S.hr=S.hr.filter(x=>x.id!==b.dataset.id);save();closeSheet();render()},
  hredit(b){hrForm(b.dataset.id)},hrnew(){hrForm(null)},hrm(b){UI.hm=b.dataset.k;const y=scrollY;render();scrollTo(0,y)},hlab(b){$('#hL').value=b.dataset.v},
  hrfor(b){const x=S.sessions.find(y=>y.id===b.dataset.sid);if(x)hrForm(null,{sid:x.id,label:'يوم '+DL[x.day],date:x.date})},
@@ -607,21 +610,21 @@ const A={
   const m={id:uid(),date:$('#mdate').value||dkey(),v,kg:toNum($('#mkg').value)};
   const f=await shrink($('#mpf').files[0]),sd=await shrink($('#mps').files[0]);
   if(f||sd){if(setPh(m.id,{front:f,side:sd}))m.ph=true}
-  S.measurements.push(m);UI.mForm=false;save();toast('انحفظ القياس');render()},
+  S.measurements.push(m);UI.mForm=false;save();toast('انحفظ القياس يا بيبو 📏✨');render()},
  mdel(b){ask('تحذفين هذا القياس؟','احذفي',()=>{S.measurements=S.measurements.filter(m=>m.id!==b.dataset.id);setPh(b.dataset.id,null);save();render()})},
  ctype(b){UI.ctype=b.dataset.k;render()},
  cadd(){const n=$('#cname').value.trim();if(!n){toast('اكتبي اسم الكلاس');return}const d=$('#cdesc').value.trim();const tpl=$('#ckeep').checked?saveTpl(n,d):null;const at=$('#cat').value||nowLocal();UI.cday=at.slice(0,10);const c=addClass({name:n,desc:d,at,tpl});toast(c.status==='تعارض'?'انضاف، وفيه تنبيه تعارض':'انضاف الكلاس');render()},
  cdel(b){S.classes=S.classes.filter(c=>c.id!==b.dataset.id);save();render()},
  wrem(b){S.settings.wRem=b.checked;save();render()},
  ws(b){const k=b.dataset.k;S.settings[k]=Math.max(+b.dataset.min,Math.min(+b.dataset.max,S.settings[k]+ +b.dataset.d));if(S.settings.wTo-S.settings.wFrom<2)S.settings.wTo=S.settings.wFrom+2;save();render()},
- async wperm(){try{const r=await Notification.requestPermission();if(r==='granted'){notify('تمام! بذكّرك بالموية بجمل حلوة 💙');toast('انفعلت الإشعارات')}}catch(e){toast('ما قدرت أفعّلها هنا')}render()},
+ async wperm(){try{const r=await Notification.requestPermission();if(r==='granted'){notify('تمام يا بيبو! بذكّرك بالموية بجمل حلوة 💙🥰');toast('انفعلت الإشعارات')}}catch(e){toast('ما قدرت أفعّلها هنا')}render()},
  wtest(){notify(wPhrase());toast('أرسلت إشعار تجربة')},
  wbcup(){$('#wban').hidden=true;addW(250)},wbx(){$('#wban').hidden=true},
  wu(b){UI.wu=b.dataset.k;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
  wadd(){const n=toNum($('#wN').value);if(!n||n<=0){toast('اكتبي رقم');return}const ml=Math.round(UI.wu==='l'?n*1000:UI.wu==='ml'?n:n*250);if(ml>5000){toast('الرقم كبير، تأكدي منه');return}addW(ml)},
  wq(b){addW(+b.dataset.ml)},wdel(b){const a=S.wml[dkey()];if(a){a.splice(+b.dataset.i,1);save();render()}},
  cpick(){openSheet(`<h3>أضيفي كلاس لليوم</h3>${S.classTpl.length?S.classTpl.map(t=>`<button class="btn big" style="margin-block:4px" data-act="ctoday" data-id="${t.id}">${esc(t.name)}</button>`).join(''):'<p class="mute">ما عندك كلاسات محفوظة للحين.</p>'}<div class="row" style="margin-top:10px"><a class="btn grow" href="#classes">+ كلاس جديد</a><button class="btn" data-act="close">إغلاق</button></div>`)},
- ctoday(b){const t=S.classTpl.find(x=>x.id===b.dataset.id);if(!t)return;const tm=$('#ttime')?.value,at=UI.tab==='classes'&&tm?(UI.cday||dkey())+'T'+tm:nowLocal();const c=addClass({name:t.name,desc:t.desc,tpl:t.id,at});closeSheet();toast(c.status==='تعارض'?'انضاف، وفيه تنبيه':'انضاف «'+t.name+'»');render()},
+ ctoday(b){const t=S.classTpl.find(x=>x.id===b.dataset.id);if(!t)return;const tm=$('#ttime')?.value,at=UI.tab==='classes'&&tm?(UI.cday||dkey())+'T'+tm:nowLocal();const c=addClass({name:t.name,desc:t.desc,tpl:t.id,at});closeSheet();toast(c.status==='تعارض'?'انضاف، وفيه تنبيه':'انضاف «'+t.name+'» 🧘‍♀️');render()},
  cday(b){UI.cday=b.dataset.k;render()},cweek(b){const d=pday(UI.cday||dkey());d.setDate(d.getDate()+ +b.dataset.d);UI.cday=dkey(d);render()},
  tdel(b){ask('تحذفين هذا الكلاس من المحفوظة؟','احذفي',()=>{S.classTpl=S.classTpl.filter(x=>x.id!==b.dataset.id);save();render()})},
  conly(){const n=$('#cname').value.trim();if(!n){toast('اكتبي اسم الكلاس');return}saveTpl(n,$('#cdesc').value.trim());toast('انحفظ في كلاساتك');render()},
