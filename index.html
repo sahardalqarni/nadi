@@ -259,6 +259,13 @@ main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .nav a{font-size:12.5px}
 input[type=search]{-webkit-appearance:none;appearance:none}
 .mc[hidden]{display:none}
+.ach{gap:2px}.ach ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:1px;font-size:14px;color:var(--ink)}.ach li b{font-size:16px}
+.achm{display:block;margin-top:4px;font-weight:600}
+.spin{animation:wig 2.4s ease-in-out infinite}@keyframes wig{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-12deg)}90%{transform:rotate(12deg)}}
+.bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.bdg div{display:grid;justify-items:center;gap:2px;text-align:center;padding:12px 4px;border-radius:20px;background:var(--soft);opacity:.55;font-size:13px}
+.bdg div.on{opacity:1;background:linear-gradient(180deg,var(--yel),var(--pink));box-shadow:var(--sh)}
+.bdg i{font-style:normal;font-size:30px}
 </style>
 </head>
 <body>
@@ -388,6 +395,22 @@ const qIdx=()=>Math.floor((pday(dkey())-new Date(2026,0,1))/DAYMS);
 const qDay=()=>QUOTES[((qIdx()%QUOTES.length)+QUOTES.length)%QUOTES.length];
 const mascot=(c='')=>`<svg class="masc ${c}" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset="1" stop-color="#F6B652"/></linearGradient></defs><path d="M60 8l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 42l32-4z" fill="url(#mg)" stroke="#EAA43E" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 30q8-6 16-4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="48" cy="56" r="4.8" fill="#4A3B2A"/><circle cx="72" cy="56" r="4.8" fill="#4A3B2A"/><circle cx="49.6" cy="54.4" r="1.6" fill="#fff"/><circle cx="73.6" cy="54.4" r="1.6" fill="#fff"/><path d="M52 66q8 7 16 0" stroke="#4A3B2A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="66" rx="6" ry="3.5" fill="#F6A1B8" opacity=".75"/><ellipse cx="80" cy="66" rx="6" ry="3.5" fill="#F6A1B8" opacity=".75"/></svg>`;
 const greetTxt=()=>{const h=new Date().getHours();return h<12?'صباح الخير يا بيبو ☀️':h<17?'هلا بيبو 👋💜':'مساء الخير يا بيبو 🌙'};
+function exMax(before,after){const m={};S.sessions.forEach(s=>{const t=new Date(s.date);if((before&&t>=before)||(after&&t<after))return;s.sets.forEach(x=>{m[x.ex]=Math.max(m[x.ex]||0,x.w)})});return m}
+function prCount(from,to){const old=exMax(from,null),now={};S.sessions.forEach(s=>{const t=new Date(s.date);if(t<from||(to&&t>=to))return;s.sets.forEach(x=>{now[x.ex]=Math.max(now[x.ex]||0,x.w)})});return Object.keys(now).filter(k=>old[k]!=null&&now[k]>old[k]).length}
+function waterDaysIn(from,n){let c=0;for(let i=0;i<n;i++){const d=new Date(from);d.setDate(d.getDate()+i);if(d>new Date())break;const k=dkey(d);if(wTot(k)>=goalOf(k)*1000)c++}return c}
+function weekAch(){const ws=weekStart(dkey()),now=Date.now();
+ const gym=new Set(S.sessions.filter(s=>new Date(s.date)>=ws).map(s=>dkey(new Date(s.date)))).size;
+ const cls=S.classes.filter(c=>{const t=new Date(c.at);return t>=ws&&t<=now}).length;
+ const wat=waterDaysIn(ws,7),prs=prCount(ws,null),tot=gym+cls;
+ const msg=tot===0?'الأسبوع بأوله، أول خطوة أحلى خطوة 🌱':tot>=4||gym>=3?'أسبوع ناري يا بيبو 🔥👑':tot>=2?'ماشية صح! كمّلي 💪✨':'بداية حلوة، يلا الثانية 🌸';
+ return{gym,cls,wat,prs,msg}}
+function badges(){const done=S.sessions.length,pastCls=S.classes.filter(c=>new Date(c.at)<=Date.now()).length;
+ const weeks={};S.sessions.forEach(s=>{const k=dkey(weekStart(dkey(new Date(s.date))));(weeks[k]=weeks[k]||new Set()).add(dkey(new Date(s.date)))});
+ const fullWeek=Object.values(weeks).some(w=>w.size>=3);
+ const anyPR=(()=>{const best={};let pr=false;sorted().forEach(s=>{const m={};s.sets.forEach(x=>{m[x.ex]=Math.max(m[x.ex]||0,x.w)});Object.entries(m).forEach(([k,w])=>{if(best[k]!=null&&w>best[k])pr=true;best[k]=Math.max(best[k]||0,w)})});return pr})();
+ const wDays=Object.keys(S.wml).filter(k=>wTot(k)>=goalOf(k)*1000).sort();
+ let run=0,best=0,prev=null;wDays.forEach(k=>{const d=pday(k);run=prev&&(d-prev)/DAYMS<1.5?run+1:1;best=Math.max(best,run);prev=d});
+ return[['🎉','أول تمرين',done>=1],['🏅','١٠ تمارين',done>=10],['🥇','٢٥ تمرين',done>=25],['💎','٥٠ تمرين',done>=50],['🧘‍♀️','أول كلاس',pastCls>=1],['🎀','١٠ كلاسات',pastCls>=10],['👑','أسبوع كامل (٣ أيام)',fullWeek],['📈','أول زيادة وزن',anyPR],['📏','أول قياس',S.measurements.length>=1],['💧','كمّلتي دائرة الموية',wDays.length>=1],['🌊','موية ٧ أيام ورا بعض',best>=7]]}
 const weekCount=()=>{const ws=weekStart(dkey());return S.sessions.filter(s=>new Date(s.date)>=ws).length};
 const wavePath=()=>{let d='M-160 0';for(let i=0;i<14;i++)d+=` q20 ${i%2?7:-7} 40 0`;return d+' V260 H-160Z'};
 function waterRing(home){const k=dkey(),ml=wTot(k),g=goalOf(k)*1000,left=Math.max(0,g-ml),p=Math.min(1,ml/g),pp=Math.min(1,UI.wPrev??0);
@@ -408,14 +431,14 @@ function miniRing(){const k=dkey(),p=Math.min(1,wTot(k)/(goalOf(k)*1000)),pp=Mat
  <circle cx="50" cy="50" r="33" fill="var(--card)"/><g clip-path="url(#wcl2)"><g class="wlev" style="transform:translateY(${lvl(pp)}px)" data-y="${lvl(p)}"><g transform="scale(.42)"><path class="wv1" d="${wavePath()}" fill="#9ED2E0" opacity=".7"/><path class="wv2" d="${wavePath()}" fill="#B9ABF2" opacity=".5"/></g></g></g>
  <text x="50" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${ar(Math.round(p*100))}٪</text></svg>`}
 function animRing(){const els=document.querySelectorAll('.wring');if(!els.length)return;requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const a=el.querySelector('.warc'),l=el.querySelector('.wlev'),k=el.querySelector('.knob');a.style.strokeDashoffset=a.dataset.o;l.style.transform=`translateY(${l.dataset.y}px)`;if(k)k.style.transform=`rotate(${k.dataset.r}deg)`})));UI.wPrev=Math.min(1,wTot(dkey())/(goalOf(dkey())*1000))}
-function dash(day){const d=S.draft,L=hrList().at(-1),wc=weekCount(),k=dkey(),ml=wTot(k),left=Math.max(0,goalOf(k)*1000-ml);
+function dash(day){const A=weekAch(),d=S.draft,L=hrList().at(-1),wc=weekCount(),k=dkey(),ml=wTot(k),left=Math.max(0,goalOf(k)*1000-ml);
  const done=(d?.sets||[]).length,total=dayEx(day).reduce((a,b)=>a+(exOf(b).s||3),0);
  return `<div class="anim-in"><section class="hero"><div><h2>${greetTxt()}</h2><p>${esc(qDay())}</p><button class="btn pri" data-act="goex">ابدئي يوم ${DL[day]} ▶</button></div>${mascot('bob')}</section>
  <div class="tiles">
   <button class="tile t-lav" data-act="goex"><i>🏋️‍♀️</i><span>دور اليوم</span><b>يوم ${DL[day]}</b><small>${done?`${ar(done)} من ${ar(total)} جولة`:esc(DAYS[day].n)}</small><span class="tbar"><span style="width:${total?Math.min(100,done/total*100):0}%"></span></span></button>
   <button class="tile t-pink" data-act="gohr"><i class="hb">💗</i><span>النبض</span><b class="cnt" data-to="${L?.avg??''}">${L?.avg!=null?'٠':'—'}</b><small>${L?'نبضة/د · '+esc(L.label||''):'أضيفي قراءة ✍️'}</small></button>
   <div class="tile t-sky" data-act="gowater" role="link" tabindex="0">${miniRing()}<span>الموية 💧</span><b>${fmt(ml/1000,2)} ل</b><small>${left?'باقي '+wq(left):'كمّلتي الهدف 🎉'}</small><button class="btn sm wplus" data-act="wq" data-ml="250">+ كوب 🥛</button></div>
-  <button class="tile t-yel" data-act="goclass"><i>🔥</i><span>هالأسبوع</span><b>${ar(wc)} / ${ar(3)}</b><small>${wc>=3?'كمّلتي الأسبوع 👑':'تمارين نادي'}</small></button>
+  <button class="tile t-yel ach" data-act="achv"><i class="spin">🏆</i><span>إنجازاتي هالأسبوع</span><ul><li>🏋️‍♀️ <b>${ar(A.gym)}</b> ${A.gym===1?'يوم':'أيام'} نادي</li><li>🧘‍♀️ <b>${ar(A.cls)}</b> كلاس</li><li>💧 <b>${ar(A.wat)}</b> ${A.wat===1?'يوم':'أيام'} موية كاملة</li>${A.prs?`<li>📈 <b>${ar(A.prs)}</b> زيادة وزن</li>`:''}</ul><small class="achm">${A.msg}</small></button>
  </div>
  </div></div>`}
 function vHome(){const day=S.draft?.day||UI.day||nextDay();let h=dash(day);
@@ -745,6 +768,13 @@ const A={
  ctype(b){UI.ctype=b.dataset.k;render()},
  cadd(){const n=$('#cname').value.trim();if(!n){toast('اكتبي اسم الكلاس');return}const d=$('#cdesc').value.trim();const tpl=$('#ckeep').checked?saveTpl(n,d):null;const at=$('#cat').value||nowLocal();UI.cday=at.slice(0,10);const c=addClass({name:n,desc:d,at,tpl});toast(c.status==='تعارض'?'انضاف، وفيه تنبيه تعارض':'انضاف الكلاس');render()},
  cdel(b){S.classes=S.classes.filter(c=>c.id!==b.dataset.id);save();render()},
+ achv(){const A=weekAch(),B=badges(),got=B.filter(b=>b[2]).length,ws=weekStart(dkey());
+  const lw=new Date(ws);lw.setDate(lw.getDate()-7);const lastGym=new Set(S.sessions.filter(s=>{const t=new Date(s.date);return t>=lw&&t<ws}).map(s=>dkey(new Date(s.date)))).size;
+  openSheet(`<h3>إنجازاتك يا بيبو 🏆</h3><p class="mute">${A.msg}</p>
+  <div class="stats" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>🏋️‍♀️ أيام النادي</span><b>${ar(A.gym)}</b></div><div><span>🧘‍♀️ الكلاسات</span><b>${ar(A.cls)}</b></div><div><span>💧 أيام موية كاملة</span><b>${ar(A.wat)}</b></div><div><span>📈 زيادات وزن</span><b>${ar(A.prs)}</b></div></div>
+  <p class="mute" style="margin-top:8px">${lastGym?`الأسبوع اللي فات: ${lastGym===1?'يوم واحد':ar(lastGym)+' أيام'} نادي ${A.gym>lastGym?'— وهالأسبوع أحسن! 🚀':A.gym===lastGym?'— نفس المستوى، ثابتة 💜':'— لسه فيه وقت تلحقين 😉'}`:'الأسبوع يبدأ يوم الأحد 📅'}</p>
+  <h3 style="margin-top:16px">أوسمتي (${ar(got)} من ${ar(B.length)}) ✨</h3><div class="bdg">${B.map(([e,n,ok])=>`<div class="${ok?'on':''}"><i>${ok?e:'🔒'}</i><span>${n}</span></div>`).join('')}</div>
+  <button class="btn pri big" data-act="close" style="margin-top:14px">يلا نكمّل 💪</button>`)},
  goex(){location.hash='today'},gohr(){$('#hrcard')?.scrollIntoView({behavior:'smooth'})},gowater(){location.hash='water'},goclass(){location.hash='classes'},
  spgo(){const e=$('.splash');if(e){e.classList.add('out');setTimeout(()=>e.remove(),520)}ac()},
  spq(){const q=$('#spq');q.classList.add('sw');setTimeout(()=>{let n;do{n=QUOTES[Math.floor(Math.random()*QUOTES.length)]}while(n===q.textContent&&QUOTES.length>1);q.textContent=n;q.classList.remove('sw')},250)},
