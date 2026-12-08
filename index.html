@@ -882,7 +882,7 @@ setTimeout(wCheck,1500);setInterval(wCheck,60000);document.addEventListener('vis
 
 /* ---------- أيقونة الشاشة الرئيسية + العمل بدون إنترنت (لما تكون مستضافة) ---------- */
 try{if(!/^https?:/.test(location.protocol)||/claude/.test(location.host)){}}catch(e){}
-try{if(location.protocol==='https:'&&window.top===window.self&&'serviceWorker' in navigator&&!/claude/.test(location.host)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
+try{if(location.protocol==='https:'&&window.top===window.self&&'serviceWorker' in navigator&&!/claude/.test(location.host)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);const hadC=!!navigator.serviceWorker.controller;let rl=0;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadC&&!rl){rl=1;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})}}catch(e){}
 }
 </script>
 </body>
