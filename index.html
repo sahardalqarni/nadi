@@ -78,6 +78,11 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .finish{margin-top:16px}
 .restbar{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;max-width:608px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pri);color:var(--pri-ink);border-radius:18px;padding:10px 16px;box-shadow:0 6px 24px #0003}
 .restbar[hidden]{display:none}
+.wban{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:8;max-width:608px;margin:auto;background:#3F8FA8;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 8px 28px #0004;animation:drop .4s ease-out}
+.wban[hidden]{display:none}.wban p{margin:0 0 8px;font-weight:600;font-size:17px}.wban .btn{background:#fff3;color:#fff;border:0}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}}
+.wquote{margin:8px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#DDEFF4,#EAF3F1);color:#24525F;font-weight:600;font-size:17px;text-align:center}
+@media(prefers-color-scheme:dark){.wquote{background:linear-gradient(135deg,#17313A,#1B2A2C);color:#BFE3EE}}
 .restbar b{font-size:24px}
 .nav{position:fixed;inset-inline:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav a{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--mute);text-decoration:none;font-weight:500}
@@ -177,6 +182,7 @@ ol.how{padding-inline-start:20px;margin:6px 0}ol.how li{margin-block:4px}
 <header class="top"><h1 id="ttl">اليوم</h1><span id="tdate"></span></header>
 <main id="main"><p class="empty">جاري التحميل…</p></main>
 <div class="restbar" id="restbar" hidden></div>
+<div class="wban" id="wban" hidden></div>
 <nav class="nav" id="nav"></nav>
 <div class="sheet" id="sheet" hidden><div class="shc" id="shc"></div></div>
 <div class="toast" id="toast"></div>
@@ -249,7 +255,7 @@ const CT={legs:'أرجل',full:'جسم كامل',cardio:'كارديو',mobility:
 const ORD=['one','two','three','four','five','six','seven','eight'];
 
 /* ---------- التخزين ---------- */
-const DEF=()=>({v:2,machines:[],sessions:[],measurements:[],classes:[],classTpl:[],hr:[],wml:{},gymDays:{},settings:{lastDay:null,tempo:3,reps:12,sets:3,rest:90,beat:true,from:null},draft:null});
+const DEF=()=>({v:2,machines:[],sessions:[],measurements:[],classes:[],classTpl:[],hr:[],wml:{},gymDays:{},settings:{lastDay:null,tempo:3,reps:12,sets:3,rest:90,beat:true,from:null,wRem:true,wEvery:2,wFrom:10,wTo:22,wLastRem:0},draft:null});
 let S;
 function migrate(){S.settings=Object.assign(DEF().settings,S.settings||{});['classTpl','hr','classes','sessions','measurements','machines'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.wml||typeof S.wml!=='object')S.wml={};
  if(S.water){Object.entries(S.water).forEach(([k,c])=>{if(c>0&&!S.wml[k])S.wml[k]=Array.from({length:c},()=>({ml:250,t:pday(k).getTime()}))});delete S.water}
@@ -506,7 +512,7 @@ const wTot=k=>(S.wml[k]||[]).reduce((a,x)=>a+(+x.ml||0),0);
 function vWater(){const k=dkey(),ml=wTot(k),g=goalOf(k),L=ml/1000,p=Math.min(1,L/g),n=Math.round(g/.25),c=Math.floor(ml/250),log=S.wml[k]||[];
  const cup=f=>`<svg viewBox="0 0 30 38"><path d="M4 3h22l-3 32H7z" fill="${f?'#5FA8C0':'none'}" stroke="${f?'#4F9DB4':'var(--line)'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
  let wk='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const kk=dkey(d),ll=wTot(kk)/1000,pp=Math.min(1,ll/goalOf(kk));wk+=`<div class="wk"><span>${i?d.toLocaleDateString(LOC,{weekday:'short'}):'اليوم'}</span><div class="wbar${pp>=1?' full':''}"><div style="width:${pp*100}%"></div></div><span>${fmt(ll,2)} ل</span></div>`}
- return `<section class="card" style="text-align:center"><p class="mute">هدف اليوم ${fmt(g)} لتر${isGym(k)?' (يوم نادي)':''}</p><p style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0">${fmt(L,2)} <span style="font-size:20px">لتر</span></p><p class="mute">${ar(Math.round(ml))} مل · ${fmt(ml/250,1)} كوب</p>
+ return `<p class="wquote">${esc(wPhrase())}</p><section class="card" style="text-align:center"><p class="mute">هدف اليوم ${fmt(g)} لتر${isGym(k)?' (يوم نادي)':''}</p><p style="font-size:44px;font-weight:700;line-height:1.1;margin:6px 0">${fmt(L,2)} <span style="font-size:20px">لتر</span></p><p class="mute">${ar(Math.round(ml))} مل · ${fmt(ml/250,1)} كوب</p>
  <div class="wbar${p>=1?' full':''}" style="margin-top:10px"><div style="width:${p*100}%"></div></div>
  <div class="cups" style="justify-content:center">${Array.from({length:Math.max(n,c)},(_,i)=>cup(i<c)).join('')}</div>
  ${p>=1?'<p style="color:var(--ok);font-weight:600">وصلتي الهدف 👏</p>':`<p class="mute">باقي ${fmt(g-L,2)} لتر</p>`}</section>
@@ -518,7 +524,27 @@ function vWater(){const k=dkey(),ml=wTot(k),g=goalOf(k),L=ml/1000,p=Math.min(1,L
  ${log.length?`<h3 style="margin-top:16px">سجل اليوم</h3>${log.map((x,i)=>({...x,i})).reverse().map(x=>`<div class="li" style="align-items:center"><span>${ftime(x.t)}</span><b>${wq(x.ml)}</b><button class="btn sm ghost" data-act="wdel" data-i="${x.i}" aria-label="حذف">✕</button></div>`).join('')}`:''}</section>
  <section class="card"><label class="tog"><span>اليوم يوم نادي (الهدف ٢٫٥ لتر)</span><input type="checkbox" data-act="gymday" ${isGym(k)?'checked':''}></label></section>
  <section class="card"><h3>آخر ٧ أيام</h3>${wk}</section>
- <details class="card"><summary>ضبط تذكير الموية في الآيفون</summary><p class="mute">الصفحة ما تقدر ترسل تنبيهات، فالتذكير من تطبيق «التذكيرات»:</p><ol class="how"><li>افتحي التذكيرات وسوّي قائمة اسمها «موية».</li><li>أضيفي تذكير «اشربي موية» الساعة ١٠ الصبح، وفعّلي التكرار «يومياً».</li><li>كرّري نفس التذكير للساعات ١٢، ٢، ٤، ٦، ٨، ١٠ الليل (٧ تذكيرات، كل ساعتين).</li><li>أسرع طريقة: قولي لسيري «ذكّريني كل يوم الساعة ١٢ أشرب موية» وكرّريها.</li></ol></details>`}
+ <section class="card"><h3>تذكير الموية</h3>
+ <label class="tog"><span>ذكّريني أشرب</span><input type="checkbox" data-act="wrem" ${S.settings.wRem?'checked':''}></label>
+ ${S.settings.wRem?`${wrow('wEvery','كل','ساعة',1,4,v=>ar(v))}${wrow('wFrom','من الساعة','',6,14,hh)}${wrow('wTo','لين الساعة','',16,24,hh)}
+ <p class="mute" style="margin-top:8px">ما يذكّرك لو شربتي قريب، ويوقف لما توصلين هدف اليوم.</p>
+ <div style="margin-top:10px">${notifUI()}</div>`:''}</section>`}
+const hh=v=>{const h=v%24,ap=h<12?'ص':'م',x=h%12||12;return ar(x)+' '+ap};
+function wrow(k,lab,unit,min,max,disp){const v=S.settings[k];return `<div class="set-r"><span>${lab}</span><div class="step"><button data-act="ws" data-k="${k}" data-d="1" data-min="${min}" data-max="${max}" aria-label="زيادة">+</button><output>${disp(v)}${unit?`<small>${unit}</small>`:''}</output><button data-act="ws" data-k="${k}" data-d="-1" data-min="${min}" data-max="${max}" aria-label="نقص">−</button></div></div>`}
+function notifUI(){
+ if(!('Notification' in window))return `<p class="mute">إشعارات الجوال تشتغل لما تكون الأداة مضافة للشاشة الرئيسية من سفاري (آيفون iOS ١٦٫٤ وأحدث). الحين التذكير يطلع داخل الأداة.</p>`;
+ const pm=Notification.permission;
+ if(pm==='granted')return `<div class="row"><span class="chip ok">✓ الإشعارات مفعّلة</span><button class="btn sm" data-act="wtest">جرّبي إشعار</button></div><p class="mute" style="margin-top:6px">الإشعار يطلع والأداة مفتوحة أو شغالة بالخلفية. لو سكّرتيها تماماً من قائمة التطبيقات، الآيفون ما يسمح لها ترسل.</p>`;
+ if(pm==='denied')return `<p class="mute">الإشعارات مقفلة. فعّليها من: الإعدادات ← الإشعارات ← ناديي.</p>`;
+ return `<button class="btn pri big" data-act="wperm">فعّلي إشعارات الموية</button>`}
+const WMSG=['العضل يبني نفسه بالموية، كوب الحين 💧','كوب الحين = طاقة أحلى في الجولة الجاية','بشرتك بتشكرك على هالكوب 🌿','الأرداف تكبر بالتمرين… والموية تساعدها 😉','لا تنتظرين العطش، العطش يعني تأخرتي','كوب صغير الحين أسهل من لتر آخر الليل','الموية تخفف شد العضلات بعد التمرين، يلا كوب','التعب والصداع أحياناً مجرد عطش، جربي كوب','كل كوب خطوة لجسم أقوى ومتناسق','يلا يا بطلة، كوب موية وكمّلي يومك','جسمك يشتغل عشانك، عطيه موية','قرّبتي من هدفك، كوب كمان 💙','دقيقة لنفسك: كوب موية ونفس عميق','الموية سر الطاقة اللي تدورينها','أنتي قدّها، والكوب أسهل شي اليوم'];
+const wPhrase=()=>WMSG[Math.floor(Math.random()*WMSG.length)];
+function wDue(){const st=S.settings,k=dkey();if(!st.wRem)return false;const d=new Date(),h=d.getHours()+d.getMinutes()/60;if(h<st.wFrom||h>=st.wTo)return false;if(wTot(k)/1000>=goalOf(k))return false;
+ const a=S.wml[k]||[],last=a.length?a.at(-1).t:0,start=new Date().setHours(st.wFrom,0,0,0)-st.wEvery*3600e3;return Date.now()-Math.max(last,st.wLastRem||0,start)>=st.wEvery*3600e3}
+async function notify(body){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag:'water',renotify:true,icon:$('#ati').href};const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r)await r.showNotification('وقت الموية 💧',o);else new Notification('وقت الموية 💧',o)}catch(e){}}
+function wBan(m){const b=$('#wban');b.innerHTML=`<p>💧 ${esc(m)}</p><div class="row"><button class="btn sm" data-act="wbcup">+ كوب</button><button class="btn sm ghost" data-act="wbx">بعدين</button></div>`;b.hidden=false}
+function wCheck(){if(!wDue())return;S.settings.wLastRem=Date.now();save();const m=wPhrase();notify(m);wBan(m)}
+
 const wq=ml=>ml<1000?ar(Math.round(ml))+' مل':fmt(ml/1000,2)+' لتر';
 function addW(ml){const k=dkey();(S.wml[k]=S.wml[k]||[]).push({ml,t:Date.now()});save();toast('+'+wq(ml));render()}
 
@@ -586,6 +612,11 @@ const A={
  ctype(b){UI.ctype=b.dataset.k;render()},
  cadd(){const n=$('#cname').value.trim();if(!n){toast('اكتبي اسم الكلاس');return}const d=$('#cdesc').value.trim();const tpl=$('#ckeep').checked?saveTpl(n,d):null;const at=$('#cat').value||nowLocal();UI.cday=at.slice(0,10);const c=addClass({name:n,desc:d,at,tpl});toast(c.status==='تعارض'?'انضاف، وفيه تنبيه تعارض':'انضاف الكلاس');render()},
  cdel(b){S.classes=S.classes.filter(c=>c.id!==b.dataset.id);save();render()},
+ wrem(b){S.settings.wRem=b.checked;save();render()},
+ ws(b){const k=b.dataset.k;S.settings[k]=Math.max(+b.dataset.min,Math.min(+b.dataset.max,S.settings[k]+ +b.dataset.d));if(S.settings.wTo-S.settings.wFrom<2)S.settings.wTo=S.settings.wFrom+2;save();render()},
+ async wperm(){try{const r=await Notification.requestPermission();if(r==='granted'){notify('تمام! بذكّرك بالموية بجمل حلوة 💙');toast('انفعلت الإشعارات')}}catch(e){toast('ما قدرت أفعّلها هنا')}render()},
+ wtest(){notify(wPhrase());toast('أرسلت إشعار تجربة')},
+ wbcup(){$('#wban').hidden=true;addW(250)},wbx(){$('#wban').hidden=true},
  wu(b){UI.wu=b.dataset.k;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
  wadd(){const n=toNum($('#wN').value);if(!n||n<=0){toast('اكتبي رقم');return}const ml=Math.round(UI.wu==='l'?n*1000:UI.wu==='ml'?n:n*250);if(ml>5000){toast('الرقم كبير، تأكدي منه');return}addW(ml)},
  wq(b){addW(+b.dataset.ml)},wdel(b){const a=S.wml[dkey()];if(a){a.splice(+b.dataset.i,1);save();render()}},
@@ -622,6 +653,7 @@ function render(){ROs.forEach(r=>r.disconnect());ROs=[];
 function route(){closeSheet();const h=location.hash.slice(1);const prev=UI.tab;UI.tab=TABS.some(x=>x[0]===h)?h:'today';render();if(h==='heart')$('#hrcard')?.scrollIntoView();else if(prev!==UI.tab)window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 route();
+setTimeout(wCheck,1500);setInterval(wCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wCheck()});
 
 /* ---------- أيقونة الشاشة الرئيسية + العمل بدون إنترنت (لما تكون مستضافة) ---------- */
 try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');g.fillStyle='#5F7178';g.fillRect(0,0,180,180);g.strokeStyle='#E5D4D1';g.lineWidth=14;g.lineCap='round';[[40,70,40,110],[60,55,60,125],[120,55,120,125],[140,70,140,110],[60,90,120,90]].forEach(([a,b,cc,d])=>{g.beginPath();g.moveTo(a,b);g.lineTo(cc,d);g.stroke()});$('#ati').href=c.toDataURL('image/png')}catch(e){}
