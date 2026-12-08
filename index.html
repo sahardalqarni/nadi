@@ -296,6 +296,33 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .sp-bar span{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#FF9F7E,#9D8EF2);transform-origin:right;animation:fill linear both}@keyframes fill{from{transform:scaleX(0)}}
 .splash{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.sp-bar span{animation:fill linear both!important}}
+
+.ill{display:block;width:100%;height:auto;overflow:visible}
+.ill .il-up{animation:ilUp 1.8s ease-in-out infinite}
+.ill .il-l{animation:ilUp 1.4s ease-in-out infinite}.ill .il-r{animation:ilUp 1.4s ease-in-out .7s infinite}
+@keyframes ilUp{50%{transform:translateY(-5px)}}
+.ill .il-head{animation:ilHd 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes ilHd{50%{transform:rotate(-3deg)}}
+.ill .il-eyes{animation:ilBl 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes ilBl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.ill .il-go{animation:ilGo 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 100%}@keyframes ilGo{0%,100%{transform:scale(1)}50%{transform:scale(1.12) rotate(-4deg)}}
+.ill .il-drops,.ill .il-sp{animation:ilFl 2.4s ease-in-out infinite}@keyframes ilFl{50%{transform:translateY(-6px);opacity:.6}}
+.ill .il-sip{animation:ilSip 3s ease-in-out infinite;transform-box:view-box;transform-origin:118px 80px}@keyframes ilSip{50%{transform:rotate(-4deg)}}
+.ill .il-watch{animation:ilW 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes ilW{50%{transform:rotate(8deg)}}
+.ill .il-tape{animation:ilT 1.2s linear infinite}@keyframes ilT{to{stroke-dashoffset:-10.4}}
+@media (prefers-reduced-motion:reduce){.ill *{animation:none!important}}
+.hero{grid-template-columns:minmax(0,1fr) 124px}.hero-i{width:124px;margin:-14px -6px -18px 0}
+.sp-ill{width:230px;margin-inline:auto}
+.phd{display:grid;grid-template-columns:minmax(0,1fr) 118px;align-items:center;gap:8px;margin:10px 0 14px;padding:14px 16px;border-radius:26px;background:linear-gradient(135deg,var(--a),var(--b));border:1px solid var(--edge);box-shadow:var(--sh);overflow:hidden;min-height:118px}
+.phd h2{margin:0;font-size:22px;color:#3B2A55}.phd p{margin:4px 0 0;font-size:14.5px;color:#5A4E72;line-height:1.6}.phd small{font-size:13px;color:#7A6E92}
+.phd-i{width:132px;margin:-18px -12px -22px -8px}
+.p-lav{--a:#EDE7FF;--b:#E0D5FF}.p-sky{--a:#E3F0FF;--b:#CFE3FD}.p-aq{--a:#E0F6F6;--b:#C8EDEE}.p-pink{--a:#FDE8F2;--b:#F9D3E5}.p-yel{--a:#FFF5D8;--b:#FFE7AE}.p-sage{--a:#E6F5E9;--b:#D0EDD6}
+.act{display:grid;grid-template-columns:1fr 128px 1fr;align-items:center;gap:6px;margin:14px 0;padding:16px 12px;border-radius:28px;color:#fff;background:radial-gradient(120% 90% at 0 0,#9B86F0,transparent 60%),linear-gradient(135deg,#7A69DA,#5E4BC4);box-shadow:0 14px 30px rgba(94,75,196,.35)}
+.act-s{text-align:center}.act-s i{font-style:normal;font-size:20px;display:block}.act-s b{display:block;font:800 26px/1.2 "Baloo Bhaijaan 2",sans-serif}.act-s small{font-size:12px;opacity:.85;line-height:1.35;display:block}
+.act-r{position:relative;width:128px;height:128px;padding:0;border:0;background:none;color:#fff;cursor:pointer}.act-r svg{width:100%;height:100%}
+.act-r .act-p{transition:stroke-dashoffset 1.2s cubic-bezier(.3,1,.4,1)}
+.act-r span{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.act-r span i{font-style:normal;font-size:16px}.act-r span b{font:800 30px/1 "Baloo Bhaijaan 2",sans-serif}.act-r span b small{font-size:15px;opacity:.8}.act-r span em{font-style:normal;font-size:11.5px;opacity:.9;margin-top:2px}
+.aline{width:100%;height:auto;display:block}.aline .aln{stroke-dasharray:900;stroke-dashoffset:900;animation:aDraw 1.4s ease-out .2s forwards}@keyframes aDraw{to{stroke-dashoffset:0}}
+.thm{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:var(--tb);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--tc) 22%,transparent);margin-inline-end:10px}
+.ex .exh{align-items:flex-start}
 </style>
 </head>
 <body>
@@ -423,6 +450,41 @@ function greet(){const h=new Date().getHours(),g=h<12?'صباح الخير يا 
 const QUOTES=['جسمك يسمع كلامك يا بيبو، قولي له شي حلو اليوم 💜✨','مو لازم تكونين مثالية، المهم تكونين موجودة 🌸','كل جولة اليوم استثمار في بيبو اللي بكرة 💪🌷','القوة مو بالوزن… القوة إنك جيتي 🏋️‍♀️💫','شوي شوي… والمنحنيات تجي 🍑😉','اليوم تبنين، وبعد أسبوعين تشوفين الفرق 🌱➡️🌷','تمرين نص ساعة أحسن من صفر 😌⏱️','ارفعي الوزن وارفعي معنوياتك 🎶💜','أنتي أقوى من أعذارك يا بيبو 🔥😎','جسمك يستاهل الاهتمام، وأنتي تستاهلين الأحلى 💖','الاستمرار أهم من الحماس 🐢💜','ابتسمي، العضلات تحب الإيجابية 😄💪','يوم الراحة جزء من الخطة، لا تحسين بالذنب 🛌🌙','اشربي موية، تمرني، وافتخري بنفسك 💧🏋️‍♀️👑','المرآة بتتغير، بس عطيها وقت 🪞⏳💫','نفس عميق… ويلا نبدأ 🌬️🌸','بيبو + خطة + استمرار = نتيجة 🧮💜','خلي اليوم يحسب، حتى لو بشي بسيط ✅🌼','ما تتمرنين عشان تصغرين، تتمرنين عشان تقوين 💪🍑','كل كيلو تزيدينه في الجهاز = قوة جديدة 🏆✨','جسمك بيت عمرك، اعتني فيه 🏡💜','لا تقارنين نفسك بأحد، قارني بيبو اليوم ببيبو أمس 🌙☀️','العرق اليوم = ثقة بكرة 💦😍','صغيرة الخطوات بس كبيرة النتايج 👣🌟','أنتي تستاهلين ساعة لنفسك اليوم 🕐💆‍♀️','خليها جولة جولة، ولا تفكرين بالباقي 🎯','تعبك ما يروح، جسمك يحفظه 💾💪','كوني فخورة: جيتي، تعبتي، وكمّلتي 👑🎉'];
 const qIdx=()=>Math.floor((pday(dkey())-new Date(2026,0,1))/DAYMS);
 const qDay=()=>QUOTES[((qIdx()%QUOTES.length)+QUOTES.length)%QUOTES.length];
+const ILL=(()=>{
+const SK='#EDB894',SKD='#D99A73',HR='#3B2A33',TOP='#F27BA0',TOPD='#DE5F88',LEG='#6A58D0',LEGD='#5646B8',SH='#FFFFFF';
+const db=(x,y,a=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect x="-13" y="-1.6" width="26" height="3.2" rx="1.6" fill="#8C86A8"/><rect x="-17" y="-8" width="7" height="16" rx="2.5" fill="#4B4466"/><rect x="10" y="-8" width="7" height="16" rx="2.5" fill="#4B4466"/><rect x="-15.5" y="-6.5" width="2" height="13" rx="1" fill="#fff" opacity=".25"/></g>`;
+const arm=(p,w=8.5)=>`<path d="${p}" fill="none" stroke="${SK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const leg=(p,c=LEG)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+const shoe=(x,y)=>`<path d="M${x-10} ${y}q0-9 10-9q10 0 11 9z" fill="${SH}" stroke="#CFC6EE" stroke-width="1.4"/><rect x="${x-11}" y="${y-2}" width="22" height="4" rx="2" fill="${TOP}"/>`;
+const head=(blink=1)=>`<g class="il-head"><path d="M114 40q22 6 16 34q-3 12-10 16q6-14 0-26z" fill="${HR}"/><circle cx="100" cy="50" r="17" fill="${SK}"/><path d="M83 49q-1-20 18-21q17 0 17 18q-8-9-22-9q-7 4-13 12z" fill="${HR}"/><path d="M84 42q16-10 33 0" stroke="${TOP}" stroke-width="4" fill="none" stroke-linecap="round"/><g class="il-eyes"><ellipse cx="94" cy="52" rx="1.9" ry="2.3" fill="#3B2A33"/><ellipse cx="106" cy="52" rx="1.9" ry="2.3" fill="#3B2A33"/></g><path d="M95.5 58.5q4.5 4 9 0" stroke="#B44D6E" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="89.5" cy="57" rx="3.2" ry="2" fill="#F48FA8" opacity=".6"/><ellipse cx="110.5" cy="57" rx="3.2" ry="2" fill="#F48FA8" opacity=".6"/><circle cx="117" cy="53" r="1.6" fill="#FFD36B"/></g>`;
+const torso=`<rect x="96" y="64" width="8" height="10" fill="${SKD}"/><path d="M80 80q0-7 9-8l6-1q5 5 10 0l6 1q9 1 9 8l-4 18q-2 9 0 24H84q2-15 0-24z" fill="${TOP}"/><path d="M95 71q5 5 10 0" stroke="${TOPD}" stroke-width="2" fill="none"/><path d="M84 117h32v10H84z" fill="${LEGD}"/>`;
+const legsStand=leg('M92 128l-2 33l0 33')+leg('M108 128l2 33l0 33')+shoe(90,203)+shoe(109,203);
+const blob=(c1,c2)=>`<path d="M30 120q-10-60 50-80t95 25q25 45-5 85t-95 25q-40-10-45-55z" fill="${c1}"/><circle cx="168" cy="54" r="14" fill="${c2}" opacity=".55"/><circle cx="34" cy="70" r="9" fill="${c2}" opacity=".45"/><circle cx="176" cy="160" r="6" fill="${c2}" opacity=".5"/>`;
+const ground=`<ellipse cx="100" cy="206" rx="46" ry="5" fill="#3B2A33" opacity=".08"/>`;
+const wrap=(inner,c1='#EFE6FF',c2='#C9B8F5',cls='')=>`<svg class="ill ${cls}" viewBox="0 0 200 215" aria-hidden="true">${blob(c1,c2)}${ground}${inner}</svg>`;
+const P={
+curl:()=>wrap(`${legsStand}${torso}<g class="il-l">${arm('M82 80L66 102L62 80')}${db(62,76,90)}</g><g class="il-r">${arm('M118 80L134 102L138 80')}${db(138,76,90)}</g>${head()}`,'#FCE1EE','#F7A8C8'),
+press:()=>wrap(`${legsStand}${torso}<g class="il-up">${arm('M82 80L64 64L66 38')}${db(66,32,0)}${arm('M118 80L136 64L134 38')}${db(134,32,0)}</g>${head()}<g class="il-go"><path d="M150 84h26q8 0 8 8v10q0 8-8 8h-14l-8 7v-7h-4q-8 0-8-8v-10q0-8 8-8z" fill="#F27BA0"/><text x="163" y="103" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">GO!</text></g>`,'#EFE6FF','#C9B8F5'),
+water:()=>wrap(`${legsStand}${torso}${arm('M82 80L72 106L84 118')}${head()}<g class="il-sip">${arm('M118 80L134 70L127 50')}<g transform="translate(106 60) rotate(60)"><rect x="-7.5" y="-36" width="15" height="30" rx="5" fill="#7CC4F7" stroke="#3474CC" stroke-width="1.5"/><rect x="-5" y="-7" width="10" height="7" rx="2" fill="#3474CC"/><rect x="-6.8" y="-26" width="13.6" height="8" fill="#fff" opacity=".5"/></g><circle cx="127" cy="50" r="5" fill="#EDB894"/></g><g class="il-drops"><path d="M150 70q6 8 0 12q-6-4 0-12z" fill="#7CC4F7"/><path d="M160 92q5 7 0 10q-5-3 0-10z" fill="#A9D8FB"/><path d="M44 96q5 7 0 10q-5-3 0-10z" fill="#A9D8FB"/></g>`,'#DCEAFD','#9CC7F7'),
+yoga:()=>wrap(`${leg('M92 128l-2 33l0 33')}${shoe(91,203)}${leg('M108 128L128 152L100 160')}${torso}<g class="il-up">${arm('M82 80L72 50L98 22')}${arm('M118 80L128 50L102 22')}<circle cx="100" cy="21" r="5" fill="${SK}"/></g>${head()}<g class="il-sp"><path d="M40 60l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#FFD36B"/><path d="M160 120l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#FFD36B"/></g>`,'#FFF0C9','#FFD36B'),
+tape:()=>wrap(`${legsStand}${torso}<path class="il-tape" d="M80 110q20 8 40 0" stroke="#FFD36B" stroke-width="5" fill="none" stroke-dasharray="3 2.2"/>${arm('M82 80L72 100L84 110')}${arm('M118 80L128 100L116 110')}${head()}<g class="il-sp"><text x="150" y="70" font-size="20">💕</text><text x="34" y="84" font-size="16">✨</text></g>`,'#FCE1EE','#F7A8C8'),
+timer:()=>wrap(`${legsStand}${torso}${arm('M82 80L70 104L64 84')}${db(64,80,90)}<g class="il-up">${arm('M118 80L138 70L148 54')}</g>${head()}<g class="il-watch"><circle cx="152" cy="40" r="15" fill="#fff" stroke="#1B8C95" stroke-width="4"/><path d="M152 40V31M152 40l6 4" stroke="#1B8C95" stroke-width="3" stroke-linecap="round"/><rect x="148" y="20" width="8" height="5" rx="2" fill="#1B8C95"/></g>`,'#D6F2F3','#8ED8DC'),
+};
+return k=>(P[k]||P.curl)();})();
+const MUE=m=>{m=m||'';return /أرداف|مؤخرة/.test(m)?'🍑':/فخذ|رجل|سمانة/.test(m)?'🦵':/ظهر/.test(m)?'🦋':/كتف/.test(m)?'🏋️‍♀️':/صدر/.test(m)?'💗':/بطن|خصر/.test(m)?'🔥':'💪'};
+const THC=[['#FCE1EE','#BF4C86'],['#E9E4FB','#6A58D0'],['#D6F2F3','#1B8C95'],['#FFF0C9','#B47B0A'],['#DCEAFD','#3474CC'],['#DFF2E3','#368A50']];
+const pageHead=(k,t,sub,c='')=>`<section class="phd ${c}"><div class="phd-t"><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="phd-i">${ILL(k)}</div></section>`;
+function actCard(day){const d=S.draft,done=(d?.sets||[]).length,total=dayEx(day).reduce((a,b)=>a+(exOf(b).s||3),0),p=total?Math.min(1,done/total):0,k=dkey(),C=289;
+ const pts=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const kk=dkey(x);let n=S.sessions.filter(s=>dkey(new Date(s.date))===kk).reduce((a,s)=>a+s.sets.length,0);if(!i)n+=done;n+=S.classes.filter(c=>String(c.at).slice(0,10)===kk&&new Date(c.at)<=new Date()).length*3;pts.push({n,l:i?x.toLocaleDateString(LOC,{weekday:'short'}):'اليوم'})}
+ const W=320,H=120,L=14,R=14,T=14,B=26,mx=Math.max(6,...pts.map(q=>q.n)),X=i=>R+(W-L-R)*(6-i)/6,Y=v=>T+(H-T-B)*(1-v/mx);
+ let ln='';pts.forEach((q,i)=>{const x=X(i),y=Y(q.n);if(!i)ln+=`M${x} ${y}`;else{const px=X(i-1),py=Y(pts[i-1].n);ln+=`C${(px+x)/2} ${py} ${(px+x)/2} ${y} ${x} ${y}`}});
+ const area=ln+`L${X(6)} ${H-B}L${X(0)} ${H-B}Z`,best=Math.max(...pts.map(q=>q.n));
+ return `<section class="act"><div class="act-s"><i>🗓️</i><b>${ar(weekCount())}</b><small>أيام نادي<br>هالأسبوع</small></div>
+ <button class="act-r" data-act="goex"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/><circle class="act-p" cx="55" cy="55" r="46" fill="none" stroke="#FF9EC4" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 55 55)"/></svg><span><i>🏋️‍♀️</i><b>${ar(done)}<small>/${ar(total)}</small></b><em>جولات اليوم</em></span></button>
+ <div class="act-s"><i>💧</i><b>${fmt(wTot(k)/1000,1)}</b><small>لتر موية<br>اليوم</small></div></section>
+ <section class="card actc"><div class="exh" style="align-items:center"><h3>نشاطي هالأسبوع 📈</h3><small class="mute">جولات + كلاسات</small></div>
+ <svg viewBox="0 0 ${W} ${H}" class="aline"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F27BA0" stop-opacity=".35"/><stop offset="1" stop-color="#F27BA0" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${T+(H-T-B)*f}" y2="${T+(H-T-B)*f}" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('')}<path d="${area}" fill="url(#ag)"/><path class="aln" d="${ln}" fill="none" stroke="#E2648F" stroke-width="3" stroke-linecap="round"/>${pts.map((q,i)=>`${q.n&&q.n===best||!i?`<circle cx="${X(i)}" cy="${Y(q.n)}" r="5" fill="#E2648F" stroke="#fff" stroke-width="2"/>`:''}<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)"${!i?' font-weight="700"':''}>${q.l}</text>${q.n?`<text x="${X(i)}" y="${Y(q.n)-9}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${ar(q.n)}</text>`:''}`).join('')}</svg>
+ <p class="mute" style="margin:4px 0 0;font-size:13px">${best?'كل نقطة = جولات التمرين، والكلاس محسوب ٣ 🌸':'أول جولة تسجلينها بتطلع هنا 🌱'}</p></section>`}
 const mascot=(c='')=>`<svg class="masc ${c}" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset="1" stop-color="#F6B652"/></linearGradient></defs><path d="M60 8l14 30 32 4-24 22 6 32-28-16-28 16 6-32L14 42l32-4z" fill="url(#mg)" stroke="#EAA43E" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 30q8-6 16-4" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="48" cy="56" r="4.8" fill="#4A3B2A"/><circle cx="72" cy="56" r="4.8" fill="#4A3B2A"/><circle cx="49.6" cy="54.4" r="1.6" fill="#fff"/><circle cx="73.6" cy="54.4" r="1.6" fill="#fff"/><path d="M52 66q8 7 16 0" stroke="#4A3B2A" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="66" rx="6" ry="3.5" fill="#F6A1B8" opacity=".75"/><ellipse cx="80" cy="66" rx="6" ry="3.5" fill="#F6A1B8" opacity=".75"/></svg>`;
 const greetTxt=()=>{const h=new Date().getHours();return h<12?'صباح الخير يا بيبو ☀️':h<17?'هلا بيبو 👋💜':'مساء الخير يا بيبو 🌙'};
 function exMax(before,after){const m={};S.sessions.forEach(s=>{const t=new Date(s.date);if((before&&t>=before)||(after&&t<after))return;s.sets.forEach(x=>{m[x.ex]=Math.max(m[x.ex]||0,x.w)})});return m}
@@ -463,7 +525,7 @@ function miniRing(){const k=dkey(),p=Math.min(1,wTot(k)/(goalOf(k)*1000)),pp=Mat
 function animRing(){const els=document.querySelectorAll('.wring');if(!els.length)return;requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const a=el.querySelector('.warc'),l=el.querySelector('.wlev'),k=el.querySelector('.knob');a.style.strokeDashoffset=a.dataset.o;l.style.transform=`translateY(${l.dataset.y}px)`;if(k)k.style.transform=`rotate(${k.dataset.r}deg)`})));UI.wPrev=Math.min(1,wTot(dkey())/(goalOf(dkey())*1000))}
 function dash(day){const A=weekAch(),d=S.draft,L=hrList().at(-1),wc=weekCount(),k=dkey(),ml=wTot(k),left=Math.max(0,goalOf(k)*1000-ml);
  const done=(d?.sets||[]).length,total=dayEx(day).reduce((a,b)=>a+(exOf(b).s||3),0);
- return `<div class="anim-in"><section class="hero"><div><h2>${greetTxt()}</h2><p>${esc(qDay())}</p><button class="btn go" data-act="goex">ابدئي يوم ${DL[day]} ▶</button></div>${mascot('bob')}</section>
+ return `<div class="anim-in"><section class="hero"><div><h2>${greetTxt()}</h2><p>${esc(qDay())}</p><button class="btn go" data-act="goex">ابدئي يوم ${DL[day]} ▶</button></div><div class="hero-i">${ILL('curl')}</div></section>${actCard(day)}
  <div class="tiles">
   <button class="tile t-lav" data-act="goex"><i>🏋️‍♀️</i><span>دور اليوم</span><b>يوم ${DL[day]}</b><small>${done?`${ar(done)} من ${ar(total)} جولة`:esc(DAYS[day].n)}</small><span class="tbar"><span style="width:${total?Math.min(100,done/total*100):0}%"></span></span></button>
   <button class="tile t-pink" data-act="gohr"><i class="hb">💗</i><span>النبض</span><b class="cnt" data-to="${L?.avg??''}">${L?.avg!=null?'٠':'—'}</b><small>${L?'نبضة/د · '+esc(L.label||''):'أضيفي قراءة ✍️'}</small></button>
@@ -482,14 +544,14 @@ function vToday(){
  if(day==='A'&&cf)h+=banner('',`عندك كلاس أرجل «${esc(cf.name)}» ${relT(cf.at)}. الأفضل يكون بينه وبين يوم أ يومين.`,`<button class="btn sm" data-act="pick" data-day="B">العبي يوم ب بداله</button>`);
  h+=`<div class="seg">${['A','B','C'].map(k=>`<button class="${k===day?'on':''}" data-act="pick" data-day="${k}">يوم ${DL[k]}${k===nd?'<small>دورك اليوم</small>':''}</button>`).join('')}</div>`;
  const ls=sorted().filter(s=>s.day===day).at(-1);
- h+=`<h2>${DAYS[day].n}</h2><p class="mute">${ls?'آخر مرة: '+fdate(ls.date):'أول مرة تلعبين هذا اليوم'}${d?' · بدأتي '+ftime(d.start):''}</p>`;
- h+=dayEx(day).map(b=>exCard(b,day)).join('');
+ h+=pageHead('curl',`يوم ${DL[day]} 💪`,`${esc(DAYS[day].n)}<br><small>${ls?'آخر مرة: '+fdate(ls.date):'أول مرة تلعبين هذا اليوم 🌱'}${d?' · بدأتي '+ftime(d.start):''}</small>`,'p-lav');
+ h+=dayEx(day).map((b,i)=>exCard(b,i)).join('');
  h+=clsToday();
  h+=`<div class="finish"><button class="btn ok big" data-act="finish">خلّصت التمرين</button></div>`;
  if(d&&d.sets.length)h+=`<p style="text-align:center"><button class="btn ghost sm" data-act="dropdraft">إلغاء تمرين اليوم</button></p>`;
  return h}
 
-function exCard(bid){
+function exCard(bid,ix=0){
  const sw=S.draft?.swaps?.[bid],e=exOf(sw||bid,bid),m=mach(e.m);
  const sets=(S.draft?.sets||[]).map((x,i)=>({...x,i})).filter(x=>x.base===bid);
  const sg=suggest(e),c=UI.cur[e.id]||(UI.cur[e.id]={w:sg.w,r:e.r[1]});
@@ -500,7 +562,7 @@ function exCard(bid){
   :sg.once?'⭐️ كمّلتيها مرة. لو كمّلتيها اليوم بعد، المرة الجاية نزيد الوزن.'
   :`🎯 ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
  return `<article class="card ex${done?' done':''}">
- <div class="exh"><div><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${sw?'<span class="chip warn">بديل</span>':''}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
+ <div class="exh"><span class="thm" style="--tb:${THC[ix%6][0]};--tc:${THC[ix%6][1]}">${MUE(m.mu)}</span><div class="grow"><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${sw?'<span class="chip warn">بديل</span>':''}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
  <div class="meta"><div><span class="mute">آخر مرة</span><b>${lastTxt}</b></div><div class="sg"><span class="mute">المقترح اليوم</span><b>${fmt(sg.w)} كجم${sg.up?' <span class="chip ok">+'+ar(stepOf(e))+'</span>':''}</b></div></div>
  <p class="tip${sg.up?' up':''}">${tip}</p>
  ${done?'':`<div class="steps">
@@ -562,7 +624,7 @@ function tPaint(){const ph=$('#tph');if(!ph)return;const st=S.settings;let big='
 
 function setRow(k,lab,unit,min,max,stp){const v=S.settings[k];return `<div class="set-r"><span>${lab}</span><div class="step"><button data-act="ts" data-k="${k}" data-d="${stp}" data-min="${min}" data-max="${max}" ${T.on?'disabled':''} aria-label="زيادة">+</button><output>${ar(v)}<small>${unit}</small></output><button data-act="ts" data-k="${k}" data-d="${-stp}" data-min="${min}" data-max="${max}" ${T.on?'disabled':''} aria-label="نقص">−</button></div></div>`}
 function vTimer(){const st=S.settings;
- return `${st.from?`<p class="mute" style="text-align:center">مضبوط على: <b>${esc(st.from)}</b></p>`:''}
+ return `${pageHead('timer','العدّاد ⏱️','أنا أعدّ عنك، أنتِ ركّزي على الحركة 💪','p-aq')}${st.from?`<p class="mute" style="text-align:center">مضبوط على: <b>${esc(st.from)}</b></p>`:''}
  <div class="dial"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="110" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="tring" cx="120" cy="120" r="110" fill="none" stroke="var(--pri)" stroke-width="14" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="691" style="transition:stroke-dashoffset .3s"/></svg>
  <div class="in"><span class="ph" id="tph">جاهزة</span><span class="big" id="tbig">—</span><span class="sub" id="tsub"></span></div></div>
  <div class="row" style="margin-block:10px">${T.on?`<button class="btn pri big grow" data-act="tpause">${T.paused?'كمّلي':'إيقاف مؤقت'}</button><button class="btn big grow" data-act="tstop" style="width:auto">إنهاء</button>`:`<button class="btn go big" data-act="tstart">ابدئي العد ▶</button>`}</div>
@@ -629,7 +691,7 @@ function latestV(){const ms=S.measurements.slice().sort((a,b)=>a.date<b.date?-1:
 function zStatus(z,diff){if(diff==null||z.g==null)return'';if(z.g==='up')return diff>0?'ok':diff<0?'warn':'';return diff<=0?'ok':'warn'}
 function vBody(){
  const ms=S.measurements.slice().sort((a,b)=>a.date<b.date?-1:1),L=ms.at(-1),P=ms.at(-2),F=ms[0];
- let h='';
+ let h=pageHead('tape','جسمي 📏','كل سانتي يتغير هو تعبك يبان 💕','p-pink');
  if(L){const nx=new Date(pday(L.date).getTime()+14*DAYMS);h+=measureDue()?banner('info','جا وقت القياس الجديد.',''):`<p class="mute">القياس الجاي: ${fdate(nx)}</p>`}
  const st={};Z.forEach(z=>{const v=L?.v?.[z.k],pv=P?.v?.[z.k];st[z.k]=zStatus(z,v!=null&&pv!=null?v-pv:null)});
  const side=ks=>ks.map(k=>{const z=Z.find(x=>x.k===k),v=L?.v?.[k],pv=P?.v?.[k],df=v!=null&&pv!=null?v-pv:null;
@@ -674,7 +736,7 @@ function vClasses(){const sel=UI.cday||(UI.cday=dkey()),ws=weekStart(sel),today=
  const sess=S.sessions.filter(s=>dkey(new Date(s.date))===sel);
  const li=c=>{const s=cStatus(c);return `<div class="cli"><div class="tm">${ftime(c.at)}</div><div class="grow"><b>${esc(c.name)}</b>${c.desc?`<p class="mute clamp">${esc(c.desc)}</p>`:''}${s.k==='warn'?`<p><span class="chip warn">⚠︎ تنبيه</span> <span style="font-size:15px">${s.t}</span></p>`:`<p><span class="chip ok">✓ ${s.t}</span></p>`}</div><button class="btn sm ghost" data-act="cdel" data-id="${c.id}" aria-label="حذف">✕</button></div>`};
  const selD=pday(sel),defT=sel===today?nowLocal().slice(11):'18:00';
- return `<section class="card"><div class="exh" style="align-items:center"><button class="btn sm ghost" data-act="cweek" data-d="-7" aria-label="الأسبوع السابق">›</button><h3>${mon}</h3><button class="btn sm ghost" data-act="cweek" data-d="7" aria-label="الأسبوع الجاي">‹</button></div>
+ return `${pageHead('yoga','كلاساتي 🧘‍♀️','يوغا، بيلاتس، زومبا… كلها تحسب يا بيبو ✨','p-yel')}<section class="card"><div class="exh" style="align-items:center"><button class="btn sm ghost" data-act="cweek" data-d="-7" aria-label="الأسبوع السابق">›</button><h3>${mon}</h3><button class="btn sm ghost" data-act="cweek" data-d="7" aria-label="الأسبوع الجاي">‹</button></div>
  <div class="cal">${cal}</div>${sel!==today?'<p style="text-align:center;margin-top:6px"><button class="btn sm ghost" data-act="cday" data-k="'+today+'">رجوع لليوم</button></p>':''}</section>
  <h2>${fdate(selD)}</h2>
  <section class="card">${sess.map(s=>`<div class="cli"><div class="tm">${ftime(s.date)}</div><div class="grow"><b>تمرين يوم ${DL[s.day]}</b><p class="mute">${DAYS[s.day].n} · ${ar(s.sets.length)} جولة</p></div></div>`).join('')}${dc.map(li).join('')}${!dc.length&&!sess.length?'<p class="empty">ما فيه كلاسات هذا اليوم.</p>':''}</section>
@@ -717,7 +779,7 @@ const wTot=k=>(S.wml[k]||[]).reduce((a,x)=>a+(+x.ml||0),0);
 function vWater(){const k=dkey(),ml=wTot(k),g=goalOf(k),L=ml/1000,p=Math.min(1,L/g),n=Math.round(g/.25),c=Math.floor(ml/250),log=S.wml[k]||[];
  const cup=f=>`<svg viewBox="0 0 30 38"><path d="M4 3h22l-3 32H7z" fill="${f?'#5FA8C0':'none'}" stroke="${f?'#4F9DB4':'var(--line)'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
  let wk='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const kk=dkey(d),ll=wTot(kk)/1000,pp=Math.min(1,ll/goalOf(kk));wk+=`<div class="wk"><span>${i?d.toLocaleDateString(LOC,{weekday:'short'}):'اليوم'}</span><div class="wbar${pp>=1?' full':''}"><div style="width:${pp*100}%"></div></div><span>${fmt(ll,2)} ل</span></div>`}
- return `<p class="wquote">${esc(wPhrase())}</p>${waterRing(false)}
+ return `${pageHead('water','اشربي يا بيبو 💧',esc(wPhrase()),'p-sky')}${waterRing(false)}
  <section class="card"><h3>كمية ثانية؟ ✍️</h3>
  <div class="wadd"><input class="inp" id="wN" inputmode="decimal" placeholder="الرقم" aria-label="الكمية"><div class="seg" style="margin:0;grid-template-columns:repeat(3,minmax(0,1fr))"><button class="${UI.wu==='cup'?'on':''}" data-act="wu" data-k="cup">كوب</button><button class="${UI.wu==='l'?'on':''}" data-act="wu" data-k="l">لتر</button><button class="${UI.wu==='ml'?'on':''}" data-act="wu" data-k="ml">مل</button></div></div>
  <button class="btn pri big" data-act="wadd" style="margin-top:8px">أضيفي</button>
@@ -757,7 +819,7 @@ const norm=t=>String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/
 const exFor=m=>Object.keys(EX).filter(id=>EX[id].m===m.id).map(id=>exOf(id));
 function mFilter(){const q=norm(UI.mq).trim();let n=0;document.querySelectorAll('.mc').forEach(c=>{const ok=!q||q.split(/\s+/).every(w=>c.dataset.s.includes(w));c.hidden=!ok;if(ok)n++});const e=$('#mnone');if(e)e.hidden=n>0}
 function vMach(){const f=UI.mf,list=allM().filter(m=>f==='all'||mDays(m).includes(f));
- return `<input class="inp" type="search" id="msq" autocomplete="off" placeholder="🔍 دوري بالعربي أو English… مثلاً hip أو أرداف" value="${esc(UI.mq||'')}" style="margin-top:8px">
+ return `${pageHead('press','الأجهزة 🏋️‍♀️','دوري أي جهاز بالعربي أو English','p-sage')}<input class="inp" type="search" id="msq" autocomplete="off" placeholder="🔍 دوري بالعربي أو English… مثلاً hip أو أرداف" value="${esc(UI.mq||'')}" style="margin-top:8px">
  <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['all','الكل'],['A','يوم أ'],['B','يوم ب'],['C','يوم ج']].map(([k,v])=>`<button class="${f===k?'on':''}" data-act="mf" data-k="${k}">${v}</button>`).join('')}</div>
  <div class="mcards" style="margin-top:12px">${list.map(m=>{const xs=exFor(m);return `<article class="card mc" style="margin:0" data-s="${esc(norm([m.name,m.en,m.mu,m.how,...xs.map(e=>e.n+' '+e.en)].join(' ')))}"><div class="img">${m.img?`<img src="${m.img}" alt="">`:esc(m.en||m.name)}</div><div><h3>${esc(m.name)}</h3>${m.en?`<p class="en">${esc(m.en)}</p>`:''}<p class="mute">💪 ${esc(m.mu)}</p><p>${esc(m.how)}</p>${xs.length?`<div class="exl">${xs.map(e=>`<span class="chip">${esc(e.n)} · <bdi dir="ltr">${esc(e.en)}</bdi></span>`).join('')}</div>`:''}<div class="row" style="margin-top:8px">${mDays(m).map(d=>`<span class="chip">يوم ${DL[d]}</span>`).join('')}<a class="btn sm" href="${esc(m.video||yt(m.q||m.en||m.name))}" target="_blank" rel="noopener">▶ فيديو</a>${m.custom?`<button class="btn sm ghost" data-act="mdelM" data-id="${m.id}">حذف</button>`:''}</div></div></article>`}).join('')}<p class="empty" id="mnone" hidden>ما لقيت شي 🤔 جربي كلمة ثانية</p></div>
  ${UI.mAdd?`<section class="card"><h3>إضافة جهاز من ناديك</h3>
@@ -880,7 +942,7 @@ function splash(){const day=S.draft?.day||nextDay(),tc=todayCls(),el=document.cr
  const q=qDay(),words=q.split(' ').map((w,i)=>`<span class="sw2" style="animation-delay:${(1.0+i*.13).toFixed(2)}s">${esc(w)}</span>`).join(' ');
  const D=4800+q.split(' ').length*130;
  el.innerHTML=`<div class="sp-in"><span class="sp-fl" style="top:-6px;right:8%">✨</span><span class="sp-fl" style="top:40px;left:6%;animation-delay:1s">💧</span><span class="sp-fl" style="top:120px;right:2%;animation-delay:2s">🌸</span><span class="sp-fl" style="top:10px;left:30%;animation-delay:3s">⭐️</span>
- <div class="sp-pop">${mascot('bob')}</div><p class="sp-date sp-r" style="animation-delay:.45s">${fdate(new Date())}</p><h1 class="sp-r" style="animation-delay:.6s">${greetTxt()}</h1><p class="sp-q sp-r" style="animation-delay:.85s">${words}</p>
+ <div class="sp-pop sp-ill">${ILL('press')}</div><p class="sp-date sp-r" style="animation-delay:.45s">${fdate(new Date())}</p><h1 class="sp-r" style="animation-delay:.6s">${greetTxt()}</h1><p class="sp-q sp-r" style="animation-delay:.85s">${words}</p>
  <div class="sp-today sp-r" style="animation-delay:${(1.4+q.split(' ').length*.13).toFixed(2)}s"><span>🏋️‍♀️ دورك اليوم: يوم ${DL[day]} · ${esc(DAYS[day].n)}</span>${tc.length?`<span>🧘‍♀️ عندك كلاس: ${esc(tc.map(c=>c.name).join('، '))}</span>`:''}<span>💧 هدف الموية: ${fmt(goalOf(dkey()))} لتر</span></div>
  <p class="sp-skip">اضغطي أي مكان للدخول</p></div><div class="sp-bar"><span style="animation-duration:${D}ms"></span></div>`;
  document.body.appendChild(el);el.addEventListener('click',()=>A.spgo());setTimeout(()=>A.spgo(),D)}
