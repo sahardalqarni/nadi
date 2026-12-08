@@ -23,7 +23,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#F4F1FC,#17142A);--bg2:light-dark(#EAE4FB,#211C3A);--card:light-dark(#FFFFFF,#231F3B);--card2:light-dark(#FBFAFF,#1F1B35);--soft:light-dark(#EEEAFB,#2E2949);
 --ink:light-dark(#2B2545,#EEEBFA);--ink2:light-dark(#5A5380,#BDB6E0);--mute:light-dark(#6E6890,#A9A3C8);--pri:light-dark(#7A69DA,#B3A8F2);--pri-ink:light-dark(#FFFFFF,#17142A);
---blush:light-dark(#F6E3EC,#3E2B3A);--blush-2:light-dark(#E7C3D6,#5A4560);--ok:light-dark(#2B8A5C,#6CD3A0);--ok-bg:light-dark(#E2F4EA,#1C3328);
+--blush:light-dark(#F6E3EC,#3E2B3A);--blush-2:light-dark(#E7C3D6,#5A4560);--ok:light-dark(#23935D,#6CD3A0);--mint:#3DBE80;--go:#FF9A76;--gold:#FFC94D;--aqua:#5EC8D8;--ok-bg:light-dark(#E2F4EA,#1C3328);
 --warn:light-dark(#9A6412,#E8BA62);--warn-bg:light-dark(#FCF0D6,#3A2F18);--line:light-dark(#E6E1F6,#363052);--edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.06));
 --lav:light-dark(#E8E2FC,#2E2850);--pink:light-dark(#FCE3EC,#3A2438);--sky:light-dark(#E0ECFC,#1E2B45);--yel:light-dark(#FDF0D2,#3A321F);--sage:light-dark(#E6F2EA,#1E3129);
 --wglow1:light-dark(#F8FCFA,#2A3350);--wglow2:light-dark(#DDF0E7,#1F2B3D);
@@ -82,7 +82,7 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .restbar{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;max-width:608px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pri);color:var(--pri-ink);border-radius:18px;padding:10px 16px;box-shadow:0 6px 24px #0003}
 .restbar[hidden]{display:none}
 .greet{margin:6px 0 4px;font-size:20px;font-weight:700}.greet span{display:block;font-size:15px;font-weight:500;color:var(--mute)}
-.wban{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:8;max-width:608px;margin:auto;background:#3F8FA8;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 8px 28px #0004;animation:drop .4s ease-out}
+.wban{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top) + 58px);z-index:8;max-width:608px;margin:auto;background:linear-gradient(135deg,#5EC8D8,#2FA3B8);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 8px 28px #0004;animation:drop .4s ease-out}
 .wban[hidden]{display:none}.wban p{margin:0 0 8px;font-weight:600;font-size:17px}.wban .btn{background:#fff3;color:#fff;border:0}
 @keyframes drop{from{transform:translateY(-20px);opacity:0}}
 .wquote{margin:8px 0 0;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,var(--sky),var(--lav));color:var(--ink);box-shadow:var(--sh);font-weight:600;font-size:17px;text-align:center}
@@ -135,7 +135,7 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .wadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;align-items:center}
 .wadd .seg button{min-height:46px}.stats span{font-size:14px;color:var(--mute)}
 .wbar{height:22px;border-radius:99px;background:var(--soft);overflow:hidden}
-.wbar>div{height:100%;background:linear-gradient(90deg,#7FB8C9,#4F9DB4);border-radius:99px;transition:width .4s}
+.wbar>div{height:100%;background:linear-gradient(90deg,#9BE7EF,#3FB5C9);border-radius:99px;transition:width .4s}
 .wbar.full>div{background:var(--ok)}
 .cups{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px}
 .cups svg{width:30px;height:38px}
@@ -207,7 +207,7 @@ main{padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .tile i{font-style:normal;font-size:22px;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--card);box-shadow:0 4px 10px rgba(80,60,160,.08);margin-bottom:6px}
 .tile span{font-size:14px;color:var(--ink2)}.tile b{font-size:28px;line-height:1.15}.tile small{font-size:13px;color:var(--ink2)}
 .t-lav{background:var(--lav)}.t-pink{background:var(--pink)}.t-sky{background:var(--sky)}.t-yel{background:var(--yel)}
-.tbar{display:block;width:100%;height:7px;border-radius:9px;background:color-mix(in srgb,var(--card) 70%,transparent);margin-top:6px;overflow:hidden}.tbar span{display:block;height:100%;background:linear-gradient(90deg,#9D8EF2,#7A69DA);border-radius:9px}
+.tbar{display:block;width:100%;height:7px;border-radius:9px;background:color-mix(in srgb,var(--card) 70%,transparent);margin-top:6px;overflow:hidden}.tbar span{display:block;height:100%;background:linear-gradient(90deg,#7FDDA9,#3DBE80);border-radius:9px}
 .tile .hb{animation:beat 1s ease-in-out infinite}
 /* water ring */
 .ringbox{position:relative;width:min(270px,78vw);aspect-ratio:1;margin:8px auto}
@@ -264,8 +264,16 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .spin{animation:wig 2.4s ease-in-out infinite}@keyframes wig{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-12deg)}90%{transform:rotate(12deg)}}
 .bdg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .bdg div{display:grid;justify-items:center;gap:2px;text-align:center;padding:12px 4px;border-radius:20px;background:var(--soft);opacity:.55;font-size:13px}
-.bdg div.on{opacity:1;background:linear-gradient(180deg,var(--yel),var(--pink));box-shadow:var(--sh)}
+.bdg div.on{opacity:1;background:linear-gradient(180deg,#FFF1C7,#FFD979);color:#4A3B12;box-shadow:var(--sh)}
 .bdg i{font-style:normal;font-size:30px}
+.btn.go{background:linear-gradient(180deg,#FF9F7E,#EC6A3E);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(255,138,99,.38),inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 1px rgba(160,60,30,.25)}
+.btn.ok{background:linear-gradient(180deg,#6FDCA6,#3DBE80)}
+.wcard .chip,.t-sky .wplus{color:#1F8597}
+.t-yel{background:linear-gradient(180deg,#FFF6DC,#FFE7A8)}
+.ach .spin{filter:drop-shadow(0 3px 6px rgba(255,201,77,.6))}
+.wquote{background:linear-gradient(135deg,#E4F8FA,var(--lav))!important}
+@media(prefers-color-scheme:dark){.t-yel{background:linear-gradient(180deg,#3A321F,#4A3C1A)}.wquote{background:linear-gradient(135deg,#183640,var(--lav))!important}.bdg div.on{background:linear-gradient(180deg,#4A3C1A,#6B5420);color:#FFE7A8}}
+:root[data-theme=dark] .t-yel{background:linear-gradient(180deg,#3A321F,#4A3C1A)}
 </style>
 </head>
 <body>
@@ -417,23 +425,23 @@ function waterRing(home){const k=dkey(),ml=wTot(k),g=goalOf(k)*1000,left=Math.ma
  const R=100,C=2*Math.PI*R,lvl=x=>200-160*x;
  return `<section class="card wcard" id="wring"><div class="exh" style="align-items:center"><h3>${home?'كمّلي دائرة الموية 💧':'موية اليوم 💧'}</h3><span class="chip">الهدف ${fmt(g/1000)} لتر${isGym(k)?' 🏋️‍♀️':''}</span></div>
  <div class="ringbox"><svg viewBox="0 0 240 240" class="wring" role="img" aria-label="دائرة الموية">
- <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6DCC3"/><stop offset="1" stop-color="#9A8BEA"/></linearGradient><radialGradient id="wgl" cx=".5" cy=".38"><stop offset=".5" stop-color="var(--wglow1)"/><stop offset="1" stop-color="var(--wglow2)"/></radialGradient><clipPath id="wcl"><circle cx="120" cy="120" r="80"/></clipPath></defs>
+ <defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE7EF"/><stop offset="1" stop-color="#3FB5C9"/></linearGradient><radialGradient id="wgl" cx=".5" cy=".38"><stop offset=".5" stop-color="var(--wglow1)"/><stop offset="1" stop-color="var(--wglow2)"/></radialGradient><clipPath id="wcl"><circle cx="120" cy="120" r="80"/></clipPath></defs>
  <circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--soft)" stroke-width="16"/>
  <circle class="warc" cx="120" cy="120" r="${R}" fill="none" stroke="url(#wg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" data-o="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 120 120)"/>
  <circle cx="120" cy="120" r="80" fill="url(#wgl)"/>
- <g clip-path="url(#wcl)"><g class="wlev" style="transform:translateY(${lvl(pp)}px)" data-y="${lvl(p)}"><path class="wv1" d="${wavePath()}" fill="#9ED2E0" opacity=".6"/><path class="wv2" d="${wavePath()}" fill="#B9ABF2" opacity=".45"/></g></g>
- <g class="knob" style="transform:rotate(${360*pp}deg);opacity:${p>0?1:0}" data-r="${360*p}"><circle cx="120" cy="20" r="13" fill="var(--card)" stroke="#9A8BEA" stroke-width="4"/></g>
+ <g clip-path="url(#wcl)"><g class="wlev" style="transform:translateY(${lvl(pp)}px)" data-y="${lvl(p)}"><path class="wv1" d="${wavePath()}" fill="#7FD6E2" opacity=".6"/><path class="wv2" d="${wavePath()}" fill="#B5EEF2" opacity=".45"/></g></g>
+ <g class="knob" style="transform:rotate(${360*pp}deg);opacity:${p>0?1:0}" data-r="${360*p}"><circle cx="120" cy="20" r="13" fill="var(--card)" stroke="#3FB5C9" stroke-width="4"/></g>
  </svg><div class="ringc">${p>=1?'<span class="dropi">🎉</span><b>كمّلتيها!</b><span>شاطرة يا بيبو 💜</span>':`<span class="dropi">💧</span><b>${wq(left)}</b><span>باقي عشان تكمّلين الدائرة</span>`}</div></div>
  <div class="wq3"><button class="wt" data-act="wq" data-ml="250"><i>🥛</i><b>كوب</b><small>٢٥٠ مل</small></button><button class="wt" data-act="wq" data-ml="330"><i>🥤</i><b>علبة</b><small>٣٣٠ مل</small></button><button class="wt" data-act="wq" data-ml="500"><i>🍶</i><b>قارورة</b><small>٥٠٠ مل</small></button></div></section>`}
 function miniRing(){const k=dkey(),p=Math.min(1,wTot(k)/(goalOf(k)*1000)),pp=Math.min(1,UI.wPrev??0),R=42,C=2*Math.PI*R,lvl=x=>84-66*x;
- return `<svg viewBox="0 0 100 100" class="wring mini" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6DCC3"/><stop offset="1" stop-color="#9A8BEA"/></linearGradient><clipPath id="wcl2"><circle cx="50" cy="50" r="33"/></clipPath></defs>
+ return `<svg viewBox="0 0 100 100" class="wring mini" aria-hidden="true"><defs><linearGradient id="wg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE7EF"/><stop offset="1" stop-color="#3FB5C9"/></linearGradient><clipPath id="wcl2"><circle cx="50" cy="50" r="33"/></clipPath></defs>
  <circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--card)" stroke-width="9"/><circle class="warc" cx="50" cy="50" r="${R}" fill="none" stroke="url(#wg2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pp)).toFixed(1)}" data-o="${(C*(1-p)).toFixed(1)}" transform="rotate(-90 50 50)"/>
- <circle cx="50" cy="50" r="33" fill="var(--card)"/><g clip-path="url(#wcl2)"><g class="wlev" style="transform:translateY(${lvl(pp)}px)" data-y="${lvl(p)}"><g transform="scale(.42)"><path class="wv1" d="${wavePath()}" fill="#9ED2E0" opacity=".7"/><path class="wv2" d="${wavePath()}" fill="#B9ABF2" opacity=".5"/></g></g></g>
+ <circle cx="50" cy="50" r="33" fill="var(--card)"/><g clip-path="url(#wcl2)"><g class="wlev" style="transform:translateY(${lvl(pp)}px)" data-y="${lvl(p)}"><g transform="scale(.42)"><path class="wv1" d="${wavePath()}" fill="#7FD6E2" opacity=".7"/><path class="wv2" d="${wavePath()}" fill="#B5EEF2" opacity=".5"/></g></g></g>
  <text x="50" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${ar(Math.round(p*100))}٪</text></svg>`}
 function animRing(){const els=document.querySelectorAll('.wring');if(!els.length)return;requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{const a=el.querySelector('.warc'),l=el.querySelector('.wlev'),k=el.querySelector('.knob');a.style.strokeDashoffset=a.dataset.o;l.style.transform=`translateY(${l.dataset.y}px)`;if(k)k.style.transform=`rotate(${k.dataset.r}deg)`})));UI.wPrev=Math.min(1,wTot(dkey())/(goalOf(dkey())*1000))}
 function dash(day){const A=weekAch(),d=S.draft,L=hrList().at(-1),wc=weekCount(),k=dkey(),ml=wTot(k),left=Math.max(0,goalOf(k)*1000-ml);
  const done=(d?.sets||[]).length,total=dayEx(day).reduce((a,b)=>a+(exOf(b).s||3),0);
- return `<div class="anim-in"><section class="hero"><div><h2>${greetTxt()}</h2><p>${esc(qDay())}</p><button class="btn pri" data-act="goex">ابدئي يوم ${DL[day]} ▶</button></div>${mascot('bob')}</section>
+ return `<div class="anim-in"><section class="hero"><div><h2>${greetTxt()}</h2><p>${esc(qDay())}</p><button class="btn go" data-act="goex">ابدئي يوم ${DL[day]} ▶</button></div>${mascot('bob')}</section>
  <div class="tiles">
   <button class="tile t-lav" data-act="goex"><i>🏋️‍♀️</i><span>دور اليوم</span><b>يوم ${DL[day]}</b><small>${done?`${ar(done)} من ${ar(total)} جولة`:esc(DAYS[day].n)}</small><span class="tbar"><span style="width:${total?Math.min(100,done/total*100):0}%"></span></span></button>
   <button class="tile t-pink" data-act="gohr"><i class="hb">💗</i><span>النبض</span><b class="cnt" data-to="${L?.avg??''}">${L?.avg!=null?'٠':'—'}</b><small>${L?'نبضة/د · '+esc(L.label||''):'أضيفي قراءة ✍️'}</small></button>
@@ -535,7 +543,7 @@ function vTimer(){const st=S.settings;
  return `${st.from?`<p class="mute" style="text-align:center">مضبوط على: <b>${esc(st.from)}</b></p>`:''}
  <div class="dial"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="110" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="tring" cx="120" cy="120" r="110" fill="none" stroke="var(--pri)" stroke-width="14" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="691" style="transition:stroke-dashoffset .3s"/></svg>
  <div class="in"><span class="ph" id="tph">جاهزة</span><span class="big" id="tbig">—</span><span class="sub" id="tsub"></span></div></div>
- <div class="row" style="margin-block:10px">${T.on?`<button class="btn pri big grow" data-act="tpause">${T.paused?'كمّلي':'إيقاف مؤقت'}</button><button class="btn big grow" data-act="tstop" style="width:auto">إنهاء</button>`:`<button class="btn pri big" data-act="tstart">ابدئي العد ▶</button>`}</div>
+ <div class="row" style="margin-block:10px">${T.on?`<button class="btn pri big grow" data-act="tpause">${T.paused?'كمّلي':'إيقاف مؤقت'}</button><button class="btn big grow" data-act="tstop" style="width:auto">إنهاء</button>`:`<button class="btn go big" data-act="tstart">ابدئي العد ▶</button>`}</div>
  <section class="card">${setRow('tempo','سرعة التكرار','ثانية',2,5,1)}${setRow('reps','عدد التكرار','تكرار',1,25,1)}${setRow('sets','عدد الجولات','جولة',1,8,1)}${setRow('rest','مدة الراحة','ثانية',60,120,15)}
  <div class="set-r"><span>الصوت: <b>${esc(VO?VO.name:'إنجليزي')}</b></span><button class="btn sm" data-act="vtest">جرّبي الصوت</button></div><label class="tog"><span>إيقاع تحفيزي على نفس السرعة</span><input type="checkbox" data-act="tbeat" ${st.beat?'checked':''} ${T.on?'disabled':''}></label></section>
  <details class="card"><summary>ملاحظات مهمة للآيفون</summary><ol class="how"><li>شغّلي السماعة قبل ما تضغطين «ابدئي».</li><li>خلي الجوال مفتوح قدامك؛ الأداة تمنع الشاشة تنطفي. لو قفلتيها يوقف الصوت (قيد في الآيفون ما له حل في صفحات الويب).</li><li>لو ما طلع صوت: تأكدي إن زر الصامت مو مفعّل، </li><li>الصوت أنثى بالإنجليزي. لو طلع صوت رجالي: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← English، ونزّلي Samantha أو Ava.</li></ol></details>`}
@@ -826,7 +834,7 @@ function splash(){const day=S.draft?.day||nextDay(),tc=todayCls(),el=document.cr
  el.innerHTML=`<div class="sp-in"><span class="sp-fl" style="top:-6px;right:8%">✨</span><span class="sp-fl" style="top:40px;left:6%;animation-delay:1s">💧</span><span class="sp-fl" style="top:120px;right:2%;animation-delay:2s">🌸</span><span class="sp-fl" style="top:10px;left:30%;animation-delay:3s">⭐️</span>
  ${mascot('bob')}<p class="sp-date">${fdate(new Date())}</p><h1>${greetTxt()}</h1><p class="sp-q" id="spq">${esc(qDay())}</p>
  <div class="sp-today"><span>🏋️‍♀️ دورك اليوم: يوم ${DL[day]} · ${esc(DAYS[day].n)}</span>${tc.length?`<span>🧘‍♀️ عندك كلاس: ${esc(tc.map(c=>c.name).join('، '))}</span>`:''}<span>💧 هدف الموية: ${fmt(goalOf(dkey()))} لتر</span></div>
- <button class="btn pri big" data-act="spgo">يلا نبدأ ✨</button><button class="btn ghost sm" data-act="spq">جملة ثانية 🔄</button></div>`;
+ <button class="btn go big" data-act="spgo">يلا نبدأ ✨</button><button class="btn ghost sm" data-act="spq">جملة ثانية 🔄</button></div>`;
  document.body.appendChild(el)}
 route();
 splash();
