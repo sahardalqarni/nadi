@@ -144,7 +144,8 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .mcards{display:grid;gap:10px}
 .mc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
 .mc .img{width:84px;height:84px;border-radius:16px;background:var(--blush);display:grid;place-items:center;overflow:hidden;font-size:13px;font-weight:700;color:var(--pri);text-align:center;padding:4px;direction:ltr}
-.mc .img img{width:100%;height:100%;object-fit:cover}
+.mc .img img{width:100%;height:100%;object-fit:cover;object-position:top;cursor:zoom-in}.mc .img:has(img){padding:0;background:#1d1a24}
+.zoom{position:fixed;inset:0;z-index:95;background:rgba(30,22,44,.82);display:grid;place-items:center;padding:24px;animation:fadeIn .2s}.zoom img{max-width:100%;max-height:86vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}.zoom p{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));color:#fff;font-weight:700;margin:0}@keyframes fadeIn{from{opacity:0}}
 .mc p{font-size:15px}
 details{margin-block:10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 textarea.inp{min-height:120px;direction:ltr;font-size:14px}
@@ -398,15 +399,24 @@ const BM=[
 {id:'cable',name:'الكيبل',en:'Cable',mu:'متعدد',how:'بكرة ارتفاعها يتعدّل. غيّري المقبض حسب التمرين، وخلي الحركة بطيئة ومتحكّمة.',q:'cable machine exercises women'},
 {id:'smith',name:'جهاز سميث',en:'Smith Machine',mu:'متعدد',how:'بار ماشي على سكة ثابتة. فكّي القفل بلفّة اليد، وقدّمي رجولك شوي عشان تشتغل الأرداف.',q:'smith machine glute exercises'},
 {id:'hipthrust',name:'جهاز الهيب ثرست',en:'Hip Thrust',mu:'الأرداف',how:'أعلى ظهرك على المسند، ارفعي الحوض لين يصير جسمك خط مستقيم، واعصري الأرداف ثانية فوق.',q:'hip thrust machine form'},
-{id:'legcurl',name:'جهاز ثني الأرجل',en:'Leg Curl',mu:'خلفية الفخذ',how:'المسند فوق الكعب، اثني رجلك لتحت بقوة، ورجّعي ببطء بثلاث ثواني.',q:'seated leg curl form'},
-{id:'legext',name:'جهاز مد الأرجل',en:'Leg Extension',mu:'أمامية الفخذ',how:'ظهرك على المسند، مدّي رجولك لين تستقيم، وقفي ثانية فوق ونزّلي ببطء.',q:'leg extension form'},
-{id:'abductor',name:'جهاز فتح الأرجل',en:'Abductor',mu:'جانب الأرداف',how:'ميلي لقدّام شوي عشان تشتغل الأرداف أكثر، افتحي للآخر ورجّعي بتحكّم.',q:'hip abductor machine lean forward glutes'},
+{id:'legcurl',name:'جهاز ثني الأرجل (منبطحة)',en:'Prone Leg Curl',mu:'خلفية الفخذ',how:'انبطحي على بطنك، المسند خلف الكاحل تمامًا وركبتك على محور الجهاز. اثني لفوق بقوة ورجّعي ببطء بثلاث ثواني 🍑',q:'prone lying leg curl form',img:'img/m-legcurl.jpg'},
+{id:'legext',name:'جهاز مد الأرجل',en:'Leg Extension',mu:'أمامية الفخذ',how:'عدّلي المسند لين ركبتك تكون على محور الجهاز. مدّي رجولك لين تستقيم، وقفي ثانية فوق ونزّلي ببطء.',q:'leg extension form',img:'img/m-legext.jpg'},
+{id:'abductor',name:'جهاز فتح الأرجل 3D',en:'3D Multi Abductor',img:'img/m-abductor.jpg',mu:'جانب الأرداف',how:'ميلي لقدّام شوي عشان تشتغل الأرداف أكثر، افتحي للآخر ورجّعي بتحكّم.',q:'hip abductor machine lean forward glutes'},
+{id:'glutepress',name:'جهاز ضغط الأرداف',en:'Glute Press (Glutebuilder)',mu:'الأرداف',how:'على ركبك وساعديك، رجل وحدة على المنصة. ادفعي لورا وفوق من الكعب لين تنفرد رجلك، واعصري الأرداف فوق.',q:'glutebuilder glute press',img:'img/m-glutepress.jpg'},
+{id:'glutesquat',name:'جهاز سكوات الأرداف',en:'Glute Squat (Glutebuilder)',mu:'الأرداف والفخذ',how:'الوسادات على كتوفك ورجولك قدّام شوي. انزلي لورا كأنك تقعدين، واطلعي بدفعة من الكعب.',q:'glutebuilder glute squat',img:'img/m-glutesquat.jpg'},
+{id:'hipext45',name:'جهاز مد الحوض 45°',en:'Dual 45 Hip Extension',mu:'الأرداف وخلفية الفخذ',how:'الحوض على الوسادة وكعبك ثابت. انزلي بظهر مستقيم، واطلعي بعصرة الأرداف لين جسمك خط واحد. لا تقوّسين ظهرك فوق.',q:'45 degree hip extension glutes',img:'img/m-hipext45.jpg'},
+{id:'kneeliso',name:'جهاز عزل الأرداف بالركبة',en:'Kneeling Glute Isolator',mu:'الأرداف',how:'على ركبة وحدة والثانية على الذراع. ادفعي لورا وفوق بالأرداف. لا تسحبين البار بيدك وقت التمرين ✋',q:'kneeling glute isolator machine',img:'img/m-kneeliso.jpg'},
+{id:'pendkick',name:'جهاز الركلة الخلفية',en:'Pendulum Kick Back',mu:'الأرداف',how:'واقفة، رجل على المنصة والثانية على الدعّامة. اركلي لورا وفوق بتحكّم، وارجعي ببطء بدون ما ينحني ظهرك.',q:'pendulum glute kickback machine',img:'img/m-pendkick.jpg'},
+{id:'latraise',name:'جهاز الرفرفة الجانبي',en:'Lateral Raise Machine',mu:'الأكتاف الجانبية',how:'ظهرك مستقيم وكتوفك على المسند، ساعدك على الوسائد ومسكة خفيفة. ارفعي بالكوع لمستوى الكتف ونزّلي ببطء.',q:'lateral raise machine form',img:'img/m-latraise.jpg'},
+{id:'chestpress',name:'جهاز ضغط الصدر',en:'Converging Chest Press',mu:'الصدر',how:'عدّلي الكرسي لين المقابض تجي بنص صدرك. ادفعي لقدّام بدون ما تقفلين الكوع، ورجّعي ببطء.',q:'converging chest press machine',img:'img/m-chestpress.jpg'},
+{id:'supine',name:'جهاز ضغط الصدر بالأوزان',en:'Supine Press',mu:'الصدر',how:'ممددة على الكرسي ورجولك على الأرض. ادفعي المقابض لفوق ونزّلي لين مستوى الصدر بتحكّم. الأوزان أقراص تحطّينها بنفسك.',q:'plate loaded supine chest press',img:'img/m-supine.jpg'},
+{id:'abcrunch',name:'جهاز البطن',en:'Abdominal Crunch',mu:'البطن',how:'عدّلي الكرسي لين أعلى ظهرك على المسند. انحني لقدّام بعضلات البطن مو بيدك، ورجّعي ببطء.',q:'abdominal crunch machine form',img:'img/m-abcrunch.jpg'},
 {id:'dumbbell',name:'الدمبلز',en:'Dumbbells',mu:'متعدد',how:'أوزان حرة، تنفع بديل لما الأجهزة مشغولة. ركّزي على الحركة الصح قبل الوزن.',q:'dumbbell exercises women'}];
 const EX={
 hip_thrust:{n:'هيب ثرست',m:'hipthrust',s:4,r:[8,12],rest:90,w:20,alt:'smith_bridge',q:'machine hip thrust form'},
-smith_squat:{n:'سكوات سميث',m:'smith',s:3,r:[8,12],rest:90,w:10,alt:'goblet',q:'smith machine squat glutes'},
-legpress:{n:'ليق برس برجول عالية',m:'legpress',s:3,r:[10,15],rest:75,w:30,alt:'db_lunge',q:'leg press high feet glutes'},
-leg_curl:{n:'ثني الأرجل',m:'legcurl',s:3,r:[10,15],rest:60,w:15,alt:'cable_pullthrough',q:'seated leg curl form'},
+smith_squat:{n:'سكوات سميث',m:'smith',s:3,r:[8,12],rest:90,w:10,alt:'glute_squat',q:'smith machine squat glutes'},
+legpress:{n:'ليق برس برجول عالية',m:'legpress',s:3,r:[10,15],rest:75,w:30,alt:'glute_press',q:'leg press high feet glutes'},
+leg_curl:{n:'ثني الأرجل منبطحة',m:'legcurl',s:3,r:[10,15],rest:60,w:15,alt:'cable_pullthrough',q:'prone lying leg curl form'},
 abductor:{n:'فتح الأرجل',m:'abductor',s:3,r:[12,20],rest:60,w:25,alt:'cable_abduction',q:'abductor machine glutes'},
 lat_pulldown:{n:'سحب علوي',m:'latpull',s:4,r:[8,12],rest:75,w:20,alt:'db_row',q:'lat pulldown form'},
 seated_row:{n:'سحب أرضي',m:'row',s:3,r:[10,12],rest:75,w:20,alt:'cable_row_1arm',q:'seated row form'},
@@ -414,9 +424,14 @@ smith_press:{n:'ضغط أكتاف سميث',m:'smith',s:3,r:[8,12],rest:90,w:5,a
 lateral_raise:{n:'رفرفة جانبي بالكيبل',m:'cable',s:3,r:[12,15],rest:60,w:2.5,alt:'db_lateral',q:'cable lateral raise'},
 face_pull:{n:'فيس بول بالكيبل',m:'cable',s:3,r:[12,15],rest:60,w:7.5,alt:'db_reardelt',q:'cable face pull'},
 triceps:{n:'ترايسبس بالكيبل',m:'cable',s:3,r:[10,15],rest:60,w:7.5,alt:'db_overhead_tri',q:'cable triceps pushdown'},
-smith_rdl:{n:'رومانيان ديدلفت سميث',m:'smith',s:3,r:[8,12],rest:90,w:10,alt:'db_rdl',q:'smith machine romanian deadlift glutes'},
+smith_rdl:{n:'رومانيان ديدلفت سميث',m:'smith',s:3,r:[8,12],rest:90,w:10,alt:'hip_ext45',q:'smith machine romanian deadlift glutes'},
 kickback:{n:'ركلة خلفية بالكيبل',m:'cable',s:3,r:[12,15],rest:60,w:5,alt:'smith_bridge',q:'cable glute kickback'},
 split_squat:{n:'سبلت سكوات سميث',m:'smith',s:3,r:[8,12],rest:75,w:5,alt:'db_lunge',q:'smith machine split squat glutes'},
+lat_raise_m:{n:'رفرفة جانبي بالجهاز',m:'latraise',s:3,r:[12,15],rest:60,w:5,alt:'lateral_raise',q:'lateral raise machine form'},
+pend_kick:{n:'ركلة خلفية بالجهاز',m:'pendkick',s:3,r:[12,15],rest:60,w:10,alt:'kneel_iso',q:'pendulum glute kickback machine'},
+chest_press:{n:'ضغط صدر بالجهاز',m:'chestpress',s:3,r:[10,12],rest:75,w:10,alt:'supine_press',q:'converging chest press machine'},
+supine_press:{n:'ضغط صدر ممددة',m:'supine',s:3,r:[10,12],rest:75,w:10,alt:'chest_press',q:'plate loaded supine chest press'},
+ab_crunch:{n:'كرنش بطن بالجهاز',m:'abcrunch',s:3,r:[12,15],rest:45,w:10,q:'abdominal crunch machine form'},
 leg_ext:{n:'مد الأرجل',m:'legext',s:3,r:[12,15],rest:60,w:15,alt:'goblet',q:'leg extension form'},
 smith_bridge:{n:'جسر أرداف سميث',m:'smith',w:10,q:'smith machine glute bridge'},
 goblet:{n:'سكوات بالدمبل',m:'dumbbell',w:8,q:'goblet squat form'},
@@ -429,11 +444,15 @@ db_press:{n:'ضغط أكتاف دمبلز',m:'dumbbell',w:4,q:'seated dumbbell s
 db_lateral:{n:'رفرفة جانبي دمبلز',m:'dumbbell',w:2,q:'dumbbell lateral raise'},
 db_reardelt:{n:'رفرفة خلفي دمبلز',m:'dumbbell',w:2,q:'rear delt fly dumbbell'},
 db_overhead_tri:{n:'ترايسبس فوق الراس',m:'dumbbell',w:4,q:'overhead dumbbell triceps extension'},
-db_rdl:{n:'رومانيان بالدمبلز',m:'dumbbell',w:6,q:'dumbbell romanian deadlift'}};
-const EN={hip_thrust:'Machine Hip Thrust',smith_squat:'Smith Machine Squat',legpress:'Leg Press (High Feet)',leg_curl:'Seated Leg Curl',abductor:'Hip Abduction Machine',lat_pulldown:'Lat Pulldown',seated_row:'Seated Cable Row',smith_press:'Smith Shoulder Press',lateral_raise:'Cable Lateral Raise',face_pull:'Cable Face Pull',triceps:'Cable Triceps Pushdown',smith_rdl:'Smith Romanian Deadlift',kickback:'Cable Glute Kickback',split_squat:'Smith Split Squat',leg_ext:'Leg Extension',smith_bridge:'Smith Glute Bridge',goblet:'Goblet Squat',db_lunge:'Dumbbell Lunges',cable_pullthrough:'Cable Pull-Through',cable_abduction:'Cable Hip Abduction',db_row:'One-Arm Dumbbell Row',cable_row_1arm:'Single-Arm Cable Row',db_press:'Dumbbell Shoulder Press',db_lateral:'Dumbbell Lateral Raise',db_reardelt:'Dumbbell Rear Delt Fly',db_overhead_tri:'Overhead Triceps Extension',db_rdl:'Dumbbell Romanian Deadlift'};
+db_rdl:{n:'رومانيان بالدمبلز',m:'dumbbell',w:6,q:'dumbbell romanian deadlift'},
+glute_press:{n:'ضغط أرداف بالجهاز',m:'glutepress',w:20,q:'glutebuilder glute press'},
+glute_squat:{n:'سكوات أرداف بالجهاز',m:'glutesquat',w:10,q:'glutebuilder glute squat'},
+hip_ext45:{n:'مد الحوض 45°',m:'hipext45',w:0,q:'45 degree hip extension glutes'},
+kneel_iso:{n:'عزل أرداف بالركبة',m:'kneeliso',w:10,q:'kneeling glute isolator machine'}};
+const EN={hip_thrust:'Machine Hip Thrust',smith_squat:'Smith Machine Squat',legpress:'Leg Press (High Feet)',leg_curl:'Prone Leg Curl',lat_raise_m:'Lateral Raise Machine',pend_kick:'Pendulum Kick Back',chest_press:'Converging Chest Press',supine_press:'Supine Press',ab_crunch:'Abdominal Crunch',glute_press:'Glute Press',glute_squat:'Glute Squat',hip_ext45:'Dual 45 Hip Extension',kneel_iso:'Kneeling Glute Isolator',abductor:'3D Multi Abductor',lat_pulldown:'Lat Pulldown',seated_row:'Seated Cable Row',smith_press:'Smith Shoulder Press',lateral_raise:'Cable Lateral Raise',face_pull:'Cable Face Pull',triceps:'Cable Triceps Pushdown',smith_rdl:'Smith Romanian Deadlift',kickback:'Cable Glute Kickback',split_squat:'Smith Split Squat',leg_ext:'Leg Extension',smith_bridge:'Smith Glute Bridge',goblet:'Goblet Squat',db_lunge:'Dumbbell Lunges',cable_pullthrough:'Cable Pull-Through',cable_abduction:'Cable Hip Abduction',db_row:'One-Arm Dumbbell Row',cable_row_1arm:'Single-Arm Cable Row',db_press:'Dumbbell Shoulder Press',db_lateral:'Dumbbell Lateral Raise',db_reardelt:'Dumbbell Rear Delt Fly',db_overhead_tri:'Overhead Triceps Extension',db_rdl:'Dumbbell Romanian Deadlift'};
 const DAYS={A:{n:'أرداف وأرجل',ex:['hip_thrust','smith_squat','legpress','leg_curl','abductor']},
-B:{n:'ظهر وأكتاف وذراع',ex:['lat_pulldown','seated_row','smith_press','lateral_raise','face_pull','triceps']},
-C:{n:'أرداف مع جسم كامل',ex:['smith_rdl','kickback','split_squat','leg_ext','seated_row','abductor']}};
+B:{n:'ظهر وأكتاف وذراع',ex:['lat_pulldown','seated_row','smith_press','lat_raise_m','face_pull','triceps']},
+C:{n:'أرداف مع جسم كامل',ex:['smith_rdl','pend_kick','split_squat','leg_ext','seated_row','abductor']}};
 const DL={A:'أ',B:'ب',C:'ج'},DS={A:'أرداف وأرجل',B:'ظهر وذراع',C:'جسم كامل'};
 const Z=[{k:'shoulder',n:'الكتف',g:'up',x:146,y:88},{k:'chest',n:'الصدر',g:null,x:100,y:118},{k:'arm',n:'الذراع',g:null,x:46,y:148},{k:'waist',n:'الخصر',g:'down',x:100,y:178},{k:'belly',n:'البطن',g:'down',x:100,y:210},{k:'glutes',n:'الأرداف',g:'up',x:136,y:242},{k:'thigh',n:'الفخذ',g:'up',x:82,y:300},{k:'calf',n:'السمانة',g:null,x:84,y:372}];
 const CT={legs:'أرجل',full:'جسم كامل',cardio:'كارديو',mobility:'موبلتي',recovery:'استشفاء',other:'غيره'};
@@ -975,7 +994,7 @@ function mFilter(){const q=norm(UI.mq).trim();let n=0;document.querySelectorAll(
 function vMach(){const f=UI.mf,list=allM().filter(m=>f==='all'||mDays(m).includes(f));
  return `${pageHead('press','الأجهزة 🏋️‍♀️','دوري أي جهاز بالعربي أو English','p-sage')}<input class="inp" type="search" id="msq" autocomplete="off" placeholder="🔍 دوري بالعربي أو English… مثلاً hip أو أرداف" value="${esc(UI.mq||'')}" style="margin-top:8px">
  <div class="seg" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['all','الكل'],['A',DS.A],['B',DS.B],['C',DS.C]].map(([k,v])=>`<button class="${f===k?'on':''}" data-act="mf" data-k="${k}">${v}</button>`).join('')}</div>
- <div class="mcards" style="margin-top:12px">${list.map(m=>{const xs=exFor(m);return `<article class="card mc" style="margin:0" data-s="${esc(norm([m.name,m.en,m.mu,m.how,...xs.map(e=>e.n+' '+e.en)].join(' ')))}"><div class="img">${m.img?`<img src="${m.img}" alt="">`:esc(m.en||m.name)}</div><div><h3>${esc(m.name)}</h3>${m.en?`<p class="en">${esc(m.en)}</p>`:''}<p class="mute">💪 ${esc(m.mu)}</p><p>${esc(m.how)}</p>${xs.length?`<div class="exl">${xs.map(e=>`<span class="chip">${esc(e.n)} · <bdi dir="ltr">${esc(e.en)}</bdi></span>`).join('')}</div>`:''}<div class="row" style="margin-top:8px">${mDays(m).map(d=>`<span class="chip">${DS[d]}</span>`).join('')}<a class="btn sm" href="${esc(m.video||yt(m.q||m.en||m.name))}" target="_blank" rel="noopener">▶ فيديو</a>${m.custom?`<button class="btn sm ghost" data-act="mdelM" data-id="${m.id}">حذف</button>`:''}</div></div></article>`}).join('')}<p class="empty" id="mnone" hidden>ما لقيت شي 🤔 جربي كلمة ثانية</p></div>
+ <div class="mcards" style="margin-top:12px">${list.map(m=>{const xs=exFor(m);return `<article class="card mc" style="margin:0" data-s="${esc(norm([m.name,m.en,m.mu,m.how,...xs.map(e=>e.n+' '+e.en)].join(' ')))}"><div class="img">${m.img?`<img src="${m.img}" alt="${esc(m.en)}" data-act="zoom" data-src="${m.img}">`:esc(m.en||m.name)}</div><div><h3>${esc(m.name)}</h3>${m.en?`<p class="en">${esc(m.en)}</p>`:''}<p class="mute">💪 ${esc(m.mu)}</p><p>${esc(m.how)}</p>${xs.length?`<div class="exl">${xs.map(e=>`<span class="chip">${esc(e.n)} · <bdi dir="ltr">${esc(e.en)}</bdi></span>`).join('')}</div>`:''}<div class="row" style="margin-top:8px">${mDays(m).map(d=>`<span class="chip">${DS[d]}</span>`).join('')}<a class="btn sm" href="${esc(m.video||yt(m.q||m.en||m.name))}" target="_blank" rel="noopener">▶ فيديو</a>${m.custom?`<button class="btn sm ghost" data-act="mdelM" data-id="${m.id}">حذف</button>`:''}</div></div></article>`}).join('')}<p class="empty" id="mnone" hidden>ما لقيت شي 🤔 جربي كلمة ثانية</p></div>
  ${UI.mAdd?`<section class="card"><h3>إضافة جهاز من ناديك</h3>
  <label class="fld"><span>الاسم بالعربي</span><input class="inp" id="nmN"></label><label class="fld"><span>الاسم بالإنجليزي (مكتوب على الجهاز)</span><input class="inp" id="nmE" style="direction:ltr" placeholder="e.g. Hip Thrust"></label><label class="fld"><span>العضلة</span><input class="inp" id="nmM" placeholder="مثلاً: الأرداف"></label>
  <label class="fld"><span>طريقة الاستخدام (سطرين)</span><textarea class="inp" id="nmH" style="direction:rtl;min-height:80px"></textarea></label>
@@ -1008,6 +1027,7 @@ const A={
  log(b){setTimeout(()=>cheer('💪'),60);const id=b.dataset.ex,base=b.dataset.base,e=exOf(id,base),c=UI.cur[id],dr=ensureDraft();dr.sets.push({ex:id,base,w:c.w,r:c.r});S.gymDays[dkey()]=true;save();
   const n=dr.sets.filter(x=>x.base===base).length;if(n<e.s){ac();startRest(e.rest,e.n)}else{UI.rest=null;paintRest();toast('برافو بيبو! خلّصتي '+e.n+' 🎉💪')}render()},
  delset(b){ask('تحذفين هالجولة؟','احذفي',()=>{S.draft.sets.splice(+b.dataset.i,1);save();render()})},
+ zoom(b){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${b.dataset.src}" alt=""><p>اضغطي للإغلاق ✨</p>`;z.onclick=()=>z.remove();document.body.appendChild(z)},
  swap(b){const dr=ensureDraft(),base=b.dataset.base;if(dr.swaps[base])delete dr.swaps[base];else dr.swaps[base]=exOf(base).alt;save();render()},
  totimer(b){const e=exOf(b.dataset.ex,b.dataset.base),st=S.settings;st.reps=e.r[1];st.sets=e.s;st.rest=Math.min(120,Math.max(60,e.rest));st.from=e.n+(e.en?' · '+e.en:'');save();location.hash='timer'},
  finish(){const d=S.draft;if(!d||!d.sets.length){toast('سجّلي جولة وحدة على الأقل');return}
