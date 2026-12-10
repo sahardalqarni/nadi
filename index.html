@@ -847,7 +847,7 @@ function chart(el,pts,unit){let drawn=false;const draw=()=>{const W=el.clientWid
 const ZCOL={ok:'#3DBE80',warn:'#E2A23E','':'#A99CEC'};
 const ZREF={shoulder:95,chest:84,waist:64,belly:74,glutes:90,thigh:52,arm:25,calf:33};
 const ZBASE={shoulder:46,chest:38,waist:24,belly:30,glutes:40,thigh:15,arm:9,calf:10};
-function bParams(v){const o={};Object.keys(ZBASE).forEach(k=>{const x=v?.[k],r=x>0?x/ZREF[k]:1;o[k]=ZBASE[k]*Math.min(1.6,Math.max(.6,1+2*(r-1)))});return o}
+function bParams(v){const o={};Object.keys(ZBASE).forEach(k=>{const x=v?.[k],r=x>0?x/ZREF[k]:1;o[k]=ZBASE[k]*Math.min(1.4,Math.max(.7,r))});return o}
 function crPath(pts){const n=pts.length,f=v=>v.toFixed(1);let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
  for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d+'Z'}
 function bGeom(q){const hs=q.shoulder,hc=q.chest,hw=q.waist,hb=q.belly,hh=q.glutes,ht=q.thigh,ha=q.arm,hk=q.calf;
@@ -860,19 +860,17 @@ function bGeom(q){const hs=q.shoulder,hc=q.chest,hw=q.waist,hb=q.belly,hh=q.glut
  return{torso,leg,arm,rings:{shoulder:[[100,92,hs+2,8]],chest:[[100,124,hc+2,8]],waist:[[100,178,hw+2,6]],belly:[[100,206,hb+2,7]],glutes:[[100,240,hh+2,9]],thigh:two(lx,296,ht+2,5),calf:two(lx,368,hk+2,4),arm:two(ax,150,ha+2,3.5)}}}
 const arcD=(e,top)=>{const[cx,cy,rx,ry]=e;return `M${(cx-rx).toFixed(1)} ${cy}A${rx.toFixed(1)} ${ry} 0 0 ${top?1:0} ${(cx+rx).toFixed(1)} ${cy}`};
 const MIR='translate(200 0) scale(-1 1)';
-function dq(q){const a=UI.bAmp;if(!a)return q;const o={};Object.keys(q).forEach(k=>o[k]=Math.min(ZBASE[k]*1.7,Math.max(ZBASE[k]*.5,a[k]+(q[k]-a[k])*4)));return o}
-const BCOL={main:'url(#bmain)',gain:'#5CCB8F',lost:'#8EC9F0',build:'#5CCB8F',cut:'#F3C76B'};
-function bodySvg(st,q,ref,mode,glow){const g=bGeom(dq(q)),r=ref?bGeom(ref):null;
+function dq(q){return q;const a=UI.bAmp;if(!a)return q;const o={};Object.keys(q).forEach(k=>o[k]=Math.min(ZBASE[k]*1.7,Math.max(ZBASE[k]*.5,a[k]+(q[k]-a[k])*4)));return o}
+const PINK='#EC6FAF';const BCOL={main:'url(#bmain)',gain:'#5CCB8F',lost:'#8EC9F0',build:'#5CCB8F',cut:'#F3C76B'};
+function bodySvg(st,q,ref,mode,glow,lab){const g=bGeom(dq(q)),r=ref?bGeom(ref):null;
+ const lb=lab?lab.map(([k,t,need])=>{const e=g.rings[k]?.[0];if(!e)return '';const x=k==='thigh'?e[0]-4:e[0],y=e[1]+(k==='shoulder'?-12:k==='glutes'?14:-10),w=t.length*6.4+14;return `<g class="tlab"><rect x="${(x-w/2).toFixed(1)}" y="${y-8}" width="${w.toFixed(1)}" height="16" rx="8" fill="${need?PINK:'#fff'}" stroke="${need?'#fff':'#D9539A'}" stroke-width="1"/><text x="${x.toFixed(1)}" y="${y+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${need?'#fff':'#B23C7D'}" direction="ltr">${t}</text></g>`}).join(''):'';
  const gl=glow?Object.entries(glow).map(([k,c])=>(g.rings[k]||[]).map(([cx,cy,rx])=>`<ellipse cx="${cx}" cy="${cy}" rx="${(rx+8).toFixed(1)}" ry="${k==='glutes'?20:k==='thigh'||k==='calf'||k==='arm'?16:14}" fill="${c}"/>`).join('')).join(''):'';
  const set=p=>`<use href="#${p}Arm"/><use href="#${p}Arm" transform="${MIR}"/><use href="#${p}Leg"/><use href="#${p}Leg" transform="${MIR}"/><use href="#${p}Torso"/><ellipse cx="100" cy="36" rx="20" ry="24"/><path d="M91 56h18v20H91z" stroke="none"/>`;
  const rings=top=>Z.map((z,i)=>g.rings[z.k].map((e,j)=>`<path class="zr2 ${top?'':(UI.zone===z.k?'zsel':'zring')}" style="--i:${i}" pathLength="1" d="${arcD(e,top)}" data-k="${z.k}" data-j="${j}" data-t="${top?1:0}" stroke="${ZCOL[st[z.k]||'']}" stroke-width="${UI.zone===z.k?4.5:3}" opacity="${top?.35:1}" data-act="zone"/>`).join('')).join('');
  const ro=mode==='chg'?BCOL.lost:BCOL.build,co=mode==='chg'?BCOL.gain:BCOL.cut;
  const body=r&&mode==='chg'?`<g fill="${BCOL.main}" stroke="#B3A5EC" stroke-width="1.2" style="filter:drop-shadow(0 8px 12px rgba(110,90,200,.22))">${set('b')}</g>${gl?`<g clip-path="url(#bclip)" filter="url(#bblur)" opacity=".75">${gl}</g>`:''}<g fill="none" stroke="#7E6CD6" stroke-width="1.4" stroke-dasharray="3 3" opacity=".7"><use href="#rArm"/><use href="#rArm" transform="${MIR}"/><use href="#rLeg"/><use href="#rLeg" transform="${MIR}"/><use href="#rTorso"/></g>`
- :r?`<g fill="${ro}">${set('r')}</g>
-<g fill="${co}" stroke="#B3A5EC" stroke-width="1.2" style="filter:drop-shadow(0 8px 12px rgba(110,90,200,.22))">${set('b')}</g>
-<g fill="${BCOL.main}" clip-path="url(#bclip)">${set('r')}</g>
-${gl?`<g clip-path="url(#bclip)" filter="url(#bblur)" opacity=".75">${gl}</g>`:''}
-${mode==='goal'?`<g fill="none" stroke="#2E8B6E" stroke-width="1.5" stroke-dasharray="4 3" opacity=".85"><use href="#rArm"/><use href="#rArm" transform="${MIR}"/><use href="#rLeg"/><use href="#rLeg" transform="${MIR}"/><use href="#rTorso"/></g>`:''}`
+ :r?`<g fill="${BCOL.main}" stroke="#B3A5EC" stroke-width="1.2" style="filter:drop-shadow(0 8px 12px rgba(110,90,200,.22))">${set('b')}</g>${gl?`<g clip-path="url(#bclip)" filter="url(#bblur)" opacity=".75">${gl}</g>`:''}
+<g fill="none" stroke="#D9539A" stroke-width="1.6" stroke-dasharray="4 3" opacity=".9"><use href="#rArm"/><use href="#rArm" transform="${MIR}"/><use href="#rLeg"/><use href="#rLeg" transform="${MIR}"/><use href="#rTorso"/></g>`
  :`<g fill="${BCOL.main}" stroke="#B3A5EC" stroke-width="1.2" style="filter:drop-shadow(0 8px 12px rgba(110,90,200,.22))">${set('b')}</g>`+(gl?`<g clip-path="url(#bclip)" filter="url(#bblur)" opacity=".75">${gl}</g>`:'');
  return `<svg viewBox="-10 0 220 440" role="img" aria-label="رسمة جسمك من مقاساتك" id="bsvg">
 <defs><linearGradient id="bmain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9CFFB"/><stop offset=".6" stop-color="#C4B6F6"/><stop offset="1" stop-color="#A897EC"/></linearGradient><radialGradient id="fl"><stop offset="0" stop-color="#9A8BEA" stop-opacity=".25"/><stop offset="1" stop-color="#9A8BEA" stop-opacity="0"/></radialGradient>
@@ -881,7 +879,7 @@ ${mode==='goal'?`<g fill="none" stroke="#2E8B6E" stroke-width="1.5" stroke-dasha
 ${r?`<path id="rTorso" d="${r.torso}"/><path id="rLeg" d="${r.leg}"/><path id="rArm" d="${r.arm}"/>`:''}<clipPath id="bclip"><use href="#bTorso"/><use href="#bLeg"/><use href="#bLeg" transform="${MIR}"/><use href="#bArm"/><use href="#bArm" transform="${MIR}"/><ellipse cx="100" cy="36" rx="20" ry="24"/><rect x="91" y="56" width="18" height="20"/></clipPath></defs>
 <ellipse cx="100" cy="420" rx="70" ry="12" fill="url(#fl)"/>
 <g stroke="var(--line)" stroke-width="1" opacity=".8">${[396,408,420,432].map(y=>`<line x1="${10-(y-396)}" x2="${190+(y-396)}" y1="${y}" y2="${y}"/>`).join('')}${[40,70,100,130,160].map(x=>`<line x1="${x}" x2="${100+(x-100)*1.4}" y1="396" y2="436"/>`).join('')}</g>
-${rings(true)}${body}${rings(false)}</svg>`}
+${rings(true)}${body}${rings(false)}${lb}</svg>`}
 let bAnim=0;
 function bApply(q){const el=$('#bsvg');if(!el)return;const g=bGeom(dq(q));el.querySelector('#bTorso').setAttribute('d',g.torso);el.querySelector('#bLeg').setAttribute('d',g.leg);el.querySelector('#bArm').setAttribute('d',g.arm);
  el.querySelectorAll('.zr2').forEach(p=>{const e=g.rings[p.dataset.k]?.[+p.dataset.j];if(e)p.setAttribute('d',arcD(e,p.dataset.t==='1'))})}
@@ -890,24 +888,28 @@ function bMorph(to){const from={...(UI.bq||bParams(null))};cancelAnimationFrame(
  const t0=performance.now(),D=1000,ease=t=>{const c=1.4;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
  const step=now=>{const k=Math.min(1,(now-t0)/D),e=ease(k),q={};Object.keys(to).forEach(x=>q[x]=from[x]+(to[x]-from[x])*e);bApply(q);UI.bq=q;if(k<1)bAnim=requestAnimationFrame(step);else UI.bq=to};bAnim=requestAnimationFrame(step)}
 /* هدف التناسق: مبني على مقاساتها هي */
-function bTarget(v){const t={...v},G=v.glutes,Sh=v.shoulder,W=v.waist,B=v.belly,T=v.thigh;
+function bTarget(v){const t={...v},G=v.glutes,Sh=v.shoulder,W=v.waist,B=v.belly,T=v.thigh,H=S.settings.h;
  if(G&&Sh){t.glutes=Math.max(G,Sh);t.shoulder=Math.max(Sh,Math.round(G*.95))}
- if(W&&(t.glutes||G))t.waist=Math.min(W,Math.round((t.glutes||G)*.72));
+ const Gt=t.glutes||G;
+ if(W){let w=Gt?Gt*.72:W;if(H)w=Math.min(H*.47,Math.max(H*.42,w));t.waist=Math.min(W,Math.round(w))}
  if(B&&B>=(W||0))t.belly=Math.min(B,Math.round((t.waist||B)*1.1));
- if(T&&(t.glutes||G))t.thigh=Math.max(T,Math.round((t.glutes||G)*.56));
+ if(T&&Gt)t.thigh=Math.max(T,Math.round(Gt*.56));
  return t}
+function bmiTxt(){const H=S.settings.h,kg=wList().at(-1)?.kg;if(!H||!kg)return '';const b=Math.round(kg/((H/100)**2)*10)/10;
+ const l=b<18.5?'أقل من الصحي شوي 🌱':b<25?'صحي 💚':b<30?'فوق الصحي شوي 🟡':'نشتغل عليه بهدوء 🟡';return `⚖️ ${fmt(kg)} كجم · مؤشر الكتلة ${b.toFixed(1)} (${l})`}
 const FOC={glutes:{e:'🍑',t:'الأرداف',up:1,ex:['hip_thrust','glute_press','split_squat','abductor'],d:['A','C'],tip:'هذي أهم منطقة في خطتك: خليها أول تمرين وأنتِ نشيطة، وزيدي الوزن شوي شوي لما توصلين 12 تكرار بسهولة.'},
  shoulder:{e:'🤸‍♀️',t:'الأكتاف والظهر',up:1,ex:['lat_raise_m','smith_press','lat_pulldown','face_pull'],d:['B','D'],tip:'الكتف المليان شوي يوازن الأرداف ويخلي الخصر يبان أنحف 😉 ما راح تصيرين عريضة، العضلة تكبر ببطء.'},
  thigh:{e:'🦵',t:'الفخذ',up:1,ex:['smith_squat','legpress','leg_ext','leg_curl'],d:['A','C'],tip:'فخذ قوي يكمّل شكل الأرداف ويحمي الركبة 💪'},
  waist:{e:'〰️',t:'الخصر والبطن',ex:['ab_crunch','dead_bug'],d:['D'],tip:'🙅‍♀️ ما فيه تمرين ينزّل دهون منطقة وحدة. اللي ينزّل الخصر والبطن: 🍗 بروتين بكل وجبة، 🚶‍♀️ مشي 8–10 آلاف خطوة، 😴 نوم 7 ساعات، والتمارين الكبيرة زي السكوات والهيب ثرست. تمارين البطن تشد الجذع وتقويه:'}};
-function propCard(v){const t=bTarget(v),G=v.glutes,W=v.waist;
- if(!G||!W)return `<section class="card"><h3>🎯 طريقك لجسم متناسق</h3><p class="mute">سجّلي الأرداف والخصر على الأقل عشان أحسب لك الهدف والتمارين المناسبة 📏</p></section>`;
+function propCard(v){const t=bTarget(v),G=v.glutes,W=v.waist,H=S.settings.h;
+ const hb=(!H||UI.hEdit)?`<div class="row" style="margin-top:8px"><input class="inp grow" id="hin" inputmode="decimal" placeholder="طولك بالسم، مثلاً 160" value="${H||''}"><button class="btn sm pri" data-act="hset">حفظ</button></div><p class="mute" style="font-size:13px">📏 طولك يخلي هدف الخصر مناسب لجسمك أنتِ</p>`:`<p class="mute" style="font-size:13.5px;margin-top:6px">📏 طولك ${fmt(H)} سم <button class="chip" data-act="hedit">تعديل</button>${bmiTxt()?'<br>'+bmiTxt():''}</p>`;
+ if(!G||!W)return `<section class="card"><h3>🎯 طريقك لجسم متناسق</h3><p class="mute">سجّلي الأرداف والخصر على الأقل عشان أحسب لك الهدف والتمارين المناسبة 📏</p>${hb}</section>`;
  const whr=W/G,wl=whr<.75?['💚 متناسق','ok']:whr<.8?['💚 صحي','ok']:['🟡 نشتغل عليه بهدوء','warn'];
  const gap=k=>v[k]!=null&&t[k]!=null?Math.round((t[k]-v[k])*10)/10:0;
  const items=[];if(gap('glutes')>=1)items.push(['glutes',gap('glutes')]);if(gap('shoulder')>=1)items.push(['shoulder',gap('shoulder')]);if(gap('thigh')>=1)items.push(['thigh',gap('thigh')]);
  const wg=Math.min(gap('waist'),gap('belly'));if(wg<=-1)items.push(['waist',wg]);
  const dn=k=>DAYS[k]?DS[k]:k;
- let h=`<section class="card prop"><h3>🎯 طريقك لجسم متناسق</h3><p class="mute">الهدف محسوب من مقاساتك أنتِ، مو رقم ثابت لكل البنات: أرداف قد الكتف تقريباً، وخصر حوالي 70–75٪ من الأرداف.</p>
+ let h=`<section class="card prop"><h3>🎯 طريقك لجسم متناسق</h3><p class="mute">الهدف محسوب من مقاساتك وطولك أنتِ، مو رقم ثابت لكل البنات: أرداف قد الكتف تقريباً، وخصر حوالي 70–75٪ من الأرداف${H?' وبين 42–47٪ من طولك':''}.</p>${hb}
  <div class="whr"><div><small>الخصر ÷ الأرداف</small><b>${whr.toFixed(2)}</b></div><span class="chip ${wl[1]}">${wl[0]}</span><small class="mute">الصحي أقل من 0.80 · المتناسق 0.70–0.75</small></div>`;
  if(!items.length)h+=`<p class="tip">🎉 مقاساتك متناسقة ما شاء الله! كمّلي على خطتك عشان تحافظين وتقوين 💪</p>`;
  else{h+=`<p style="margin:10px 0 4px;font-weight:700">ركّزي على هذي بالترتيب:</p>`;
@@ -936,13 +938,13 @@ function vBody(){
  const side=ks=>ks.map(k=>{const z=Z.find(x=>x.k===k),v=L?.v?.[k],pv=P?.v?.[k],df=v!=null&&pv!=null?v-pv:null;
   return `<button class="zb ${st[k]}${UI.zone===k?' on':''}" data-act="zone" data-k="${k}"><small class="zd">${df==null?'&nbsp;':df===0?'ثابت':(df>0?'+':'−')+fmt(Math.abs(df))}</small><span class="zc"><b>${v!=null?fmt(v):'—'}</b></span><span class="zn">${z.n}</span></button>`}).join('');
  const LV=latestV(),bv=ms.length>1?(UI.bv||'chg'):'goal',TG=bTarget(LV),glow={};
- if(bv==='chg')Z.forEach(z=>{const a=F?.v?.[z.k],b2=L?.v?.[z.k];const s2=a!=null&&b2!=null?zStatus(z,b2-a):'';if(s2)glow[z.k]=s2==='ok'?'#3DBE80':'#F0B43C'});
- else Z.forEach(z=>{const d=LV[z.k]!=null&&TG[z.k]!=null?TG[z.k]-LV[z.k]:0;if(d>=1)glow[z.k]='#3DBE80';else if(d<=-1)glow[z.k]='#F0B43C'});UI.bAmp=bv==='chg'?bParams(F.v):null;const ref=!L?null:bv==='chg'?bParams(F.v):bParams(TG);
- const lg=bv==='chg'?`<span><i style="background:#C4B6F6"></i>جسمك</span><span><i style="background:#3DBE80;border-radius:50%"></i>تغيّر صح 💚</span><span><i style="background:#F0B43C;border-radius:50%"></i>انتبهي له</span><span><i style="border:2px dashed #7E6CD6;background:none"></i>أول قياس</span>`:`<span><i style="background:#C4B6F6"></i>جسمك الحين</span><span><i style="background:${BCOL.build}"></i>مكان نبني فيه</span><span><i style="background:${BCOL.cut}"></i>مكان ينزل مع الوقت</span>`;
+ if(bv==='chg')Z.forEach(z=>{const a=F?.v?.[z.k],b2=L?.v?.[z.k];const s2=a!=null&&b2!=null?zStatus(z,b2-a):'';if(s2)glow[z.k]=PINK});
+ else Z.forEach(z=>{const d=LV[z.k]!=null&&TG[z.k]!=null?TG[z.k]-LV[z.k]:0;if(Math.abs(d)>=1)glow[z.k]=PINK});UI.bAmp=bv==='chg'?bParams(F.v):null;const ref=!L?null:bv==='chg'?bParams(F.v):bParams(TG);
+ const lg=bv==='chg'?`<span><i style="background:#C4B6F6"></i>جسمك</span><span><i style="background:${PINK};border-radius:50%"></i>المناطق اللي تغيّرت</span><span><i style="border:2px dashed #7E6CD6;background:none"></i>أول قياس</span>`:`<span><i style="background:#C4B6F6"></i>جسمك الحين</span><span><i style="background:${PINK};border-radius:50%"></i>نشتغل عليها</span><span><i style="border:2px dashed #D9539A;background:none"></i>الشكل المتناسق</span><span>🎯 الرقم = القياس المستهدف بالسم</span>`;
  h+=measCheck(LV)+`<section class="card"><div class="exh" style="align-items:center"><h3>مقاساتي 📏</h3><span class="chip">${L?sdate(pday(L.date)):'بالسنتيمتر'}</span></div>
  ${L?`<div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0"><button class="${bv==='chg'?'on':''}" data-act="bview" data-v="chg"${ms.length>1?'':' disabled'}>📈 التغيير</button><button class="${bv==='goal'?'on':''}" data-act="bview" data-v="goal">🎯 الهدف</button></div>`:''}
- <div class="bwrap" style="margin-top:8px"><div class="bcol">${side(['shoulder','chest','waist','belly'])}</div><div class="bfig">${bodySvg(st,UI.bq||bParams(null),ref,bv,L?glow:null)}</div><div class="bcol">${side(['arm','glutes','thigh','calf'])}</div></div>
- ${L?`<div class="blg">${lg}</div>`:''}<p class="mute" style="margin-top:6px;text-align:center">${!L?'✨ سجّلي أول قياس وتتشكل الرسمة على مقاساتك':bv==='chg'?'✨ مقارنة بأول قياس، والفرق مكبّر 3 مرات عشان يبان':ms.length>1?'✨ الخط المنقّط الأخضر = شكل الهدف المتناسق':'✨ الخط المنقّط الأخضر = شكل الهدف المتناسق<br>📈 بعد القياس الثاني يطلع لك التغيير بالألوان'}</p></section>`;
+ <div class="bwrap" style="margin-top:8px"><div class="bcol">${side(['shoulder','chest','waist','belly'])}</div><div class="bfig">${bodySvg(st,UI.bq||bParams(null),ref,bv,L?glow:null,L&&bv==='goal'?['shoulder','waist','belly','glutes','thigh'].filter(k=>TG[k]!=null).map(k=>[k,fmt(TG[k]),Math.abs(TG[k]-LV[k])>=1]):null)}</div><div class="bcol">${side(['arm','glutes','thigh','calf'])}</div></div>
+ ${L?`<div class="blg">${lg}</div>`:''}<p class="mute" style="margin-top:6px;text-align:center">${!L?'✨ سجّلي أول قياس وتتشكل الرسمة على مقاساتك':bv==='chg'?'✨ مقارنة بأول قياس · الرسمة بنفس نسب مقاساتك':ms.length>1?'✨ الأرقام الوردية = القياس المستهدف لكل منطقة':'✨ الأرقام الوردية = القياس المستهدف لكل منطقة<br>📈 بعد القياس الثاني يطلع لك التغيير بالوردي'}</p></section>`;
  if(L)h+=propCard(LV);
  const z=Z.find(x=>x.k===UI.zone),pts=ms.filter(m=>m.v?.[z.k]!=null).map(m=>({t:pday(m.date).getTime(),y:m.v[z.k]}));
  const fz=pts[0],lz=pts.at(-1);
@@ -1380,6 +1382,8 @@ const A={
  ts(b){const k=b.dataset.k,v=S.settings[k]+ +b.dataset.d;S.settings[k]=Math.max(+b.dataset.min,Math.min(+b.dataset.max,v));save();render()},
  tbeat(b){S.settings.beat=b.checked;save()},
  zone(b){UI.zone=b.dataset.k;render()},mopen(){UI.mForm=true;render()},mclose(){UI.mForm=false;render()},
+ hset(){const h=toNum($('#hin')?.value);if(!h||h<120||h>210){toast('اكتبي طولك بالسنتيمتر، مثلاً 160');return}S.settings.h=h;UI.hEdit=false;save();render();bMorph(bParams(latestV()));toast('تم حفظ طولك 💜')},
+ hedit(){UI.hEdit=true;render()},
  bview(e){UI.bv=e.dataset.v;render();bMorph(bParams(latestV()))},
  async msave(){const v={};let any=false;Z.forEach(z=>{const n=toNum($('#mz_'+z.k).value);if(n!=null){v[z.k]=n;any=true}});if(!any){toast('اكتبي مقاس واحد على الأقل');return}
   const m={id:uid(),date:$('#mdate').value||dkey(),v,kg:toNum($('#mkg').value)};
