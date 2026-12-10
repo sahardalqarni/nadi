@@ -153,6 +153,8 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .bmap{display:block;width:100%;max-width:330px;margin:10px auto 0}.bmap .mb{fill:#E9E3F5}.bmap .mp{fill:#F27BA0;animation:mGlow 1.6s ease-in-out infinite}.bmap .ms{fill:#FFC6D9}.bmap text{font-size:11px;fill:#8A7FA3;text-anchor:middle;font-weight:700}@keyframes mGlow{50%{fill:#E2558A}}
 .mlg{display:grid;gap:6px;margin:8px 0 12px}.mlg b{font-size:14px}.mlg div{display:flex;gap:6px;flex-wrap:wrap}.chip.mpc{background:#F27BA0;color:#fff}.chip.msc{background:#FFE0EB;color:#9A3D63}
 .ccard .cdesc{margin:8px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.7);font-size:14px;line-height:1.7;text-align:start}.ccard .exl{margin:6px 0}.cch{margin:10px 0 4px}.cch button{font-size:14px}.cst{font-weight:700;color:#5F7D10;font-size:14px}
+.cwarn{margin:8px 0;padding:10px 12px;border-radius:14px;background:#FFF0C9;color:#8A5D00;font-weight:600;font-size:14px;text-align:start}
+.rec small{display:block;margin-top:8px;font-size:12px}
 .rec{background:linear-gradient(180deg,#EEF7DC,var(--card))}.rec h3{margin:0 0 4px}.rec b{color:#5E4BC4}.rec .row{gap:8px;flex-wrap:wrap}
 .zoom{position:fixed;inset:0;z-index:96;background:rgba(30,22,44,.82);display:grid;place-items:center;padding:24px;animation:fadeIn .2s}.zoom img{max-width:100%;max-height:86vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}.zoom p{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));color:#fff;font-weight:700;margin:0}@keyframes fadeIn{from{opacity:0}}
 .mc p{font-size:15px}
@@ -655,7 +657,7 @@ function vToday(){
  const d=S.draft,day=d?d.day:(UI.day||nextDay()),nd=nextDay();
  let h='';
  const rc=d&&d.sets.length?'':recCard(nd,day),cf=legClassNear();
- if(day==='A'&&cf&&!rc&&String(cf.at).slice(0,10)!==dkey())h+=banner('',`عندك كلاس أرجل «${esc(cf.name)}» ${relT(cf.at)}. الأفضل يكون بينه وبين يوم أ يومين.`,`<button class="btn sm" data-act="pick" data-day="B">العبي يوم ب بداله</button>`);
+ if(day==='A'&&cf&&new Date(cf.at)>Date.now()&&String(cf.at).slice(0,10)!==dkey())h+=banner('',`عندك كلاس أرجل «${esc(cf.name)}» ${relT(cf.at)}. الأفضل يكون بينه وبين يوم أ يومين.`,`<button class="btn sm" data-act="pick" data-day="B">العبي يوم ب بداله</button>`);
  h+=`<div class="seg">${['A','B','C'].map(k=>`<button class="${k===day?'on':''}" data-act="pick" data-day="${k}">${DS[k]}${k===nd?'<small>دورك اليوم</small>':''}</button>`).join('')}</div>`;
  const ls=sorted().filter(s=>s.day===day).at(-1);
  const tc0=todayCls(),cv=!(d&&d.sets.length)&&clsCover(day),cmode=cv&&!UI.day?'class':'ex',cc=tc0.length?classCard(cv?cv.c:(tc0.find(c=>clsMatch(day)?.c.id===c.id)||tc0.find(c=>cInt(c)!=='light')||tc0[0]),day,cmode):'';
@@ -918,29 +920,42 @@ function classCard(c,day,mode){const g=cTags(c),m=clsMatch(day),it=CINT[cInt(c)]
  const msg=!tg.length?'ما قدرت أعرف العضلات من اسم الكلاس ووصفه. لو تكتبين وصف أوضح (مثلاً: أرداف، بطن، ظهر) أقدر أنصحك أحسن 💡'
   :m?`الكلاس ${m.why}، وهذا نفس شغل تمرين اليوم (${esc(DAYS[day].n)}). الأفضل يكون هو تمرينك اليوم 💜`
   :`الكلاس يستهدف ${tg.map(x=>TAGN[x]).join(' و')}، وتمرين اليوم ${esc(DAYS[day].n)}. ما يتعارضون، تقدرين تسوين الاثنين ✨`;
+ const rl=recentLoad(),tired=[...XT(g)].filter(x=>rl.H.has(x)),hard=cInt(c)==='hard';
+ const warn=tired.length?`<p class="cwarn">⚠️ ${tired.map(x=>TAGN[x]).join(' و')} اشتغلت بقوة قبل أقل من 48 ساعة. خلي الكلاس على خفيف (أوزان أخف أو نسخة أسهل من الحركات)، أو اختاري كلاس يستهدف عضلات ثانية 🌿</p>`
+  :mode==='ex'&&hard&&!m?'<p class="cwarn">🔥 الكلاس قوي. لو بتسوين الاثنين نفس اليوم، خلي التمرين أخف من العادة واشربي موية زيادة 💧</p>':'';
  const st=mode==='class'?`✓ الكلاس هو تمرينك اليوم. وتمرين ${DS[day]} ينتظرك المرة الجاية بدون ما يضيع دوره 💜`
   :m?'✓ بتتمرنين برضو 💪 خففي الأوزان شوي لأن الكلاس يشغّل نفس العضلات.':'✓ بتتمرنين برضو 💪 تمارين اليوم تحت 👇';
  return `<section class="card cover ccard"><h3>🧘‍♀️ كلاس اليوم: «${esc(c.name)}»</h3><p class="mute">⏰ ${ftime(c.at)}</p>
  ${c.desc?`<p class="cdesc">${esc(c.desc)}</p>`:''}
  <div class="exl" style="justify-content:center">${tg.map(x=>`<span class="chip">🎯 ${TAGN[x]}</span>`).join('')}<span class="chip int-${cInt(c)}">${it[1]} ${it[0]}</span></div>
- <p>${msg}</p>
+ <p>${msg}</p>${warn}
  <div class="seg cch"><button class="${mode==='class'?'on':''}" data-act="clsch" data-v="class">🧘‍♀️ الكلاس تمريني</button><button class="${mode==='ex'?'on':''}" data-act="clsch" data-v="ex">💪 أبي أتمرن برضو</button></div>
  <p class="cst">${st}</p><a class="btn sm ghost" href="#classes">تفاصيل الكلاس ←</a></section>`}
 const DT={A:['legs'],B:['upper'],C:['legs','upper']};
-const CMPL={core:['B','تشتغلين على الجذع كامل: البطن أمس والظهر اليوم'],upper:['A','توازنين بين الجزء العلوي أمس والسفلي اليوم'],legs:['B','رجولك ترتاح والجزء العلوي يشتغل']};
-function recCard(nd,day){const t0=pday(dkey()).getTime(),from=t0-DAYMS;const yc=S.classes.filter(c=>{const t=new Date(c.at).getTime();return t>=from&&t<t0&&cInt(c)!=='light'});if(!yc.length)return'';
- const R=new Set;yc.forEach(c=>cTags(c).forEach(x=>{if(x==='full')['legs','upper','core'].forEach(y=>R.add(y));else R.add(x)}));
- const rel=['legs','upper','core'].filter(x=>R.has(x));if(!rel.length)return'';
- const nm=yc.map(c=>'«'+esc(c.name)+'»').join(' و'),what=yc.some(c=>cTags(c).includes('full'))?TAGN.full:rel.map(x=>TAGN[x]).join(' و');
- const conf=d=>DT[d].some(x=>R.has(x));const btn=(d,t)=>`<button class="btn sm${d===day?' pri':''}" data-act="pick" data-day="${d}">${d===day?'✓ ':''}${t}</button>`;
+/* حمل آخر 48 ساعة (قبل اليوم): كلاسات + تمارين النادي */
+const XT=g=>{const o=new Set;g.forEach(x=>{if(x==='full')['legs','upper','core'].forEach(y=>o.add(y));else if(['legs','upper','core'].includes(x))o.add(x)});return o};
+const whenTxt=x=>{const y=new Date(pday(dkey()).getTime()-DAYMS);return dkey(new Date(x))===dkey(y)?'أمس':'قبل يومين'};
+function recentLoad(){const t0=pday(dkey()).getTime(),from=Date.now()-H48,L=[];
+ S.classes.forEach(c=>{const t=new Date(c.at).getTime();if(t>=from&&t<t0&&cInt(c)!=='light')L.push({kind:'c',name:c.name,at:c.at,tags:XT(cTags(c)),full:cTags(c).includes('full'),hard:cInt(c)==='hard'})});
+ S.sessions.forEach(x=>{const t=new Date(x.date).getTime();if(t>=from&&t<t0)L.push({kind:'s',name:'تمرين '+DS[x.day],at:x.date,tags:new Set(DT[x.day]),hard:true})});
+ const H=new Set,M=new Set;L.forEach(l=>l.tags.forEach(k=>(l.hard?H:M).add(k)));M.forEach(k=>H.has(k)&&M.delete(k));return{L,H,M}}
+function recCard(nd,day){const{L,H,M}=recentLoad();if(!L.some(l=>l.kind==='c'))return'';
+ if(!H.size&&!M.size)return'';
+ const avoid=d=>DT[d].some(x=>H.has(x)),care=d=>DT[d].some(x=>M.has(x)),clean=d=>!avoid(d)&&!care(d);
+ const btn=(d,t)=>`<button class="btn sm${d===day?' pri':''}" data-act="pick" data-day="${d}">${d===day?'✓ ':''}${t}</button>`;
+ const list=L.map(l=>`${whenTxt(l.at)} ${l.kind==='c'?'كلاس «'+esc(l.name)+'»':esc(l.name)} (${l.full?TAGN.full:[...l.tags].map(x=>TAGN[x]).join(' و')||'كارديو'}${l.kind==='c'?' · '+CINT[l.hard?'hard':'mid'][0]:''})`).join('<br>');
+ const order=['B','A','C'].filter(d=>d!==nd),alt=order.find(clean),altOk=alt||order.find(d=>!avoid(d));
  let body,btns='';
- if(conf(nd)){const alt=['B','A','C'].filter(d=>d!==nd&&!conf(d))[0];
-  if(alt){body=`تمرين اليوم <b>${DS[nd]}</b> يشغّل نفس العضلات، وهي تحتاج راحة 48 ساعة. الأفضل اليوم <b>${DS[alt]}</b> 💡`;btns=btn(alt,'روحي لـ '+DS[alt])+btn(nd,'خليني على '+DS[nd])}
-  else body='الكلاس شغّل الجسم كامل 🔥 خلي اليوم خفيف: كارديو أو موبلتي أو راحة. ولو تبين تتمرنين، خففي الأوزان 🌿'}
- else{const pr=rel.map(x=>CMPL[x]).find(c=>c&&!conf(c[0]));
-  if(pr&&pr[0]!==nd){body=`تمرين اليوم <b>${DS[nd]}</b> مناسب وما يتعارض ✅ تقدرين تكملين عليه، أو روحي لـ <b>${DS[pr[0]]}</b> أفضل عشان ${pr[1]} 💪`;btns=btn(nd,'تمرين اليوم '+DS[nd])+btn(pr[0],'روحي لـ '+DS[pr[0]])}
-  else body=`تمرين اليوم <b>${DS[nd]}</b> يكمّل الكلاس بالضبط ✅ ${pr?pr[1]+' 💪':''}`}
- return `<section class="card rec"><h3>💡 اقتراح بيبو لليوم</h3><p class="mute">أمس كان عندك ${nm}: ${what}.</p><p>${body}</p>${btns?`<div class="row">${btns}</div>`:''}</section>`}
+ if(avoid(nd)){
+  if(alt){body=`تمرين اليوم <b>${DS[nd]}</b> يشغّل عضلات اشتغلت بقوة قبل أقل من 48 ساعة، وهي تحتاج هالوقت عشان تتعافى وتقوى. الأفضل اليوم <b>${DS[alt]}</b> 💡`;btns=btn(alt,'روحي لـ '+DS[alt])+btn(nd,'خليني على '+DS[nd])}
+  else if(altOk){body=`تمرين اليوم <b>${DS[nd]}</b> يشغّل عضلات تعبت قبل أقل من 48 ساعة. لو تبين تتمرنين، <b>${DS[altOk]}</b> أخف عليك بس خففي الأوزان شوي 🌿 أو خليه يوم راحة نشطة.`;btns=btn(altOk,'روحي لـ '+DS[altOk])}
+  else body='جسمك اشتغل كامل بقوة قبل أقل من 48 ساعة 🔥 الأصح اليوم راحة أو شي خفيف: مشي، موبلتي، أو يوغا 🧘‍♀️ العضلات تقوى وقت الراحة مو بس وقت التمرين 💜'}
+ else if(care(nd)){body=`تمرين اليوم <b>${DS[nd]}</b> ينفع، بس الكلاس شغّل نفس العضلات بشدة متوسطة، فخففي الأوزان شوي وركّزي على الحركة الصح 🌿${alt?` أو روحي لـ <b>${DS[alt]}</b> لو تبين العضلات ترتاح أكثر.`:''}`;btns=btn(nd,'تمرين اليوم '+DS[nd])+(alt?btn(alt,'روحي لـ '+DS[alt]):'')}
+ else{const CM={core:'B',upper:'A',legs:'B'},why={core:'تشتغلين على الجذع كامل: البطن بالكلاس والظهر اليوم',upper:'توازنين بين الجزء العلوي والسفلي',legs:'رجولك ترتاح والجزء العلوي يشتغل'};
+  const k=['core','upper','legs'].find(x=>L.some(l=>l.kind==='c'&&l.tags.has(x))&&clean(CM[x]));
+  if(k&&CM[k]!==nd){body=`تمرين اليوم <b>${DS[nd]}</b> مناسب وما يتعارض ✅ تقدرين تكملين عليه، أو روحي لـ <b>${DS[CM[k]]}</b> عشان ${why[k]} 💪`;btns=btn(nd,'تمرين اليوم '+DS[nd])+btn(CM[k],'روحي لـ '+DS[CM[k]])}
+  else body=`تمرين اليوم <b>${DS[nd]}</b> مناسب ويكمّل اللي سويتيه ✅${k?' '+why[k]+' 💪':''}`}
+ return `<section class="card rec"><h3>💡 اقتراح بيبو لليوم</h3><p class="mute">${list}</p><p>${body}</p>${btns?`<div class="row">${btns}</div>`:''}<small class="mute">القاعدة: العضلة اللي اشتغلت بقوة تحتاج 48 ساعة راحة قبل ما تشتغل بقوة مرة ثانية.</small></section>`}
 function coverCard(cv,day){return `<section class="card cover"><h3>اليوم تمرينك هو الكلاس ✨</h3>
  <p><b>«${esc(cv.c.name)}»</b> ${ftime(cv.c.at)}</p><p class="mute">قريت الوصف: الكلاس ${cv.why}، وهذا نفس شغل تمرين اليوم (${esc(DAYS[day].n)}). عشان كذا لغيت التمرين وخليت الكلاس 💜 وتمرين ${DS[day]} ينتظرك المرة الجاية بدون ما يضيع دوره.</p>
  <div class="row" style="margin-top:10px"><a class="btn pri grow" href="#classes">شوفي الكلاس 🧘‍♀️</a><button class="btn ghost" data-act="forceex">أبي أتمرن برضو</button></div></section>`}
