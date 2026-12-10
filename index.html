@@ -169,6 +169,9 @@ p{margin:4px 0}.mute{color:var(--mute);font-size:15px}
 .drc .seg button small{display:block;font-size:11px;color:var(--mute);font-weight:600}
 .role-h{background:#E9E4FB;color:#5E4BC4}.role-c{background:#DCEAFD;color:#2F64B0}.role-i{background:#FDE8F2;color:#A8457A}.role-k{background:#E1F2E4;color:#2F7A46}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 4px;font-size:12.5px;font-weight:700;color:var(--mute)}.flow span{padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--ink2)}
+.bkc{background:linear-gradient(180deg,#FFF5D8,var(--card))}.cyc{background:linear-gradient(180deg,#FBE7F1,var(--card))}.cyc.mini{padding:12px 16px}.cl{margin:6px 0;padding-inline-start:4px;list-style:none;display:grid;gap:6px;line-height:1.7}
+.exch{width:100%;height:200px;display:block;color:var(--ink)}.pstat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}.pstat div{background:var(--soft);border-radius:14px;padding:8px 4px;text-align:center}.pstat small{display:block;font-size:11.5px;color:var(--mute)}.pstat b{font-size:15px}
+.wsum h3 small{font-size:12.5px;color:var(--mute);font-weight:600;display:block}.wsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.wsg div{background:var(--soft);border-radius:16px;padding:10px 4px;text-align:center;display:grid;gap:2px}.wsg i{font-style:normal;font-size:20px}.wsg b{font-size:18px}.wsg small{font-size:11.5px;color:var(--mute);line-height:1.3}.wsg em{font-style:normal;font-size:13px;margin-inline-start:2px}.wsg .up{color:#2F7A46}.wsg .dn{color:#B07A00}
 .rec{background:linear-gradient(180deg,#EEF7DC,var(--card))}.rec h3{margin:0 0 4px}.rec b{color:#5E4BC4}.rec .row{gap:8px;flex-wrap:wrap}
 .zoom{position:fixed;inset:0;z-index:96;background:rgba(30,22,44,.82);display:grid;place-items:center;padding:24px;animation:fadeIn .2s}.zoom img{max-width:100%;max-height:86vh;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}.zoom p{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));color:#fff;font-weight:700;margin:0}@keyframes fadeIn{from{opacity:0}}
 .mc p{font-size:15px}
@@ -527,7 +530,7 @@ const ORD=['one','two','three','four','five','six','seven','eight'];
 /* ---------- التخزين ---------- */
 const DEF=()=>({v:2,machines:[],sessions:[],measurements:[],classes:[],classTpl:[],hr:[],wml:{},gymDays:{},settings:{lastDay:null,tempo:3,reps:12,sets:3,rest:90,beat:true,from:null,wRem:true,wEvery:2,wFrom:10,wTo:22,wLastRem:0},draft:null});
 let S;
-function migrate(){S.settings=Object.assign(DEF().settings,S.settings||{});['classTpl','hr','classes','sessions','measurements','machines'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.wml||typeof S.wml!=='object')S.wml={};if(!S.food||typeof S.food!=='object')S.food={};if(!Array.isArray(S.wt))S.wt=[];if(!S.mimg||typeof S.mimg!=='object')S.mimg={};
+function migrate(){S.settings=Object.assign(DEF().settings,S.settings||{});['classTpl','hr','classes','sessions','measurements','machines'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.wml||typeof S.wml!=='object')S.wml={};if(!S.settings.since)S.settings.since=Date.now();if(!S.cyc||typeof S.cyc!=='object')S.cyc={on:false,start:null,log:[]};if(!S.food||typeof S.food!=='object')S.food={};if(!Array.isArray(S.wt))S.wt=[];if(!S.mimg||typeof S.mimg!=='object')S.mimg={};
  if(S.water){Object.entries(S.water).forEach(([k,c])=>{if(c>0&&!S.wml[k])S.wml[k]=Array.from({length:c},()=>({ml:250,t:pday(k).getTime()}))});delete S.water}
  S.sessions.forEach(x=>{if(x.hrAvg!=null||x.hrMax!=null||x.kcal!=null)S.hr.push({id:uid(),date:x.date,avg:x.hrAvg??null,max:x.hrMax??null,kcal:x.kcal??null,label:'تمرين '+DS[x.day],sid:x.id});delete x.hrAvg;delete x.hrMax;delete x.kcal})}
 function load(){try{const j=JSON.parse(localStorage.getItem(K)||'null');S=Object.assign(DEF(),j||{})}catch(e){S=DEF()}migrate()}
@@ -536,7 +539,7 @@ const getPh=id=>{try{return JSON.parse(localStorage.getItem(K+'.ph.'+id)||'null'
 const setPh=(id,o)=>{try{o?localStorage.setItem(K+'.ph.'+id,JSON.stringify(o)):localStorage.removeItem(K+'.ph.'+id);return true}catch(e){toast('الصور كبيرة على ذاكرة المتصفح. انحفظت المقاسات بدونها.');return false}};
 load();
 
-const UI={fx:{},ft:null,fk:'knee',hm:'avg',wu:'cup',tab:'home',day:null,cur:{},zone:'glutes',mForm:false,mf:'all',mAdd:false,ctype:'legs',rest:null};
+const UI={fx:(S.fxs&&S.fxs.k===dkey())?S.fxs.v:{},ft:null,fk:'knee',hm:'avg',wu:'cup',tab:'home',day:null,cur:{},zone:'glutes',mForm:false,mf:'all',mAdd:false,ctype:'legs',rest:null};
 let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
 
 /* ---------- مساعدات التمرين ---------- */
@@ -549,7 +552,10 @@ function exOf(id,base){
  if(base&&base!==id){const b=exOf(base);e.s=b.s;e.r=b.r;e.rest=b.rest}
  e.id=id;e.en=EN[id]||(id.startsWith('cm_')?(S.machines.find(x=>'cm_'+x.id===id)||{}).en:'')||'';return e}
 const dayEx=d=>DAYS[d].ex.concat(S.machines.filter(m=>(m.days||[]).includes(d)).map(m=>'cm_'+m.id));
-const nextDay=()=>({A:'B',B:'C',C:'D',D:'A'})[S.settings.lastDay]||'A';
+/* الدور الجاي: يتبدّل تحت/فوق، ومن النوعين ياخذ اليوم اللي صار له أطول وقت ما انلعب، عشان لو بدّلتي يوم يرجّعك للي فاتك */
+const nextDay=()=>{const ss=sorted();if(!ss.length)return({A:'B',B:'C',C:'D',D:'A'})[S.settings.lastDay]||'A';
+ const low=d=>d==='A'||d==='C',last=ss.at(-1).day,ld=d=>{const x=ss.filter(s=>s.day===d).at(-1);return x?new Date(x.date).getTime():-1};
+ return DK.filter(d=>low(d)!==low(last)).sort((a,b)=>ld(a)-ld(b)||DK.indexOf(a)-DK.indexOf(b))[0]};
 const sorted=()=>S.sessions.slice().sort((a,b)=>a.date<b.date?-1:1);
 const stepOf=e=>e.m==='dumbbell'?1:2.5;
 function hist(id){return sorted().filter(s=>s.sets.some(x=>x.ex===id)).map(s=>({date:s.date,sets:s.sets.filter(x=>x.ex===id)}))}
@@ -682,7 +688,36 @@ function dash(day){const A=weekAch(),d=S.draft,L=hrList().at(-1),wc=weekCount(),
   <button class="tile t-yel ach" data-act="achv"><i class="spin">🏆</i><span>إنجازاتي هالأسبوع</span><ul><li>🏋️‍♀️ <b>${ar(A.gym)}</b> ${A.gym===1?'يوم':'أيام'} نادي</li><li>🧘‍♀️ <b>${ar(A.cls)}</b> كلاس</li><li>💧 <b>${ar(A.wat)}</b> ${A.wat===1?'يوم':'أيام'} موية كاملة</li>${A.prs?`<li>📈 <b>${ar(A.prs)}</b> زيادة وزن</li>`:''}</ul><small class="achm">${A.msg}</small></button>
  </div>
  </div></div>`}
-function vHome(){const day=S.draft?.day||UI.day||nextDay();let h=dash(day);
+/* وضع الدورة */
+function cycAvg(){const L=(S.cyc.log||[]).slice().sort(),g=[];for(let i=1;i<L.length;i++){const d=(pday(L[i])-pday(L[i-1]))/DAYMS;if(d>=20&&d<=45)g.push(d)}return g.length?Math.round(g.reduce((a,b)=>a+b,0)/g.length):null}
+function cycNext(){const a=cycAvg(),L=(S.cyc.log||[]).slice().sort();if(!a||!L.length)return null;return Math.round((pday(L.at(-1)).getTime()+a*DAYMS-pday(dkey()).getTime())/DAYMS)}
+function cycOn(){const c=S.cyc;if(c.on&&c.start&&(pday(dkey())-pday(c.start))/DAYMS>=7){c.on=false;save()}return c.on}
+function cycCard(){if(cycOn()){const d=Math.round((pday(dkey())-pday(S.cyc.start))/DAYMS)+1;return `<section class="card cyc"><h3>🌙 وضع الدورة · اليوم ${ar(d)}</h3>
+ <p>جسمك أولاً يا بيبو 💜 تمرني على حسب إحساسك:</p><ul class="cl">
+ <li>💪 <b>لو نشيطة:</b> تمرني عادي، والحركة تخفف التقلصات عند كثير من البنات.</li>
+ <li>🌿 <b>لو تعبانة شوي:</b> خففي الأوزان 10–20٪ وزيدي الراحة بين الجولات. التحدي معطّل هالأيام.</li>
+ <li>🛌 <b>لو الألم قوي:</b> مشي خفيف، يوغا، أو تمارين وظيفية، أو راحة كاملة. كلها صح.</li>
+ <li>💧 اشربي موية أكثر، وكلي أكل فيه حديد (لحم، عدس، سبانخ) مع شي فيه فيتامين C زي البرتقال.</li></ul>
+ <p class="mute" style="font-size:12.5px">لو الألم قوي جداً أو الدورة غير منتظمة، راجعي طبيبة.</p>
+ <div class="row"><a class="btn sm" href="#func">🩺 تمارين وظيفية</a><button class="btn sm ghost" data-act="cycoff">🌸 خلصت الدورة</button></div></section>`}
+ const n=cycNext();return `<p style="text-align:center;margin:6px 0"><button class="btn sm ghost" data-act="cycon">🌙 بدأت الدورة اليوم؟</button>${n!=null&&n<=3&&n>=-3?`<br><small class="mute">متوقعة ${n>0?'بعد '+ar(n)+(n===1?' يوم':' أيام'):'هالأيام'} تقريباً</small>`:''}</p>`}
+function cycHome(){if(cycOn())return `<section class="card cyc mini"><b>🌙 وضع الدورة مفعّل</b><span class="mute"> · ارفقي بنفسك اليوم، أي حركة تحسب 💜</span></section>`;const n=cycNext();return n!=null&&n<=3&&n>=0?`<section class="card cyc mini"><b>🌙 دورتك متوقعة ${n?'بعد '+ar(n)+(n===1?' يوم':' أيام'):'اليوم'} تقريباً</b><span class="mute"> · جهّزي نفسك وخففي لو احتجتي 💜</span></section>`:''}
+/* ملخص الأسبوع */
+function weekStats(off){const ws=weekStart(dkey());ws.setDate(ws.getDate()-7*off);const we=new Date(ws);we.setDate(we.getDate()+7);const end=off?we:new Date(Math.min(we,Date.now()));
+ const inW=t=>{t=new Date(t);return t>=ws&&t<we},days=[];for(let d=new Date(ws);d<end;d.setDate(d.getDate()+1))days.push(dkey(d));if(!off&&!days.includes(dkey()))days.push(dkey());
+ const gym=new Set(S.sessions.filter(x=>inW(x.date)).map(x=>dkey(new Date(x.date)))).size,cls=S.classes.filter(c=>inW(c.at)&&new Date(c.at)<=Date.now()).length;
+ const fn=days.reduce((a,k)=>a+((S.fdone||{})[k]||[]).length,0),T=days.reduce((a,k)=>a+wTot(k),0),W=days.reduce((a,k)=>a+wPure(k),0),wd=days.filter(k=>wTot(k)>=goalOf(k)*1000).length;
+ const fs=days.map(fSum).filter(x=>x.n),fg=fs.filter(x=>x.st==='g').length,fh=fs.filter(x=>x.st==='h').length;
+ const wl=wList().filter(x=>days.includes(x.date));return{gym,cls,fn,avgL:T/1000/Math.max(1,days.length),pure:T?W/T:null,wd,nd:days.length,fd:fs.length,fg,fh,wch:wl.length>=2?wl.at(-1).kg-wl[0].kg:null}}
+function weekCard(){const a=weekStats(0),b=weekStats(1),cmp=(x,y)=>x>y?'<em class="up">↑</em>':x<y?'<em class="dn">↓</em>':'';
+ const tips=[];if(a.pure!=null&&a.pure<.5)tips.push('💧 زيدي الموية الصافية، أغلب شربك مشروبات.');if(a.fd&&a.fh>a.fg)tips.push('🍽️ الأكل الثقيل أكثر من المتوازن هالأسبوع، خلي الوجبة الجاية فيها بروتين وخضار.');if(a.gym+a.cls===0&&a.nd>=4)tips.push('🌱 للحين ما تمرنتي هالأسبوع، حتى كلاس خفيف يفرق!');if(a.gym+a.cls>=6)tips.push('🛌 أسبوع قوي! تأكدي فيه يوم راحة.');
+ return `<section class="card wsum"><h3>📊 ملخص أسبوعك <small>مقارنة بالأسبوع اللي فات</small></h3><div class="wsg">
+ <div><i>🏋️‍♀️</i><b>${ar(a.gym)}${cmp(a.gym,b.gym)}</b><small>أيام نادي</small></div><div><i>🧘‍♀️</i><b>${ar(a.cls)}${cmp(a.cls,b.cls)}</b><small>كلاسات</small></div><div><i>🩺</i><b>${ar(a.fn)}${cmp(a.fn,b.fn)}</b><small>تمارين وظيفية</small></div>
+ <div><i>💧</i><b>${fmt(a.avgL,1)} ل</b><small>معدل يومي${a.pure!=null?' · '+ar(Math.round(a.pure*100))+'٪ صافية':''}</small></div><div><i>🎯</i><b>${ar(a.wd)}/${ar(a.nd)}</b><small>أيام كمّلتي الموية</small></div><div><i>🍽️</i><b>${a.fd?ar(a.fg)+'/'+ar(a.fd):'—'}</b><small>أيام أكل متوازن</small></div></div>
+ ${a.wch!=null?`<p class="mute">⚖️ وزنك هالأسبوع: ${a.wch>0?'+':''}${fmt(a.wch,1)} كجم</p>`:''}${tips.map(t=>`<p class="cwarn">${t}</p>`).join('')}</section>`}
+function bkDue(){const st=S.settings,n=Date.now(),has=S.sessions.length+S.measurements.length+S.classes.length+Object.keys(S.wml).length>3;return has&&n-(st.bk||st.since||n)>30*DAYMS&&n-(st.bkSn||0)>7*DAYMS}
+function bkCard(){const st=S.settings,d=Math.floor((Date.now()-(st.bk||st.since))/DAYMS);return `<section class="card bkc"><h3>🔐 وقت النسخة الاحتياطية</h3><p>${st.bk?`صار لك <b>${ar(d)} يوم</b> بدون نسخة.`:'للحين ما سويتي ولا نسخة.'} كل تمارينك ومقاساتك محفوظة في جوالك بس، ولو انحذف التطبيق تضيع 😢 دقيقة وحدة وتطمنين 💜</p><div class="row"><button class="btn pri sm" data-act="exp">📤 صدّري ملف</button><button class="btn sm" data-act="copy">📋 انسخي البيانات</button><button class="btn sm ghost" data-act="bklater">بعدين</button></div><p class="mute" style="font-size:12.5px">احفظي الملف في ملفات iCloud، أو الصقي البيانات المنسوخة في الملاحظات أو أرسليها لنفسك.</p></section>`}
+function vHome(){const day=S.draft?.day||UI.day||nextDay();let h=dash(day);if(bkDue())h+=bkCard();h+=cycHome()+weekCard();
  if(measureDue())h+=banner('info',S.measurements.length?'جا وقت القياس يا بيبو 📏':'سجّلي أول قياس عشان نتابع الفرق 📏','<a class="btn sm" href="#body">قيسي</a>');
  const tc=todayCls();if(tc.length)h+=`<section class="card"><div class="exh" style="align-items:center"><h3>كلاس اليوم 🧘‍♀️</h3><a class="btn sm" href="#classes">الكلاسات</a></div>${tc.map(c=>`<p><b>${esc(c.name)}</b> · ${ftime(c.at)}</p>`).join('')}</section>`;
  return h+heartCard()}
@@ -695,9 +730,9 @@ function vToday(){
  const ls=sorted().filter(s=>s.day===day).at(-1);
  const tc0=todayCls(),cv=!(d&&d.sets.length)&&clsCover(day),cmode=cv&&!UI.day?'class':'ex',cc=tc0.length?classCard(cv?cv.c:(tc0.find(c=>clsMatch(day)?.c.id===c.id)||tc0.find(c=>cInt(c)!=='light')||tc0[0]),day,cmode):'';
  if(cmode==='class'){h+=pageHead('yoga','يومك اليوم كلاس 🧘‍♀️',esc(cv.c.name),'p-yel')+cc+rc+clsToday()+funcCard();return h}
- const ups=dayEx(day).map(b=>{const e=exOf(d?.swaps?.[b]||b,b),sg=suggest(e);return{e,sg}}).filter(x=>x.sg.up&&!(UI.cur[x.e.id]?.w>=x.sg.next));
+ const ups=cycOn()?[]:dayEx(day).map(b=>{const e=exOf(d?.swaps?.[b]||b,b),sg=suggest(e);return{e,sg}}).filter(x=>x.sg.up&&!(UI.cur[x.e.id]?.w>=x.sg.next));
  h+=pageHead('curl',`تمرين اليوم 💪`,`${esc(DAYS[day].n)}${ups.length?`<span class="dare">🔥 بيبو! <b>${esc(ups[0].e.n)}</b> صار خفيف عليك… تتحدين نفسك بـ <b>${fmt(ups[0].sg.next)} كجم</b>؟<button class="btn sm go" data-act="tryup" data-ex="${ups[0].e.id}" data-w="${ups[0].sg.next}" data-r="${ups[0].e.r[0]}">يلا أجرب 💪</button>${ups.length>1?`<small>و${ups.length-1===1?' تمرين ثاني':' '+(ups.length-1)+' تمارين ثانية'} جاهزة بعد ✨</small>`:''}</span>`:''}<br><small>${ls?'آخر مرة: '+fdate(ls.date):'أول مرة تلعبين هذا اليوم 🌱'}${d?' · بدأتي '+ftime(d.start):''}</small>`,'p-lav');
- h+=cc+rc+warmCard(day)+dayEx(day).map((b,i)=>exCard(b,i)).join('')+coolCard(day);
+ h+=cycCard()+cc+rc+warmCard(day)+dayEx(day).map((b,i)=>exCard(b,i)).join('')+coolCard(day);
  h+=clsToday()+funcCard();
  h+=`<div class="finish"><button class="btn ok big" data-act="finish">خلّصت التمرين</button></div>`;
  if(d&&d.sets.length)h+=`<p style="text-align:center"><button class="btn ghost sm" data-act="dropdraft">إلغاء تمرين اليوم</button></p>`;
@@ -723,7 +758,7 @@ function exCard(bid,ix=0){
   <div class="step"><button data-act="st" data-ex="${e.id}" data-f="r" data-d="1" aria-label="زيادة التكرار">+</button><output>${ar(c.r)}<small>تكرار</small></output><button data-act="st" data-ex="${e.id}" data-f="r" data-d="-1" aria-label="نقص التكرار">−</button></div></div>
  <button class="btn pri big logb" data-act="log" data-ex="${e.id}" data-base="${bid}">سجّلي الجولة ${ar(sets.length+1)} من ${ar(e.s)}</button>`}
  ${sets.length?`<div class="sets">${sets.map((x,k)=>`<button data-act="delset" data-i="${x.i}" title="اضغطي للحذف">${ar(k+1)}: ${fmt(x.w)} × ${ar(x.r)} ✕</button>`).join('')}</div>`:''}
- <div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${(()=>{if(sw)return `<button class="btn sm" data-act="swap" data-base="${bid}" data-to="">↩ رجّعي الأصلي</button>`;const b0=exOf(bid),aDb=b0.alt&&['dumbbell','body'].includes(EX[b0.alt]?.m),db=b0.db||(aDb?b0.alt:null);return (b0.alt&&!aDb?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${b0.alt}">⇄ جهاز بديل</button>`:'')+(db?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${db}">🏋️ بدون جهاز</button>`:'')})()}<button class="btn sm" data-act="totimer" data-ex="${e.id}" data-base="${bid}">العدّاد</button></div>
+ <div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${(()=>{if(sw)return `<button class="btn sm" data-act="swap" data-base="${bid}" data-to="">↩ رجّعي الأصلي</button>`;const b0=exOf(bid),aDb=b0.alt&&['dumbbell','body'].includes(EX[b0.alt]?.m),db=b0.db||(aDb?b0.alt:null);return (b0.alt&&!aDb?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${b0.alt}">⇄ جهاز بديل</button>`:'')+(db?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${db}">🏋️ بدون جهاز</button>`:'')})()}${hist(e.id).length?`<button class="btn sm" data-act="exprog" data-ex="${e.id}">📈 تقدّمي</button>`:''}<button class="btn sm" data-act="totimer" data-ex="${e.id}" data-base="${bid}">العدّاد</button></div>
  </article>`}
 
 function ensureDraft(){const day=S.draft?.day||UI.day||nextDay();if(!S.draft)S.draft={day,start:Date.now(),sets:[],swaps:{}};return S.draft}
@@ -1197,7 +1232,8 @@ function vFunc(){const k=UI.fk||'knee',c=FUNC.find(x=>x.k===k)||FUNC[0];
  h+=`<div class="finish"><button class="btn ${fDone(c.k)?'ghost':'ok'} big" data-act="fdone" data-k="${c.k}">${fDone(c.k)?'↩ ما خلصت '+c.n:'✓ خلصت '+c.n+' اليوم'}</button></div>`;
  return h}
 let fxIv;function fxTick(){if(!UI.ft){clearInterval(fxIv);return}const left=Math.ceil((UI.ft.end-Date.now())/1000),el=$('#fxt-'+UI.ft.id);if(el)el.textContent=ar(Math.max(0,left));
- if(left<=0){const{id,c}=UI.ft,st=fxs(id);UI.ft=null;clearInterval(fxIv);if(c[0]==='h'){st.c++;beep(880,.12);if(st.c>=c[2])fxRound(id,c)}else fxRound(id,c);render()}}
+ if(left<=0){const{id,c}=UI.ft,st=fxs(id);UI.ft=null;clearInterval(fxIv);if(c[0]==='h'){st.c++;beep(880,.12);if(st.c>=c[2])fxRound(id,c)}else fxRound(id,c);fxSave();render()}}
+const fxSave=()=>{S.fxs={k:dkey(),v:UI.fx};save()};
 function fxRound(id,c){const st=fxs(id),tot=c[1]*(c[4]?2:1);st.c=0;st.r++;beep(988,.25);setTimeout(()=>beep(1318,.3),180);if(st.r>=tot){toast('خلصتي التمرين كامل 🎉💜');cheer('🩺')}else toast(c[4]&&st.r%2?'بدّلي للجهة الثانية 🔄':'جولة خلصت 💪 خذي 30 ث راحة وكمّلي')}
 /* الإحماء والاستطالة */
 const WU={glutes:['جسر أرداف بدون وزن × 15','glute bridge warm up'],gmed:['فتح جانبي ممددة × 10 لكل جهة','side lying hip abduction'],quads:['سكوات بوزن الجسم × 15','bodyweight squat form'],hams:['انحناء من الورك بظهر مستقيم (Good morning) × 12','bodyweight good morning exercise'],adductors:['أرجحة الرجل يمين ويسار × 10 لكل رجل','side to side leg swings warm up'],calves:['رفع الكعب × 15','calf raises warm up'],lats:['دوائر ذراع كبيرة × 10 لكل اتجاه','arm circles warm up'],upperback:['فتح المطاط عند الصدر (Band pull-apart) × 15','band pull apart'],delt:['دوائر كتف × 10 قدام و10 ورا','shoulder circles warm up'],chest:['ضغط على الجدار × 10','wall push up'],triceps:['دوائر ذراع صغيرة × 20','small arm circles warm up'],biceps:['ثني ومد الكوع بدون وزن × 15','elbow flexion extension warm up'],abs:['قطة وبقرة (Cat-Cow) × 8','cat cow exercise'],obliques:['لف الجذع واقفة × 10 لكل جهة','standing torso twist warm up'],lowerback:['قطة وبقرة (Cat-Cow) × 8','cat cow exercise']};
@@ -1231,7 +1267,7 @@ function vMach(){const f=UI.mf,list=allM().filter(m=>f==='all'||mDays(m).include
  <label class="fld"><span>صورة الجهاز</span><input type="file" accept="image/*" id="nmI"></label>
  <div class="row"><button class="btn pri grow" data-act="nmsave">حفظ الجهاز</button><button class="btn" data-act="nmtog">إلغاء</button></div></section>`:`<button class="btn big" data-act="nmtog" style="margin-top:12px">+ إضافة جهاز من ناديك</button>`}
  <section class="card"><h3>صفحة البداية ✨</h3><p class="mute">متى تطلع لك صفحة التحفيز لما تفتحين التطبيق؟</p><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0">${[['always','كل مرة'],['daily','أول مرة باليوم'],['off','لا']].map(([k,v])=>`<button class="${(S.settings.splash||'always')===k?'on':''}" data-act="spset" data-k="${k}">${v}</button>`).join('')}</div></section>
- <section class="card"><h3>نسخة احتياطية</h3><p class="mute">كل البيانات محفوظة على جوالك بس. صدّري نسخة كل فترة واحفظيها في الملفات أو أرسليها لنفسك.</p>
+ <section class="card"><h3>نسخة احتياطية</h3>${S.settings.bk?`<p class="chip ok" style="display:inline-block">✓ آخر نسخة: ${sdate(S.settings.bk)}</p>`:'<p class="chip warn" style="display:inline-block">للحين ما سويتي نسخة</p>'}<p class="mute">كل البيانات محفوظة على جوالك بس. صدّري نسخة كل فترة واحفظيها في الملفات أو أرسليها لنفسك.</p>
  <div class="row" style="margin-top:8px"><button class="btn pri grow" data-act="exp">تصدير ملف JSON</button><button class="btn grow" data-act="copy">نسخ البيانات</button></div>
  <label class="fld" style="margin-top:10px"><span>استيراد من ملف</span><input type="file" accept="application/json,.json" id="impF"></label>
  <details><summary>أو الصقي البيانات</summary><textarea class="inp" id="impT" placeholder="{ … }"></textarea><button class="btn sm" data-act="impT" style="margin-top:6px">استيراد</button></details></section>
@@ -1259,10 +1295,10 @@ const A={
  minfo(b){const m=mach(b.dataset.m),ex=b.dataset.ex,e=ex?exOf(ex):null,mu=musOf(ex,m),ch=(a,cl)=>a.map(k=>`<span class="chip ${cl}">${MUSN[k]}</span>`).join('');document.querySelector('.msheet')?.remove();const z=document.createElement('div');z.className='msheet';z.innerHTML=`<div class="msh"><div class="msh-h"><div class="img">${mPic(m)}</div><div><h3>${esc(e?e.n:m.name)}</h3><p class="en">${esc(e?e.en:m.en||'')}</p><p class="mute">🏋️‍♀️ ${esc(m.name)}</p></div></div>${mu.p.length?bodyMap(mu)+`<div class="mlg"><b>🔥 العضلة الأساسية</b><div>${ch(mu.p,'mpc')}</div>${mu.s.length?`<b>✨ عضلات مساعدة</b><div>${ch(mu.s,'msc')}</div>`:''}</div>`:`<p class="wmsg">💪 ${esc(m.mu||'')}</p>`}<div class="row">${m.img?`<button class="btn sm" data-act="zoom" data-src="${m.img}">📋 لوحة التعليمات</button>`:''}<button class="btn sm ghost" data-act="shclose">إغلاق ✕</button></div></div>`;z.addEventListener('click',ev=>{if(ev.target===z)z.remove()});document.body.appendChild(z)},
  func(b){const c=FUNC.find(x=>x.k===b.dataset.k);document.querySelector('.msheet')?.remove();const z=document.createElement('div');z.className='msheet';z.innerHTML=`<div class="msh"><h3 style="margin:0">${c.e} ${c.n}</h3><p class="mute" style="margin:4px 0 10px">${c.w}</p>${c.it.map(x=>`<div class="fit"><div class="exh"><b>${x.n}</b><span class="chip">${x.eq==='بدون'?'🙌 بدون أدوات':x.eq==='منشفة'?'🧺 منشفة':x.eq==='مطاط'?'🎗️ مطاط':x.eq==='دمبل خفيف'?'🏋️ دمبل خفيف':x.eq==='درجة'?'🪜 درجة':'🧱 جدار'}</span></div><p class="fd">🔁 ${x.d}</p><p>${x.how}</p><a class="btn sm" href="${yt(x.q)}" target="_blank" rel="noopener">▶ فيديو</a></div>`).join('')}<p class="cwarn">⚠️ لازم تكون الحركة بدون ألم. لو عندك إصابة أو ألم يزيد، راجعي أخصائي علاج طبيعي قبل ما تبدين 💜</p><div class="row"><button class="btn sm ${fDone(c.k)?'ghost':'pri'}" data-act="fdone" data-k="${c.k}">${fDone(c.k)?'↩ ما خلصتها':'✓ خلصتها اليوم'}</button><button class="btn sm ghost" data-act="shclose">إغلاق ✕</button></div></div>`;z.addEventListener('click',ev=>{if(ev.target===z)z.remove()});document.body.appendChild(z)},
  fcat(b){UI.fk=b.dataset.k;UI.ft=null;render();scrollTo({top:0,behavior:'smooth'})},
- fxtap(b){const id=b.dataset.id,c=fxSpec(id),st=fxs(id);st.c++;beep(660,.05);if(st.c>=c[2])fxRound(id,c);render()},
+ fxtap(b){const id=b.dataset.id,c=fxSpec(id),st=fxs(id);st.c++;beep(660,.05);if(st.c>=c[2])fxRound(id,c);fxSave();render()},
  fxgo(b){const id=b.dataset.id,c=fxSpec(id);UI.ft={id,c,end:Date.now()+(c[0]==='h'?c[3]:c[2])*1000};beep(520,.08);clearInterval(fxIv);fxIv=setInterval(fxTick,200);render()},
  fxstop(){UI.ft=null;clearInterval(fxIv);render()},
- fxreset(b){if(UI.ft?.id===b.dataset.id){UI.ft=null;clearInterval(fxIv)}UI.fx[b.dataset.id]={r:0,c:0};render()},
+ fxreset(b){if(UI.ft?.id===b.dataset.id){UI.ft=null;clearInterval(fxIv)}UI.fx[b.dataset.id]={r:0,c:0};fxSave();render()},
  fdone(b){const k=dkey(),c=b.dataset.k;S.fdone=S.fdone||{};const a=S.fdone[k]||[];S.fdone[k]=a.includes(c)?a.filter(x=>x!==c):a.concat(c);save();render();if(S.fdone[k].includes(c)){toast('برافو يا بيبو 🩺💜');cheer('🩺')}},
  shclose(){document.querySelector(".msheet")?.remove()},
  zoom(b){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${b.dataset.src}" alt=""><p>اضغطي للإغلاق ✨</p>`;z.onclick=()=>z.remove();document.body.appendChild(z)},
@@ -1332,8 +1368,19 @@ const A={
   if(m.video&&!/^https?:\/\//.test(m.video))m.video='';
   S.machines.push(m);UI.mAdd=false;save();toast('انضاف الجهاز');render()},
  mdelM(b){ask('تحذفين هذا الجهاز؟','احذفي',()=>{S.machines=S.machines.filter(m=>m.id!==b.dataset.id);save();render()})},
- exp(){try{const bl=new Blob([dump()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nadi-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();a.remove();toast('جاري التنزيل… لو ما نزل استخدمي «نسخ البيانات»')}catch(e){toast('التنزيل ما اشتغل هنا، استخدمي «نسخ البيانات»')}},
- async copy(){try{await navigator.clipboard.writeText(dump());toast('انسخت. الصقيها في الملاحظات أو أرسليها لنفسك')}catch(e){toast('ما قدرت أنسخ')}},
+ exp(){S.settings.bk=Date.now();save();try{const bl=new Blob([dump()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nadi-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();a.remove();toast('جاري التنزيل… لو ما نزل استخدمي «نسخ البيانات»')}catch(e){toast('التنزيل ما اشتغل هنا، استخدمي «نسخ البيانات»')}},
+ async copy(){try{await navigator.clipboard.writeText(dump());S.settings.bk=Date.now();save();render();toast('انسخت. الصقيها في الملاحظات أو أرسليها لنفسك')}catch(e){toast('ما قدرت أنسخ')}},
+ exprog(b){const e=exOf(b.dataset.ex),h=hist(e.id),pts=h.map(x=>({t:new Date(x.date).getTime(),y:topW(x)})),f=pts[0].y,l=pts.at(-1).y,best=Math.max(...pts.map(p=>p.y)),dif=l-f,lr=h.at(-1).sets.map(x=>x.r);
+  document.querySelector('.msheet')?.remove();const z=document.createElement('div');z.className='msheet';
+  z.innerHTML=`<div class="msh"><h3 style="margin:0">📈 ${esc(e.n)}</h3><p class="en" style="margin:2px 0 8px">${esc(e.en)}</p><svg id="exch" class="exch"></svg>
+  <div class="pstat"><div><small>أول مرة</small><b>${fmt(f)} كجم</b></div><div><small>آخر مرة</small><b>${fmt(l)} كجم</b></div><div><small>أعلى وزن</small><b>${fmt(best)} كجم</b></div><div><small>عدد المرات</small><b>${ar(h.length)}</b></div></div>
+  <p class="wmsg">${h.length<2?'🌱 هذي أول مرة، كمّلي وبيطلع لك الخط 💪':dif>0?`🔥 زاد وزنك ${fmt(dif)} كجم من أول مرة يا بيبو! ${dif/f>=.25?'تقدّم يجنن 👑':'كمّلي كذا 💜'}`:'💜 الوزن ثابت للحين. ركّزي على الحركة الصح وزيدي التكرارات، والوزن بيجي.'}</p>
+  <p class="mute">آخر مرة: ${fdate(h.at(-1).date)} · التكرارات ${lr.map(ar).join('، ')}</p>
+  <div class="row"><button class="btn sm ghost" data-act="shclose">إغلاق ✕</button></div></div>`;
+  z.addEventListener('click',ev=>{if(ev.target===z)z.remove()});document.body.appendChild(z);requestAnimationFrame(()=>chart($('#exch'),pts,'كجم'))},
+ cycon(){const k=dkey();S.cyc.on=true;S.cyc.start=k;S.cyc.log=[...new Set([...(S.cyc.log||[]),k])];save();render();toast('ارفقي بنفسك يا بيبو 🌙💜')},
+ cycoff(){S.cyc.on=false;save();render();toast('ترجعين أقوى 💪🌸')},
+ bklater(){S.settings.bkSn=Date.now();save();render();toast('أذكّرك بعد أسبوع 💜')},
  impT(){restore($('#impT').value)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(!A[a])return;if(b.type==='checkbox'){A[a](b);return}e.preventDefault();A[a](b,e)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches?.('.tile[data-act]'))e.target.click()});
