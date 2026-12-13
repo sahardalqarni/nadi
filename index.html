@@ -709,7 +709,7 @@ function cycCard(){if(cycOn()){const d=Math.round((pday(dkey())-pday(S.cyc.start
  const n=cycNext();return `<p style="text-align:center;margin:6px 0"><button class="btn sm ghost" data-act="cycon">🌙 بدأت الدورة اليوم؟</button>${n!=null&&n<=3&&n>=-3?`<br><small class="mute">متوقعة ${n>0?'بعد '+ar(n)+(n===1?' يوم':' أيام'):'هالأيام'} تقريباً</small>`:''}</p>`}
 function cycHome(){if(cycOn())return `<section class="card cyc mini"><b>🌙 وضع الدورة مفعّل</b><span class="mute"> · ارفقي بنفسك اليوم، أي حركة تحسب 💜</span></section>`;const n=cycNext();return n!=null&&n<=3&&n>=0?`<section class="card cyc mini"><b>🌙 دورتك متوقعة ${n?'بعد '+ar(n)+(n===1?' يوم':' أيام'):'اليوم'} تقريباً</b><span class="mute"> · جهّزي نفسك وخففي لو احتجتي 💜</span></section>`:''}
 /* ⌚ بيانات الساعة (هواوي ← صحتي ← اختصار) */
-const HKS='MyGym';
+const HKS='Mygym';
 function hkNum(v){if(v==null)return null;v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/[٬,\s]/g,'');const n=parseFloat(v);return isFinite(n)?n:null}
 function hkParse(t){t=String(t||'');if(!/MYGYM-HK|steps\s*=|rhr\s*=|kcal\s*=/i.test(t))return null;const o={};
  const g=k=>{const m=t.match(new RegExp('(?:^|[^a-z])'+k+'\\s*=\\s*([0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٫٬]*)','i'));return m?hkNum(m[1]):null};
