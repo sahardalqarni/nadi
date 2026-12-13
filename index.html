@@ -329,7 +329,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .sp-skip{font-size:13px;color:var(--mute);margin-top:10px;animation:rise .6s 2s both,blink 2s 2.6s ease-in-out infinite}@keyframes blink{50%{opacity:.4}}
 .sp-bar{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--card) 60%,transparent);overflow:hidden}
 .sp-bar span{display:block;height:100%;width:100%;border-radius:9px;background:linear-gradient(90deg,#FF9F7E,#9D8EF2);transform-origin:right;animation:fill linear both}@keyframes fill{from{transform:scaleX(0)}}
-.splash{cursor:pointer}.hkc{background:linear-gradient(180deg,#FDE8F1,var(--card))}.hkg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:8px}.hkg>div{background:var(--card);border-radius:14px;padding:10px;display:grid;justify-items:center;text-align:center;gap:2px}.hkg i{font-style:normal;font-size:20px}.hkg b{font-size:20px}.hkg small{font-size:12px;color:var(--mute)}.hkbar{width:100%;height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:4px}.hkbar em{display:block;height:100%;background:#3DBE80;border-radius:9px}.hkol{padding-inline-start:20px;display:grid;gap:8px;line-height:1.7;font-size:14.5px}.hkol code{display:block;background:var(--soft);padding:8px;border-radius:10px;font-size:12.5px;margin-top:4px;word-break:break-all}.splash.wel{cursor:default}.wl{display:grid;gap:8px;width:100%;font-weight:700;margin:14px 0 10px;text-align:center}.wl .inp{text-align:center;font-size:19px}.wel .sp-in{width:min(100%,380px)}
+.splash{cursor:pointer}.hkc{background:linear-gradient(180deg,#FDE8F1,var(--card))}.hkg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:8px}.hkg.hk2{grid-template-columns:1fr 1fr}.hkg>div{background:var(--card);border-radius:14px;padding:10px;display:grid;justify-items:center;text-align:center;gap:2px}.hkg i{font-style:normal;font-size:20px}.hkg b{font-size:20px}.hkg small{font-size:12px;color:var(--mute)}.hkbar{width:100%;height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:4px}.hkbar em{display:block;height:100%;background:#3DBE80;border-radius:9px}.hkol{padding-inline-start:20px;display:grid;gap:8px;line-height:1.7;font-size:14.5px}.hkol code{display:block;background:var(--soft);padding:8px;border-radius:10px;font-size:12.5px;margin-top:4px;word-break:break-all}.splash.wel{cursor:default}.wl{display:grid;gap:8px;width:100%;font-weight:700;margin:14px 0 10px;text-align:center}.wl .inp{text-align:center;font-size:19px}.wel .sp-in{width:min(100%,380px)}
 @media(prefers-reduced-motion:reduce){.sp-bar span{animation:fill linear both!important}}
 
 .ill{display:block;width:100%;height:auto;overflow:visible}
@@ -711,11 +711,11 @@ function cycHome(){if(cycOn())return `<section class="card cyc mini"><b>🌙 و�
 /* ⌚ بيانات الساعة (هواوي ← صحتي ← اختصار) */
 const HKS='Mygym';
 function hkNum(v){if(v==null)return null;v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g,'.').replace(/[٬,\s]/g,'');const n=parseFloat(v);return isFinite(n)?n:null}
-function hkParse(t){t=String(t||'');if(!/MYGYM-HK|steps\s*=|rhr\s*=|kcal\s*=/i.test(t))return null;const o={};
+function hkParse(t){t=String(t||'');if(!/MYGYM-HK|steps\s*=|rhr\s*=|kcal\s*=|hr\s*=|max\s*=/i.test(t))return null;const o={};
  const g=k=>{const m=t.match(new RegExp('(?:^|[^a-z])'+k+'\\s*=\\s*([0-9٠-٩۰-۹][0-9٠-٩۰-۹.,٫٬]*)','i'));return m?hkNum(m[1]):null};
  const d=t.match(/d\s*=\s*(\d{4}-\d{2}-\d{2})/);o.d=d?d[1]:dkey();
- [['steps','steps'],['kcal','kcal'],['rhr','rhr'],['hr','hr']].forEach(([k,n])=>{const v=g(k);if(v!=null)o[n]=Math.round(v)});
- if(o.steps==null&&o.kcal==null&&o.rhr==null&&o.hr==null)return null;return o}
+ [['steps','steps'],['kcal','kcal'],['rhr','rhr'],['hr','hr'],['max','hmax']].forEach(([k,n])=>{const v=g(k);if(v!=null)o[n]=Math.round(v)});
+ if(o.steps==null&&o.kcal==null&&o.rhr==null&&o.hr==null&&o.hmax==null)return null;return o}
 function hkSave(o){S.hk=S.hk||{};const d=o.d;delete o.d;S.hk[d]=Object.assign({},S.hk[d]||{},o,{t:Date.now()});save();return d}
 const hkDay=k=>(S.hk||{})[k||dkey()];
 function hkBase(){const keys=Object.keys(S.hk||{}).filter(k=>k<dkey()).sort().slice(-14),v=keys.map(k=>S.hk[k].rhr).filter(x=>x>30&&x<120).sort((a,b)=>a-b);return v.length>=5?v[Math.floor(v.length/2)]:null}
@@ -729,11 +729,14 @@ function hkCard(){const h=hkDay(),r=hkRhrTxt(),stp=h?.steps,pct=stp!=null?Math.m
   <div><i>👣</i><b>${stp!=null?stp.toLocaleString('en-US'):'—'}</b><small>خطوة</small>${stp!=null?`<span class="hkbar"><em style="width:${pct*100}%"></em></span><small>${stp>=HK_GOAL?'✓ وصلتي هدفك 🎉':'باقي '+(HK_GOAL-stp).toLocaleString('en-US')}</small>`:''}</div>
   <div><i>🔥</i><b>${h.kcal!=null?ar(h.kcal):'—'}</b><small>سعرة نشاط</small></div>
   <div><i>❤️</i><b>${h.rhr!=null?ar(h.rhr):h.hr!=null?ar(h.hr):'—'}</b><small>${h.rhr!=null?'نبض الراحة':'معدل النبض'}${r?` · عادتك ${ar(r.b)}`:''}</small></div></div>
+  ${h.hr!=null||h.hmax!=null?`<div class="hkg hk2">
+  <div><i>💓</i><b>${h.hr!=null?ar(h.hr):'—'}</b><small>آخر نبض${h.t?' · '+ftime(h.t):''}</small></div>
+  <div><i>⚡</i><b>${h.hmax!=null?ar(h.hmax):'—'}</b><small>أعلى نبض اليوم</small></div></div>`:''}
   ${r?.k==='warn'?`<p class="cwarn">❤️ نبضك وقت الراحة أعلى من عادتك بـ ${ar(r.d)}. ممكن قلة نوم أو تعب أو بداية زكام. خففي اليوم أو خليه يوم راحة أو مشي خفيف 💜</p>`:r?.k==='good'?`<p class="tip">💚 نبض الراحة أقل من عادتك، علامة إن لياقتك تتحسن!</p>`:''}`
  :`<p class="mute">للحين ما وصلت بيانات اليوم.</p>`}
  <div class="row" style="margin-top:8px"><a class="btn sm grow" href="${run}">⌚ جيبي من الساعة</a><button class="btn sm pri grow" data-act="hkpaste">📋 لصق البيانات</button></div>
  <p class="mute" style="font-size:12.5px;margin-top:6px">اضغطي «جيبي من الساعة»، وبعد ما يخلص الاختصار ارجعي هنا واضغطي «لصق».</p></section>`}
-function hkDone(o){const d=hkSave(o);S.settings.hkOn=true;save();if(location.hash==='#machines')location.hash='#home';else render();const h=S.hk[d];toast(`⌚ وصلت! ${h.steps!=null?'👣 '+h.steps.toLocaleString('en-US')+' ':''}${h.kcal!=null?'🔥 '+h.kcal+' ':''}${h.rhr!=null?'❤️ '+h.rhr:''}`);if(h.steps>=HK_GOAL)cheer('👣')}
+function hkDone(o){const d=hkSave(o);S.settings.hkOn=true;save();if(location.hash==='#machines')location.hash='#home';else render();const h=S.hk[d];toast(`⌚ وصلت! ${h.steps!=null?'👣 '+h.steps.toLocaleString('en-US')+' ':''}${h.kcal!=null?'🔥 '+h.kcal+' ':''}${h.rhr!=null?'❤️ '+h.rhr+' ':''}${h.hr!=null?'💓 '+h.hr:''}`);if(h.steps>=HK_GOAL)cheer('👣')}
 function hkGuide(){return `<section class="card" id="hkguide"><h3>⌚ ربط ساعة هواوي</h3>
  <p class="mute">البيانات تمشي: ساعتك ← الصحة من هواوي ← صحتي ❤️ ← اختصار ← My Gym. كلها على جوالك، ما تطلع لأي مكان 🔒</p>
  <details${S.settings.hkOn?'':' open'}><summary><b>طريقة سوّي الاختصار (مرة وحدة بس)</b></summary><ol class="hkol">
@@ -742,7 +745,9 @@ function hkGuide(){return `<section class="card" id="hkguide"><h3>⌚ ربط س�
  <li>بعده إجراء <b>«حساب الإحصائيات»</b> (Calculate Statistics) واختاري <b>المجموع</b> (Sum).</li>
  <li><b>السعرات:</b> كرري الخطوتين 2 و3 بس النوع = <b>الطاقة النشطة</b> (Active Energy).</li>
  <li><b>النبض:</b> «البحث عن عينات الصحة» النوع = <b>نبض القلب وقت الراحة</b> · تاريخ البدء = <b>اليوم</b> · رتّبي حسب <b>تاريخ البدء: الأحدث أولاً</b> · الحد = <b>1</b>.</li>
- <li>أضيفي إجراء <b>«نص»</b> (Text) واكتبي فيه بالضبط، وحطّي النتائج مكان القوسين من الأزرار فوق الكيبورد:<br><code dir="ltr">MYGYM-HK steps=[مجموع الخطوات] kcal=[مجموع السعرات] rhr=[النبض]</code></li>
+ <li><b>آخر نبض 💓:</b> نفس خطوة 5 بس النوع = <b>نبض القلب</b> (Heart Rate).</li>
+ <li><b>أعلى نبض ⚡:</b> «البحث عن عينات الصحة» النوع = <b>نبض القلب</b> · تاريخ البدء = <b>اليوم</b>، وبعده «حساب الإحصائيات» واختاري <b>الحد الأقصى</b> (Maximum).</li>
+ <li>أضيفي إجراء <b>«نص»</b> (Text) واكتبي فيه بالضبط، وحطّي النتائج مكان القوسين من الأزرار فوق الكيبورد:<br><code dir="ltr">MYGYM-HK steps=[مجموع الخطوات] kcal=[مجموع السعرات] rhr=[نبض الراحة] hr=[آخر نبض] max=[أعلى نبض]</code></li>
  <li>أضيفي <b>«نسخ إلى الحافظة»</b> (Copy to Clipboard)، وبعده <b>«إظهار الإشعار»</b> واكتبي: ارجعي لـ My Gym واضغطي لصق 💜</li>
  <li>شغّليه مرة، ووافقي على صلاحيات صحتي ✅</li></ol>
  <p class="tip">💡 تبينه يشتغل لحاله؟ في الاختصارات ← <b>الأتمتة</b> ← ＋ ← <b>وقت من اليوم</b> (مثلاً 9 بالليل) ← اختاري ${HKS} ← <b>تشغيل فوراً</b>. وبعدها افتحي My Gym واضغطي لصق.</p></details>
