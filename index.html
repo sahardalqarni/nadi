@@ -452,6 +452,7 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .murec{background:rgba(255,255,255,.8)}.murec h3{color:var(--ink)}.murec p{color:var(--ink)}.murec b{color:var(--pri)}.murec .mute,.murec small{color:var(--mute)!important}
 .muw{color:#9A6A10}.mush{border-top:1px solid #E6DEF7}.mush .tog{color:var(--ink)}.mush .btn{background:#fff;color:var(--pri)}
 .seg5 .wub small{color:var(--mute)}
+.fxadd>summary{font-weight:700;cursor:pointer;list-style:none}.fxadd>summary::-webkit-details-marker{display:none}.fxadd label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:10px}.fxadd .btn{margin-top:12px;width:100%}.fxu{border:1px solid #F3D9E8}.fxu .en{font-size:12.5px;color:var(--pri);margin:0}
 </style>
 </head>
 <body>
@@ -1533,6 +1534,7 @@ function vFunc(){const k=UI.fk||'knee',c=FUNC.find(x=>x.k===k)||FUNC[0];
  h+=`<div class="fcats">${FUNC.map(x=>`<button class="${x.k===c.k?'on':''}" data-act="fcat" data-k="${x.k}">${x.e} ${x.n}${fDone(x.k)?' ✓':fCnt(x)?` <small>${ar(fCnt(x))}/${ar(x.it.length)}</small>`:''}</button>`).join('')}</div>`;
  h+=`<section class="card"><h3>${c.e} ${c.n}</h3><p class="mute">${c.w}</p></section>`;
  h+=c.it.map((x,i)=>{const id=c.k+i;return `<section class="card fit"><div class="exh"><h3>${x.n}</h3><span class="chip">${x.eq==='بدون'?'🙌 بدون أدوات':x.eq==='منشفة'?'🧺 منشفة':x.eq==='مطاط'?'🎗️ مطاط':x.eq==='دمبل خفيف'?'🏋️ دمبل خفيف':x.eq==='درجة'?'🪜 درجة':'🧱 جدار'}</span></div><p class="fd">🔁 ${x.d}</p><p>${x.how}</p>${fxBox(id,x.c)}<div class="row"><button class="btn sm ${fOne(id)?'ghost':'ok'} grow" data-act="fxone" data-id="${id}">${fOne(id)?'✓ سويته اليوم · تراجعي':'＋ سويت هذا التمرين'}</button><a class="btn sm" href="${yt(x.q)}" target="_blank" rel="noopener">▶ فيديو</a></div></section>`}).join('');
+ h+=fxcList(c)+fxcForm(c);
  h+=`<p class="cwarn">⚠️ لازم تكون الحركة بدون ألم. لو عندك إصابة أو ألم يزيد، راجعي أخصائي علاج طبيعي قبل ما تبدين 💜</p>`;
  h+=`<div class="finish"><button class="btn ${fDone(c.k)?'ghost':'ok'} big" data-act="fdone" data-k="${c.k}">${fDone(c.k)?'↩ ألغي كل تمارين '+c.n:'✓ سويت كل تمارين '+c.n}</button><p class="mute" style="text-align:center;font-size:13.5px">💡 مو لازم تسوين الكل، كل تمرين تسوينه ينحسب لوحده (${ar(fCnt(c))} من ${ar(c.it.length)})</p></div>`;
  return h}
@@ -1540,6 +1542,17 @@ let fxIv;function fxTick(){if(!UI.ft){clearInterval(fxIv);return}const left=Math
  if(left<=0){const{id,c}=UI.ft,st=fxs(id);UI.ft=null;clearInterval(fxIv);if(c[0]==='h'){st.c++;beep(880,.12);if(st.c>=c[2])fxRound(id,c)}else fxRound(id,c);fxSave();render()}}
 const fxSave=()=>{S.fxs={k:dkey(),v:UI.fx};save()};
 function fxRound(id,c){const st=fxs(id),tot=c[1]*(c[4]?2:1);st.c=0;st.r++;beep(988,.25);setTimeout(()=>beep(1318,.3),180);if(st.r>=tot){fMark(id,true);toast('خلصتي التمرين كامل وانحسب ✓ 🎉💜');cheer('🩺')}else toast(c[4]&&st.r%2?'بدّلي للجهة الثانية 🔄':'جولة خلصت 💪 خذي 30 ث راحة وكمّلي')}
+/* تمارين وظيفية مضافة من المستخدمة */
+const FXC=()=>S.fxc||(S.fxc=[]);
+function tkLink(u,q){const m=String(u||'').match(/\/video\/(\d+)/);if(m)return{h:'snssdk1233://aweme/detail/'+m[1],w:u};if(u)return{h:u,w:u};return{h:yt(q),w:''}}
+function fxcList(c){const L=FXC().filter(x=>x.k===c.k);if(!L.length)return'';return `<h4 class="alh">⭐ تماريني المضافة</h4>`+L.map(x=>{const id='u'+x.id,l=tkLink(x.url,x.en||x.n);return `<section class="card fit fxu"><div class="exh"><div class="grow"><h3>${esc(x.n)}</h3>${x.en?`<p class="en" dir="ltr">${esc(x.en)}</p>`:''}</div><button class="btn sm ghost" data-act="fxcdel" data-id="${x.id}" aria-label="حذف">🗑️</button></div>${x.d?`<p class="fd">🔁 ${esc(x.d)}</p>`:''}<div class="row"><button class="btn sm ${fOne(id)?'ghost':'ok'} grow" data-act="fxone" data-id="${id}">${fOne(id)?'✓ سويته اليوم · تراجعي':'＋ سويت هذا التمرين'}</button><a class="btn sm" href="${esc(l.h)}"${l.w?` data-web="${esc(l.w)}"`:''} target="_blank" rel="noopener">▶ ${x.url?'فيديوك':'فيديو'}</a></div></section>`}).join('')}
+function fxcForm(c){return `<details class="card fxadd"${UI.fxaOpen?' open':''}><summary>➕ لقيتي تمرين في التيكتوك؟ أضيفيه لـ ${c.n}</summary>
+ <label>اسم التمرين بالعربي *<input class="inp" id="fxn" placeholder="مثلاً: تمرين المنشفة للركبة"></label>
+ <label>الاسم بالإنجليزي (اختياري)<input class="inp" id="fxe" dir="ltr" placeholder="e.g. Terminal knee extension"></label>
+ <label>كم مرة؟ (اختياري)<input class="inp" id="fxd" placeholder="مثلاً: 3 جولات × 12 أو 30 ث"></label>
+ <label>رابط الفيديو من التيكتوك (اختياري)<input class="inp" id="fxu" dir="ltr" inputmode="url" placeholder="الصقي الرابط هنا"></label>
+ <p class="mute" style="font-size:12px">📋 في التيكتوك: مشاركة ← نسخ الرابط، والصقيه هنا. لو ما حطيتي رابط، زر الفيديو يبحث عن الاسم الإنجليزي (أو العربي) في التيكتوك 🔎</p>
+ <button class="btn pri" data-act="fxcadd" data-k="${c.k}">💾 احفظي التمرين</button></details>`}
 /* الإحماء والاستطالة */
 const WU={glutes:['جسر أرداف بدون وزن × 15','glute bridge warm up'],gmed:['فتح جانبي ممددة × 10 لكل جهة','side lying hip abduction'],quads:['سكوات بوزن الجسم × 15','bodyweight squat form'],hams:['انحناء من الورك بظهر مستقيم (Good morning) × 12','bodyweight good morning exercise'],adductors:['أرجحة الرجل يمين ويسار × 10 لكل رجل','side to side leg swings warm up'],calves:['رفع الكعب × 15','calf raises warm up'],lats:['دوائر ذراع كبيرة × 10 لكل اتجاه','arm circles warm up'],upperback:['فتح المطاط عند الصدر (Band pull-apart) × 15','band pull apart'],delt:['دوائر كتف × 10 قدام و10 ورا','shoulder circles warm up'],chest:['ضغط على الجدار × 10','wall push up'],triceps:['دوائر ذراع صغيرة × 20','small arm circles warm up'],biceps:['ثني ومد الكوع بدون وزن × 15','elbow flexion extension warm up'],abs:['قطة وبقرة (Cat-Cow) × 8','cat cow exercise'],obliques:['لف الجذع واقفة × 10 لكل جهة','standing torso twist warm up'],lowerback:['قطة وبقرة (Cat-Cow) × 8','cat cow exercise']};
 const ST={glutes:['استطالة الأرداف رقم 4 (Figure 4) · 30 ث لكل جهة','figure 4 glute stretch'],gmed:['ضم الركبة لجهة الكتف المعاكس · 30 ث لكل جهة','knee to opposite shoulder stretch'],quads:['استطالة أمامية الفخذ واقفة · 30 ث لكل رجل','standing quad stretch'],hams:['استطالة خلفية الفخذ جالسة · 30 ث','seated hamstring stretch'],adductors:['استطالة الفراشة · 30 ث','butterfly stretch'],calves:['استطالة السمانة على الجدار · 30 ث لكل رجل','wall calf stretch'],lats:['وضعية الطفل مع مد اليدين · 30 ث','child pose lat stretch'],upperback:['ضم الذراعين وتقويس الظهر لبرا · 30 ث','upper back stretch'],delt:['سحب الذراع عبر الصدر · 30 ث لكل جهة','cross body shoulder stretch'],chest:['استطالة الصدر على إطار الباب · 30 ث','doorway chest stretch'],triceps:['استطالة الترايسبس فوق الراس · 30 ث لكل جهة','overhead triceps stretch'],biceps:['استطالة البايسبس على الجدار · 30 ث لكل جهة','wall biceps stretch'],abs:['وضعية الكوبرا بخفة · 20 ث','cobra stretch'],obliques:['ميل جانبي واقفة · 20 ث لكل جهة','standing side bend stretch'],lowerback:['ضم الركبتين للصدر ممددة · 30 ث','knees to chest stretch']};
@@ -1626,6 +1639,8 @@ const A={
  fxstop(){UI.ft=null;clearInterval(fxIv);render()},
  fxreset(b){if(UI.ft?.id===b.dataset.id){UI.ft=null;clearInterval(fxIv)}UI.fx[b.dataset.id]={r:0,c:0};fxSave();render()},
  fdone(b){const c=FUNC.find(x=>x.k===b.dataset.k),on=!fDone(c.k);fIds(c).forEach(id=>fMark(id,on));render();if(on){toast(`برافو يا ${NM()} 🩺💜`);cheer('🩺')}},
+ fxcadd(b){const v=id=>($('#'+id)?.value||'').trim(),n=v('fxn');if(!n){toast('اكتبي اسم التمرين بالعربي ✏️');return}const u=v('fxu').match(/https?:\/\/\S+/)?.[0]||'';FXC().push({id:Date.now().toString(36),k:b.dataset.k,n,en:v('fxe'),d:v('fxd'),url:u});UI.fxaOpen=false;save();render();toast('انحفظ التمرين ⭐ 💜')},
+ fxcdel(b){ask('تحذفين هذا التمرين؟','احذفي',()=>{S.fxc=FXC().filter(x=>x.id!==b.dataset.id);save();render()})},
  fxone(b){const id=b.dataset.id,on=!fOne(id);fMark(id,on);render();if(on){toast(`انحسب ✓ برافو يا ${NM()} 💜`);cheer('🩺')}},
  shclose(){document.querySelector(".msheet")?.remove()},
  zoom(b){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="${b.dataset.src}" alt=""><p>اضغطي للإغلاق ✨</p>`;z.onclick=()=>z.remove();document.body.appendChild(z)},
