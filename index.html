@@ -421,7 +421,7 @@ const sdate=x=>new Date(x).toLocaleDateString(LOC,{day:'numeric',month:'short'})
 const ftime=x=>new Date(x).toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'});
 const toNum=s=>{s=String(s??'').trim().replace(/[٠-٩]/g,d=>ARD.indexOf(d)).replace(/[٫,]/g,'.');const n=parseFloat(s);return isNaN(n)?null:n};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const yt=q=>'https://www.tiktok.com/search?q='+encodeURIComponent(q);
 const H48=48*3600e3, DAYMS=864e5;
 
 /* ---------- البيانات الثابتة ---------- */
