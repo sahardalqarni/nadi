@@ -453,6 +453,10 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .muw{color:#9A6A10}.mush{border-top:1px solid #E6DEF7}.mush .tog{color:var(--ink)}.mush .btn{background:#fff;color:var(--pri)}
 .seg5 .wub small{color:var(--mute)}
 .fxadd>summary{font-weight:700;cursor:pointer;list-style:none}.fxadd>summary::-webkit-details-marker{display:none}.fxadd label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-top:10px}.fxadd .btn{margin-top:12px;width:100%}.fxu{border:1px solid #F3D9E8}.fxu .en{font-size:12.5px;color:var(--pri);margin:0}
+.wst{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(135deg,#F4EFFF,#FFF0F6);border-radius:16px;padding:8px 12px;margin:10px 0 4px}.wsn{display:flex;align-items:baseline;gap:5px}.wsn b{font-size:24px;color:var(--pri)}.wsn small{color:var(--mute);font-size:12px}.wsn i{font-style:normal;font-size:11px;padding:1px 7px}.wsi{display:flex;gap:5px;align-items:center}.wsi .inp{width:88px;padding:6px 8px;font-size:14px;min-height:0;text-align:center}
+.wmsg{font-size:12.5px;margin:4px 2px 2px;color:var(--ink)}.wdet{margin:6px 0 0}.wdet>summary{font-size:13px;font-weight:600;color:var(--pri);cursor:pointer;padding:4px 2px}
+.mall h3 small{font-size:12px}.mrw{background:var(--soft);border-radius:14px;padding:8px 10px;margin-top:8px}.mrh{display:flex;align-items:center;gap:6px;font-size:13px}.mrh .chip{font-size:11px;padding:1px 8px}.mdx{margin-inline-start:auto;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:2px 6px}
+.mvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}.mvs span{background:var(--card);border-radius:10px;padding:4px 2px;display:grid;justify-items:center;line-height:1.2}.mvs small{font-size:10px;color:var(--mute)}.mvs b{font-size:14px}.mvs i{font-style:normal;font-size:10px;font-weight:700}.mvs i.ok{color:#1E7A4E}.mvs i.warn{color:#9A6A10}.mall details>summary{font-size:13px;color:var(--pri);cursor:pointer;margin-top:8px;font-weight:600}
 </style>
 </head>
 <body>
@@ -1135,7 +1139,7 @@ function latestV(){const ms=S.measurements.slice().sort((a,b)=>a.date<b.date?-1:
 function zStatus(z,diff){if(diff==null||z.g==null)return'';if(z.g==='up')return diff>0?'ok':diff<0?'warn':'';return diff<=0?'ok':'warn'}
 function vBody(){
  const ms=S.measurements.slice().sort((a,b)=>a.date<b.date?-1:1),L=ms.at(-1),P=ms.at(-2),F=ms[0];
- let h=pageHead('tape','جسمي 📏','كل سانتي يتغير هو تعبك يبان 💕','p-pink')+wCard(ms);
+ let h=pageHead('tape','جسمي 📏','كل سانتي يتغير هو تعبك يبان 💕','p-pink');
  if(L){const nx=new Date(pday(L.date).getTime()+14*DAYMS);h+=measureDue()?banner('info','جا وقت القياس الجديد.',''):`<p class="mute">القياس الجاي: ${fdate(nx)}</p>`}
  const st={};Z.forEach(z=>{const v=L?.v?.[z.k],pv=P?.v?.[z.k];st[z.k]=zStatus(z,v!=null&&pv!=null?v-pv:null)});
  const side=ks=>ks.map(k=>{const z=Z.find(x=>x.k===k),v=L?.v?.[k],pv=P?.v?.[k],df=v!=null&&pv!=null?v-pv:null;
@@ -1144,18 +1148,16 @@ function vBody(){
  if(bv==='chg')Z.forEach(z=>{const a=F?.v?.[z.k],b2=L?.v?.[z.k];const s2=a!=null&&b2!=null?zStatus(z,b2-a):'';if(s2)glow[z.k]=PINK});
  else Z.forEach(z=>{const d=LV[z.k]!=null&&TG[z.k]!=null?TG[z.k]-LV[z.k]:0;if(Math.abs(d)>=1)glow[z.k]=PINK});UI.bAmp=bv==='chg'?bParams(F.v):null;const ref=!L?null:bv==='chg'?bParams(F.v):bParams(TG);
  const lg=bv==='chg'?`<span><i style="background:#C4B6F6"></i>جسمك</span><span><i style="background:${PINK};border-radius:50%"></i>المناطق اللي تغيّرت</span><span><i style="border:2px dashed #7E6CD6;background:none"></i>أول قياس</span>`:`<span><i style="background:#C4B6F6"></i>جسمك الحين</span><span><i style="background:${PINK};border-radius:50%"></i>نشتغل عليها</span><span><i style="border:2px dashed #D9539A;background:none"></i>الشكل المتناسق</span><span>🎯 الرقم = القياس المستهدف بالسم</span>`;
- h+=measCheck(LV)+`<section class="card"><div class="exh" style="align-items:center"><h3>مقاساتي 📏</h3><span class="chip">${L?sdate(pday(L.date)):'بالسنتيمتر'}</span></div>
+ h+=measCheck(LV)+`<section class="card"><div class="exh" style="align-items:center"><h3>مقاساتي ووزني 📏⚖️</h3><span class="chip">${L?sdate(pday(L.date)):'بالسنتيمتر'}</span></div>${wCard(ms)}
  ${L?`<div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0 0"><button class="${bv==='chg'?'on':''}" data-act="bview" data-v="chg"${ms.length>1?'':' disabled'}>📈 التغيير</button><button class="${bv==='goal'?'on':''}" data-act="bview" data-v="goal">🎯 الهدف</button></div>`:''}
  <div class="bwrap" style="margin-top:8px"><div class="bcol">${side(['shoulder','chest','waist','belly'])}</div><div class="bfig">${bodySvg(st,UI.bq||bParams(null),ref,bv,L?glow:null,L&&bv==='goal'?['shoulder','waist','belly','glutes','thigh'].filter(k=>TG[k]!=null).map(k=>[k,fmt(TG[k]),Math.abs(TG[k]-LV[k])>=1]):null)}</div><div class="bcol">${side(['arm','glutes','thigh','calf'])}</div></div>
  ${L?`<div class="blg">${lg}</div>`:''}<p class="mute" style="margin-top:6px;text-align:center">${!L?'✨ سجّلي أول قياس وتتشكل الرسمة على مقاساتك':bv==='chg'?'✨ مقارنة بأول قياس · الرسمة بنفس نسب مقاساتك':ms.length>1?'✨ الأرقام الوردية = القياس المستهدف لكل منطقة':'✨ الأرقام الوردية = القياس المستهدف لكل منطقة<br>📈 بعد القياس الثاني يطلع لك التغيير بالوردي'}</p></section>`;
  if(L)h+=propCard(LV);
- const z=Z.find(x=>x.k===UI.zone),pts=ms.filter(m=>m.v?.[z.k]!=null).map(m=>({t:pday(m.date).getTime(),y:m.v[z.k]}));
- const fz=pts[0],lz=pts.at(-1);
- h+=`<section class="card"><h3>${z.n} مع الوقت</h3><p class="mute" style="font-size:13.5px">📍 ${MHINT[z.k]}</p>${fz&&lz&&pts.length>1?`<p class="mute">أول قياس ${fmt(fz.y)} سم ← آخر قياس ${fmt(lz.y)} سم <span class="chip ${zStatus(z,lz.y-fz.y)}">${lz.y-fz.y>0?'+':lz.y-fz.y<0?'−':''}${fmt(Math.abs(lz.y-fz.y))} سم</span></p>`:''}<div class="fig"><svg id="zchart"></svg></div></section>`;
  h+=UI.mForm?mForm(L):`<button class="btn pri big" data-act="mopen">+ قياس جديد</button>`;
  const fp=ms.find(m=>m.ph),lp=ms.slice().reverse().find(m=>m.ph);
  if(fp&&lp&&fp!==lp){const a=getPh(fp.id)||{},b=getPh(lp.id)||{};const k=a.front&&b.front?'front':'side';if(a[k]&&b[k])h+=`<section class="card"><h3>قبل وبعد</h3><div class="ph2"><figure><img src="${a[k]}" alt=""><figcaption>${sdate(pday(fp.date))}</figcaption></figure><figure><img src="${b[k]}" alt=""><figcaption>${sdate(pday(lp.date))}</figcaption></figure></div></section>`}
- if(ms.length)h+=`<section class="card"><h3>كل القياسات</h3>${ms.slice().reverse().map(m=>`<div class="li"><div><b>${fdate(pday(m.date))}</b><p class="mute">${Z.map(z=>z.n+' '+fmt(m.v?.[z.k])).join(' · ')}${m.kg?' · الوزن '+fmt(m.kg)+' كجم':''}${m.ph?' · 📷':''}</p></div><button class="btn sm ghost" data-act="mdel" data-id="${m.id}" aria-label="حذف">حذف</button></div>`).join('')}</section>`;
+ if(ms.length){const R=ms.slice().reverse(),row=(m,i)=>{const pm=R[i+1];return `<div class="mrw"><div class="mrh"><b>📅 ${sdate(pday(m.date))}</b>${m.kg?`<span class="chip">⚖️ ${fmt(m.kg)} كجم</span>`:''}${m.ph?'<span>📷</span>':''}<button class="mdx" data-act="mdel" data-id="${m.id}" aria-label="حذف">✕</button></div><div class="mvs">${Z.map(z=>{const v=m.v?.[z.k],pv=pm?.v?.[z.k],df=v!=null&&pv!=null?v-pv:null;return `<span><small>${z.n}</small><b>${v!=null?fmt(v):'—'}</b>${df?`<i class="${zStatus(z,df)}">${df>0?'+':'−'}${fmt(Math.abs(df))}</i>`:''}</span>`}).join('')}</div></div>`};
+  h+=`<section class="card mall"><h3>🗂️ كل القياسات <small class="mute">${ar(ms.length)}</small></h3>${R.slice(0,2).map(row).join('')}${R.length>2?`<details><summary>عرض الأقدم (${ar(R.length-2)})</summary>${R.slice(2).map((m,i)=>row(m,i+2)).join('')}</details>`:''}</section>`}
  return h}
 /* ---------- الأكل ---------- */
 const FR={g:['متوازنة','🥗','#E1F2E4','#2F7A46'],m:['عادية','🙂','#FFF0C9','#8A5D00'],h:['ثقيلة','🍔','#FFE4D8','#B4501F']};
@@ -1220,11 +1222,10 @@ function wCard(ms){const W=wList(),L=W.at(-1),F=W[0],P=W.at(-2);
  const ser=[['⚖️ الوزن','#7A69DA',W.map(x=>({t:pday(x.date).getTime(),y:x.kg-F.kg}))],['〰️ الخصر','#1B8C95',ms.filter(m=>m.v?.waist!=null).map((m,i,a)=>({t:pday(m.date).getTime(),y:m.v.waist-a[0].v.waist}))],['🍑 الأرداف','#E2648F',ms.filter(m=>m.v?.glutes!=null).map((m,i,a)=>({t:pday(m.date).getTime(),y:m.v.glutes-a[0].v.glutes}))]].filter(x=>x[2].length>1);
  let ch='';if(ser.length){const all=ser.flatMap(x=>x[2]),t0=Math.min(...all.map(q=>q.t)),t1=Math.max(...all.map(q=>q.t)),mx=Math.max(2,...all.map(q=>Math.abs(q.y))),Wd=320,H=150,pd=18,X=t=>Wd-pd-(Wd-pd-48)*(t1===t0?0:(t-t0)/(t1-t0)),Y=v=>H/2-(H/2-pd)*v/mx;
   ch=`<svg viewBox="0 0 ${Wd} ${H}" class="aline wchart" style="direction:ltr"><line x1="48" x2="${Wd-pd}" y1="${H/2}" y2="${H/2}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${Wd-pd}" y="${H/2-5}" font-size="10" fill="var(--mute)" text-anchor="end">البداية</text>${ser.map(([n,c,pts])=>`<polyline class="aln" points="${pts.map(q=>X(q.t)+','+Y(q.y)).join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(q=>`<circle cx="${X(q.t)}" cy="${Y(q.y)}" r="3.5" fill="${c}"/>`).join('')}<text x="${X(pts.at(-1).t)-6}" y="${Y(pts.at(-1).y)+4}" font-size="11" font-weight="700" fill="${c}" text-anchor="end">${sg(pts.at(-1).y)}</text>`).join('')}</svg><div class="wleg">${ser.map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('')}</div><p class="mute" style="font-size:12.5px;margin:2px 0 0">الخطوط تبين كم تغيّر كل شي من أول تسجيل (كجم للوزن، سم للمقاسات)</p>`}
- return `<section class="card wcard"><div class="exh" style="align-items:center"><h3>وزني ⚖️</h3>${L?`<span class="chip">${sdate(pday(L.date))}</span>`:''}</div>
- <div class="wtop"><div><b>${L?fmt(L.kg):'—'}</b><small>كجم</small></div>${P?`<span class="chip ${L.kg<=P.kg?'ok':''}">${sg(L.kg-P.kg)} من آخر مرة</span>`:''}${dW!=null&&W.length>2?`<span class="chip">${sg(dW)} من البداية</span>`:''}</div>
- <p class="wmsg">${msg}</p>${ch}
- <div class="row" style="margin-top:10px"><input class="inp grow" id="wkg" inputmode="decimal" placeholder="وزن اليوم (كجم)" aria-label="الوزن"><button class="btn pri" data-act="wtadd">سجّلي</button></div>
- ${(S.wt||[]).length?`<details><summary>سجل الوزن</summary>${S.wt.slice().sort((a,b)=>a.date<b.date?1:-1).map(x=>`<div class="li"><div><b>${fmt(x.kg)} كجم</b><p class="mute">${fdate(pday(x.date))}</p></div><button class="btn sm ghost" data-act="wtdel" data-id="${x.id}">حذف</button></div>`).join('')}</details>`:''}</section>`}
+ return `<div class="wst"><div class="wsn"><span>⚖️</span><b>${L?fmt(L.kg):'—'}</b><small>كجم</small>${P?`<i class="chip ${L.kg<=P.kg?'ok':''}">${sg(L.kg-P.kg)}</i>`:''}</div><div class="wsi"><input class="inp" id="wkg" inputmode="decimal" placeholder="وزن اليوم" aria-label="الوزن"><button class="btn sm pri" data-act="wtadd">سجّلي</button></div></div>
+ <p class="wmsg">${msg}${dW!=null&&W.length>2?` <span class="mute">(${sg(dW)} كجم من البداية)</span>`:''}</p>
+ ${ch?`<details class="wdet"><summary>📈 الوزن والخصر والأرداف مع الوقت</summary>${ch}</details>`:''}
+ ${(S.wt||[]).length?`<details class="wdet"><summary>🗒️ سجل الوزن</summary>${S.wt.slice().sort((a,b)=>a.date<b.date?1:-1).map(x=>`<div class="li"><div><b>${fmt(x.kg)} كجم</b><p class="mute">${fdate(pday(x.date))}</p></div><button class="btn sm ghost" data-act="wtdel" data-id="${x.id}">حذف</button></div>`).join('')}</details>`:''}`}
 function mForm(L){return `<section class="card"><h3>قياس جديد</h3><p class="mute">بالسنتيمتر، الصبح قبل الأكل وبنفس الشريط.</p>
  <label class="fld"><span>التاريخ</span><input class="inp" type="date" id="mdate" value="${dkey()}"></label>
  ${measGuide()}<p class="mute">👀 اكتبي الأرقام وشوفي الرسمة فوق تتغير معك</p><div class="mgrid">${Z.map(z=>`<label>${z.n}${z.k==='waist'?' <small class="mute">(أضيق نقطة فوق السرة)</small>':z.k==='belly'?' <small class="mute">(على السرة)</small>':''}<input class="inp" inputmode="decimal" id="mz_${z.k}" placeholder="${L?.v?.[z.k]!=null?fmt(L.v[z.k]):'سم'}"></label>`).join('')}<label>الوزن (كجم)<input class="inp" inputmode="decimal" id="mkg" placeholder="${L?.kg?fmt(L.kg):'كجم'}"></label></div>
@@ -1765,7 +1766,7 @@ function render(){ROs.forEach(r=>r.disconnect());ROs=[];document.body.dataset.pg
  if(t[0]==='body')bMorph(bParams(latestV()));
  if(t[0]==='machines'&&UI.mq)mFilter();
  animRing();
- if(t[0]==='body'){const el=$('#zchart');const z=UI.zone;chart(el,S.measurements.filter(m=>m.v?.[z]!=null).sort((a,b)=>a.date<b.date?-1:1).map(m=>({t:pday(m.date).getTime(),y:m.v[z]})),'سم')}
+ 
  if(t[0]==='home'){countUp();const k=UI.hm;chart($('#hrc'),hrList().filter(h=>h[k]!=null).map(h=>({t:new Date(h.date).getTime(),y:h[k],l:h.label})),HM[k][1])}
  paintRest()}
 function route(){closeSheet();if(/^#hk[?&]/.test(location.hash)){const o=hkParse(decodeURIComponent(location.hash.slice(4)).replace(/&/g,' '));history.replaceState(null,'',location.pathname+'#home');if(o)hkDone(o)}const h=location.hash.slice(1);const prev=UI.tab;UI.tab=TABS.some(x=>x[0]===h)?h:(h==='heart'?'home':'home');render();if(h==='heart'){const w=$('#hrwrap');if(w)w.open=true;$('#hrcard')?.scrollIntoView()}else if(prev!==UI.tab)window.scrollTo(0,0)}
