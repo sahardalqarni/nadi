@@ -432,6 +432,16 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .murec{background:rgba(255,255,255,.09);border-radius:16px;padding:10px 12px;margin:0 0 12px}.murec h3{color:#fff;font-size:15px;margin:0 0 4px}.murec p{color:rgba(255,255,255,.88);font-size:13px;margin:4px 0}.murec b{color:#F7D774}.murec .mute,.murec small{color:rgba(255,255,255,.65)!important}.murec .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .muw{color:#F7D774}.mush{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}.mush .tog{color:#fff;font-size:12.5px;margin:0;flex:1;min-width:170px}.mush .btn{background:rgba(255,255,255,.14);color:#fff;border:0}
 .seg5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.85fr)}.seg5 .wub{font-size:12px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}.seg5 .wub small{font-size:10.5px;opacity:.8}.wus{margin:10px 0}
+.ex .exh h3{font-size:17px}.ex .exh .mute{font-size:12.5px}.ex .thm{width:40px;height:40px;font-size:20px;border-radius:13px}
+.mchip{display:inline-flex;align-items:center;gap:4px;margin:8px 0 2px;border:0;background:var(--soft);color:var(--ink);border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.mchip small{color:var(--mute);font-weight:500}
+.mline{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 0 2px}.mline b{color:var(--ink);font-size:14px}.mline b small{font-size:12px}
+.ex .tip{font-size:12px;margin:2px 0 8px;line-height:1.5}
+.ex .steps{gap:6px}.ex .step{grid-template-columns:34px minmax(0,1fr) 34px;border-radius:14px}.ex .step button{height:40px;font-size:20px}.ex .step output{font-size:17px;display:flex;align-items:baseline;justify-content:center;gap:4px}.ex .step small{font-size:11px;display:inline}
+.ex .wtin{display:flex;align-items:baseline;justify-content:center;gap:3px}.ex .wtin input{width:52px;font-size:17px;padding:2px;border-radius:9px;border-width:1px}.ex .wtin small{font-size:11px}
+.lrow{display:flex;gap:6px;margin-top:8px}.lrow .logb{flex:1;margin:0;min-height:42px;font-size:14.5px;border-radius:14px}.vbtn{flex:none;min-height:42px;font-size:13px;padding:0 12px;border-radius:14px}.vbtn.on{outline:2px solid var(--pri)}
+.vpan{margin:8px 0}.vh{font-size:13.5px}
+.ex .acts{margin-top:10px;padding-top:8px}
+.ex .exh .grow>.chip{font-size:11.5px;padding:2px 9px;margin-top:4px;vertical-align:middle}.ex .exh .ezc{display:inline-flex;vertical-align:middle;margin:4px 4px 0 0}.ex .exh .ezc i{font-size:11px;padding:2px 7px}
 </style>
 </head>
 <body>
@@ -682,7 +692,7 @@ function covCard(day){const g=DCOV[day];if(!g)return'';const hit=new Set;dayEx(d
  <div class="shuf"><button class="btn sm grow" data-act="shuf" data-day="${day}">🔀 نوّعي لي تمارين العزل</button></div>
  <label class="tog"><span>🔄 تتغير تمارين العزل لحالها كل أسبوعين</span><input type="checkbox" data-act="rottog" ${S.settings.rot?'checked':''}></label>
  <p class="mute" style="font-size:12.5px">🏋️ التمارين الأساسية تظل ثابتة عشان تقيسين تقدمك وتزيدين الوزن 📈</p></section>`}
-function varBox(id){const v=VAR[id];if(!v)return'';return `<details class="vars"><summary>🎯 غيّري الوضعية واستهدفي منطقة ثانية</summary><ul>${v.map(([a,b])=>`<li><span>${a}</span><b>← ${b}</b></li>`).join('')}</ul></details>`}
+function varBox(id,done){const v=VAR[id];if(!v)return'';const ul=`<ul>${v.map(([a,b])=>`<li><span>${a}</span><b>← ${b}</b></li>`).join('')}</ul>`;if(!done)return UI.vop?.[id]?`<div class="vars vpan"><b class="vh">🎯 غيّري الوضعية واستهدفي منطقة ثانية</b>${ul}</div>`:'';return `<details class="vars"><summary>🎯 غيّري الوضعية واستهدفي منطقة ثانية</summary><ul>${v.map(([a,b])=>`<li><span>${a}</span><b>← ${b}</b></li>`).join('')}</ul></details>`}
 function altSheet(base){const cur=effId(base),used=new Set(dayEx(S.draft?.day||UI.day||nextDay()).filter(b=>b!==base).map(effId));
  const ids=[base,...(ALTS[base]||[])].filter((x,i,a)=>a.indexOf(x)===i&&EX[x]&&!used.has(x));const groups={};ids.forEach(id=>{const k=KIND(EX[id].m);(groups[k[1]]=groups[k[1]]||{ic:k[0],l:[]}).l.push(id)});
  const row=id=>{const e=exOf(id,base),h=hist(id).at(-1),on=id===cur;return `<div class="alr${on?' on':''}"><div><b>${esc(e.n)}${id===base?' <small class="mute">(الأصلي)</small>':''}</b>${e.en?`<small class="en" dir="ltr">${esc(e.en)}</small>`:''}${zChips(id)}<small class="mute">${h?`آخر مرة: ${fmt(topW(h))} كجم · ${sdate(h.date)}`:'🌱 جديد عليك'}</small></div><div class="alb">${on?'<span class="chip ok">✓ الحالي</span>':`<button class="btn sm pri" data-act="swap" data-base="${base}" data-to="${id}">اختاري</button>`}<a class="btn sm ghost" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶</a></div></div>`};
@@ -934,15 +944,15 @@ function exCard(bid,ix=0){
   :`🎯 ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
  return `<article class="card ex${done?' done':''}">
  <div class="exh"><span class="thm" style="--tb:${THC[ix%6][0]};--tc:${THC[ix%6][1]}">${MUE(m.mu)}</span><div class="grow"><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${ROLE[bid]?`<span class="chip ${ROLN[ROLE[bid]][1]}">${ar(ix+1)}. ${ROLN[ROLE[bid]][0]}</span>`:''}${sw?`<span class="chip warn">${!S.draft?.swaps?.[bid]&&rotId(bid)===sw?'🔄 تنويع الأسبوعين':'⇄ بديل'}</span>`:''}${zChips(e.id)}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
- ${m.id&&m.id!=='dumbbell'&&(MSV[m.id]||m.img||S.mimg[m.id])?`<div class="exm" data-act="minfo" data-m="${m.id}" data-ex="${e.id}"><div class="img">${mPic(m)}</div><div><b>🏋️‍♀️ ${esc(m.name)}</b><small class="mute">اضغطي تشوفين العضلات اللي يشتغل عليها 💪</small></div></div>`:''}
- <div class="meta"><div><span class="mute">آخر مرة</span><b>${lastTxt}</b></div><div class="sg"><span class="mute">المقترح اليوم</span><b>${fmt(sg.w)} كجم${sg.up?' <span class="chip ok">جاهزة لـ '+fmt(sg.next)+'؟</span>':''}</b></div></div>
+ ${m.id&&m.id!=='dumbbell'&&(MSV[m.id]||m.img||S.mimg[m.id])?`<button class="mchip" data-act="minfo" data-m="${m.id}" data-ex="${e.id}">🏋️‍♀️ ${esc(m.name)} <small>· العضلات 💪</small></button>`:''}
+ <p class="mline"><span>🕘 آخر مرة: <b>${lastTxt}</b></span><span>💡 المقترح: <b>${fmt(sg.w)} كجم</b>${sg.up?' <span class="chip ok">جاهزة لـ '+fmt(sg.next)+'؟</span>':''}</span></p>
  <p class="tip${sg.up?' up':''}">${tip}</p>
  ${done?'':`<div class="steps">
   <div class="step"><button data-act="st" data-ex="${e.id}" data-f="w" data-d="1" aria-label="زيادة الوزن">+</button><label class="wtin"><input type="number" inputmode="decimal" step="0.5" min="0" data-wex="${e.id}" value="${c.w}" aria-label="الوزن"><small>كجم ✏️</small></label><button data-act="st" data-ex="${e.id}" data-f="w" data-d="-1" aria-label="نقص الوزن">−</button></div>
   <div class="step"><button data-act="st" data-ex="${e.id}" data-f="r" data-d="1" aria-label="زيادة التكرار">+</button><output>${ar(c.r)}<small>تكرار</small></output><button data-act="st" data-ex="${e.id}" data-f="r" data-d="-1" aria-label="نقص التكرار">−</button></div></div>
- <button class="btn pri big logb" data-act="log" data-ex="${e.id}" data-base="${bid}">سجّلي الجولة ${ar(sets.length+1)} من ${ar(e.s)}</button>`}
+ <div class="lrow"><button class="btn pri logb" data-act="log" data-ex="${e.id}" data-base="${bid}">✅ سجّلي الجولة ${ar(sets.length+1)} من ${ar(e.s)}</button>${VAR[e.id]?`<button class="btn vbtn${UI.vop?.[e.id]?' on':''}" data-act="vtog" data-ex="${e.id}">🎯 الوضعية</button>`:''}</div>`}
  ${sets.length?`<div class="sets">${sets.map((x,k)=>`<button data-act="delset" data-i="${x.i}" title="اضغطي للحذف">${ar(k+1)}: ${fmt(x.w)} × ${ar(x.r)} ✕</button>`).join('')}</div>`:''}
- ${varBox(e.id,bid)}<div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${ALTS[bid]?`<button class="btn sm" data-act="alts" data-base="${bid}">⇄ بدائل (${ar(ALTS[bid].length)})</button>`:''}${sw?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${bid}">↩ الأصلي</button>`:''}${hist(e.id).length?`<button class="btn sm" data-act="exprog" data-ex="${e.id}">📈 تقدّمي</button>`:''}<button class="btn sm" data-act="totimer" data-ex="${e.id}" data-base="${bid}">العدّاد</button></div>
+ ${varBox(e.id,done)}<div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${ALTS[bid]?`<button class="btn sm" data-act="alts" data-base="${bid}">⇄ بدائل (${ar(ALTS[bid].length)})</button>`:''}${sw?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${bid}">↩ الأصلي</button>`:''}${hist(e.id).length?`<button class="btn sm" data-act="exprog" data-ex="${e.id}">📈 تقدّمي</button>`:''}<button class="btn sm" data-act="totimer" data-ex="${e.id}" data-base="${bid}">العدّاد</button></div>
  </article>`}
 
 function ensureDraft(){const day=S.draft?.day||UI.day||nextDay();if(!S.draft)S.draft={day,start:Date.now(),sets:[],swaps:{}};return S.draft}
@@ -1591,6 +1601,7 @@ function ask(msg,yes,fn){askFn=fn;openSheet(`<p style="font-size:17px">${esc(msg
 const A={
  wst(){UI.wup=1;UI.wupDay=null;render();scrollTo(0,0)},
  wsd(b){UI.wupDay=b.dataset.day;render()},
+ vtog(b){const k=b.dataset.ex;UI.vop=UI.vop||{};UI.vop[k]=!UI.vop[k];render()},
  pick(b){UI.wup=0;const d=b.dataset.day;if(S.draft&&S.draft.sets.length&&S.draft.day!==d){ask('عندك جولات مسجّلة لليوم. تبين تحذفينها وتبدلين اليوم؟','احذفي وبدّلي',()=>{S.draft=null;UI.day=d;save();render()});return}S.draft=null;UI.day=d;save();render()},
  st(b){const e=exOf(b.dataset.ex),c=UI.cur[b.dataset.ex],d=+b.dataset.d;if(b.dataset.f==='w')c.w=Math.max(0,Math.round((c.w+d*stepOf(e))*10)/10);else c.r=Math.max(1,Math.min(50,c.r+d));render()},
  log(b){setTimeout(()=>cheer('💪'),60);const id=b.dataset.ex,base=b.dataset.base,e=exOf(id,base),c=UI.cur[id],dr=ensureDraft();dr.sets.push({ex:id,base,w:c.w,r:c.r});S.gymDays[dkey()]=true;save();
