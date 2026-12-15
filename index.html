@@ -421,7 +421,7 @@ const sdate=x=>new Date(x).toLocaleDateString(LOC,{day:'numeric',month:'short'})
 const ftime=x=>new Date(x).toLocaleTimeString(LOC,{hour:'numeric',minute:'2-digit'});
 const toNum=s=>{s=String(s??'').trim().replace(/[٠-٩]/g,d=>ARD.indexOf(d)).replace(/[٫,]/g,'.');const n=parseFloat(s);return isNaN(n)?null:n};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const yt=q=>'https://www.tiktok.com/search?q='+encodeURIComponent(q);
+const yt=q=>'snssdk1233://search?keyword='+encodeURIComponent(q);
 const H48=48*3600e3, DAYMS=864e5;
 
 /* ---------- البيانات الثابتة ---------- */
@@ -937,6 +937,7 @@ const num=n=>String(n);
 async function wake(on){try{if(on){if('wakeLock' in navigator)WL=await navigator.wakeLock.request('screen')}else{if(WL)await WL.release();WL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(T.on&&document.visibilityState==='visible')wake(true)});
 
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="snssdk1233:"]');if(a){e.preventDefault();e.stopPropagation();const h=a.getAttribute('href'),kw=h.split('keyword=')[1]||'';location.href=h;setTimeout(()=>{if(document.visibilityState==='visible')window.open('https://www.tiktok.com/search?q='+kw,'_blank')},2500)}},true);
 const T={on:false,paused:false,ev:[],i:0,t0:0,pAt:0,pTot:0,iv:null,ph:'idle',set:0,rep:0,restEnd:0};
 function tBuild(){const st=S.settings,ev=[],tp=st.tempo*1000;let t=0;
  for(let s=1;s<=st.sets;s++){
@@ -1509,7 +1510,7 @@ function vMach(){const f=UI.mf,list=allM().filter(m=>f==='all'||mDays(m).include
  <label class="fld"><span>صورة الجهاز</span><input type="file" accept="image/*" id="nmI"></label>
  <div class="row"><button class="btn pri grow" data-act="nmsave">حفظ الجهاز</button><button class="btn" data-act="nmtog">إلغاء</button></div></section>`:`<button class="btn big" data-act="nmtog" style="margin-top:12px">+ إضافة جهاز من ناديك</button>`}
  <section class="card"><h3>صفحة البداية ✨</h3><p class="mute">متى تطلع لك صفحة التحفيز لما تفتحين التطبيق؟</p><div class="seg" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0">${[['always','كل مرة'],['daily','أول مرة باليوم'],['off','لا']].map(([k,v])=>`<button class="${(S.settings.splash||'always')===k?'on':''}" data-act="spset" data-k="${k}">${v}</button>`).join('')}</div></section>
- <section class="card" id="tktest"><h3>🧪 تجربة تيك توك</h3><p class="mute">اضغطي كل زر وقوليلي أي واحد يفتح تطبيق تيك توك على نتائج البحث 🎵</p><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><a class="btn sm" href="snssdk1233://search?keyword=hip%20thrust%20machine%20form">1️⃣</a><a class="btn sm" href="tiktok://search?keyword=hip%20thrust%20machine%20form">2️⃣</a><a class="btn sm" href="snssdk1233://search/result?keyword=hip%20thrust%20machine%20form">3️⃣</a><a class="btn sm" href="tiktok://search/result?keyword=hip%20thrust%20machine%20form">4️⃣</a><a class="btn sm" href="snssdk1233://discover/search?keyword=hip%20thrust%20machine%20form">5️⃣</a></div></section>${hkGuide()}<section class="card"><h3>👤 اسمك</h3><div class="row" style="margin-top:8px"><input class="inp grow" id="nmin" maxlength="20" value="${esc(S.settings.name||'')}"><button class="btn sm pri" data-act="nmset">حفظ</button></div><p class="mute" style="font-size:13px">التطبيق يناديك فيه 💜</p></section>
+ ${hkGuide()}<section class="card"><h3>👤 اسمك</h3><div class="row" style="margin-top:8px"><input class="inp grow" id="nmin" maxlength="20" value="${esc(S.settings.name||'')}"><button class="btn sm pri" data-act="nmset">حفظ</button></div><p class="mute" style="font-size:13px">التطبيق يناديك فيه 💜</p></section>
  <section class="card"><h3>💬 رأيك يهمني</h3><p class="mute">جربتي التطبيق؟ قولي لي وش عجبك ووش ودك يتغير، رأيك يساعد في التطوير 🌱</p><button class="btn pri big" data-act="fback">💬 أرسلي رأيك</button></section>
  <section class="card"><h3>نسخة احتياطية</h3>${S.settings.bk?`<p class="chip ok" style="display:inline-block">✓ آخر نسخة: ${sdate(S.settings.bk)}</p>`:'<p class="chip warn" style="display:inline-block">للحين ما سويتي نسخة</p>'}<p class="mute">كل البيانات محفوظة على جوالك بس. صدّري نسخة كل فترة واحفظيها في الملفات أو أرسليها لنفسك.</p>
  <div class="row" style="margin-top:8px"><button class="btn pri grow" data-act="exp">تصدير ملف JSON</button><button class="btn grow" data-act="copy">نسخ البيانات</button></div>
