@@ -457,6 +457,9 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .wmsg{font-size:12.5px;margin:4px 2px 2px;color:var(--ink)}.wdet{margin:6px 0 0}.wdet>summary{font-size:13px;font-weight:600;color:var(--pri);cursor:pointer;padding:4px 2px}
 .mall h3 small{font-size:12px}.mrw{background:var(--soft);border-radius:14px;padding:8px 10px;margin-top:8px}.mrh{display:flex;align-items:center;gap:6px;font-size:13px}.mrh .chip{font-size:11px;padding:1px 8px}.mdx{margin-inline-start:auto;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:2px 6px}
 .mvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}.mvs span{background:var(--card);border-radius:10px;padding:4px 2px;display:grid;justify-items:center;line-height:1.2}.mvs small{font-size:10px;color:var(--mute)}.mvs b{font-size:14px}.mvs i{font-style:normal;font-size:10px;font-weight:700}.mvs i.ok{color:#1E7A4E}.mvs i.warn{color:#9A6A10}.mall details>summary{font-size:13px;color:var(--pri);cursor:pointer;margin-top:8px;font-weight:600}
+.wks li{grid-template-columns:1fr 1.3fr 1.3fr 34px;align-items:center;transition:background .2s}.wks li.on{background:#DDF5E8}.wkck{width:28px;height:28px;border-radius:50%;border:2px solid #B9AEE8;background:#fff;color:#fff;font-weight:800;font-size:14px;cursor:pointer;padding:0;display:grid;place-items:center}.wks li.on .wkck{background:#3DBE80;border-color:#3DBE80}
+.wkd{display:flex;gap:8px;align-items:flex-end;margin-top:6px}.wkd label{flex:1;display:grid;gap:3px;font-size:12.5px;color:var(--mute)}.wkd .inp{padding:7px 10px;min-height:0;font-size:14px}.wkd .btn{min-height:40px}
+.wkh{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wkh span{background:#DDF5E8;color:#1E7A4E;border-radius:20px;padding:3px 4px 3px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}.wkh button{border:0;background:none;color:#1E7A4E;cursor:pointer;font-size:12px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -771,11 +774,11 @@ const MUE=m=>{m=m||'';return /أرداف|مؤخرة/.test(m)?'🍑':/فخذ|رج
 const THC=[['#FCE1EE','#BF4C86'],['#E9E4FB','#6A58D0'],['#D6F2F3','#1B8C95'],['#FFF0C9','#B47B0A'],['#DCEAFD','#3474CC'],['#DFF2E3','#368A50']];
 const pageHead=(k,t,sub,c='')=>`<section class="phd ${c}"><div class="phd-t"><h2>${t}</h2>${sub?`<p>${sub}</p>`:''}</div><div class="phd-i">${ILL(k)}</div></section>`;
 function actCard(day){const d=S.draft,done=(d?.sets||[]).length,total=dayEx(day).reduce((a,b)=>a+(exOf(b).s||3),0),p=total?Math.min(1,done/total):0,k=dkey(),C=289;
- const pts=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const kk=dkey(x);let n=S.sessions.filter(s=>dkey(new Date(s.date))===kk).reduce((a,s)=>a+s.sets.length,0);if(!i)n+=done;n+=S.classes.filter(c=>String(c.at).slice(0,10)===kk&&new Date(c.at)<=new Date()).reduce((a,c)=>a+CINT[cInt(c)][2],0);pts.push({n,l:i?x.toLocaleDateString(LOC,{weekday:'short'}):'اليوم'})}
+ const pts=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const kk=dkey(x);let n=S.sessions.filter(s=>dkey(new Date(s.date))===kk).reduce((a,s)=>a+s.sets.length,0);if(!i)n+=done;n+=S.classes.filter(c=>String(c.at).slice(0,10)===kk&&new Date(c.at)<=new Date()).reduce((a,c)=>a+CINT[cInt(c)][2],0);n+=(S.walks||[]).filter(w=>dkey(new Date(w.t))===kk).reduce((a,w)=>a+Math.round(w.mins/WKM),0);n+=((S.fdone||{})[kk]||[]).length;pts.push({n,l:i?x.toLocaleDateString(LOC,{weekday:'short'}):'اليوم'})}
  const W=320,H=120,L=14,R=14,T=14,B=26,mx=Math.max(6,...pts.map(q=>q.n)),X=i=>R+(W-L-R)*(6-i)/6,Y=v=>T+(H-T-B)*(1-v/mx);
  let ln='';pts.forEach((q,i)=>{const x=X(i),y=Y(q.n);if(!i)ln+=`M${x} ${y}`;else{const px=X(i-1),py=Y(pts[i-1].n);ln+=`C${(px+x)/2} ${py} ${(px+x)/2} ${y} ${x} ${y}`}});
  const area=ln+`L${X(6)} ${H-B}L${X(0)} ${H-B}Z`,best=Math.max(...pts.map(q=>q.n));
- return `<section class="card actc"><div class="exh" style="align-items:center"><h3>نشاطي هالأسبوع 📈</h3><small class="mute">جولات + كلاسات</small></div>
+ return `<section class="card actc"><div class="exh" style="align-items:center"><h3>نشاطي هالأسبوع 📈</h3><small class="mute">نادي + كلاس + مشي + وظيفي</small></div>
  <svg viewBox="0 0 ${W} ${H}" class="aline"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F27BA0" stop-opacity=".35"/><stop offset="1" stop-color="#F27BA0" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${T+(H-T-B)*f}" y2="${T+(H-T-B)*f}" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('')}<path d="${area}" fill="url(#ag)"/><path class="aln" d="${ln}" fill="none" stroke="#E2648F" stroke-width="3" stroke-linecap="round"/>${pts.map((q,i)=>`${q.n&&q.n===best||!i?`<circle cx="${X(i)}" cy="${Y(q.n)}" r="5" fill="#E2648F" stroke="#fff" stroke-width="2"/>`:''}<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mute)"${!i?' font-weight="700"':''}>${q.l}</text>${q.n?`<text x="${X(i)}" y="${Y(q.n)-9}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${ar(q.n)}</text>`:''}`).join('')}</svg>
  <p class="mute" style="margin:4px 0 0;font-size:13px">${best?'كل نقطة = جولات التمرين + الكلاسات حسب شدتها (🌿2 ⚡️4 🔥6) 🌸':'أول جولة تسجلينها بتطلع هنا 🌱'}</p></section>`}
 const CHEER=[`يلا ${NM()}! 💪`,'أنتِ قدها 🔥','كفو عليك 💜','ولا أحلى! ✨','جسمك يشكرك 🌸',`استمري يا ${NM()} 🚀`,'فخورة فيك 🥹💜','نار عليك 🔥🔥','خطوة خطوة 🎯',`${NM()} مو طبيعية 😍`];
@@ -812,7 +815,7 @@ function waterDaysIn(from,n){let c=0;for(let i=0;i<n;i++){const d=new Date(from)
 function weekAch(){const ws=weekStart(dkey()),now=Date.now();
  const gym=new Set(S.sessions.filter(s=>new Date(s.date)>=ws).map(s=>dkey(new Date(s.date)))).size;
  const cls=S.classes.filter(c=>{const t=new Date(c.at);return t>=ws&&t<=now}).length;
- const wat=waterDaysIn(ws,7),prs=prCount(ws,null),tot=gym+cls;
+ const wat=waterDaysIn(ws,7),prs=prCount(ws,null),wkn=(S.walks||[]).filter(w=>new Date(w.t)>=ws).length,tot=gym+cls+wkn;
  const msg=tot===0?'الأسبوع بأوله، أول خطوة أحلى خطوة 🌱':tot>=4||gym>=3?`أسبوع ناري يا ${NM()} 🔥👑`:tot>=2?'ماشية صح! كمّلي 💪✨':'بداية حلوة، يلا الثانية 🌸';
  return{gym,cls,wat,prs,msg}}
 function badges(){const done=S.sessions.length,pastCls=S.classes.filter(c=>new Date(c.at)<=Date.now()).length;
@@ -1517,9 +1520,11 @@ function walkCard(){const wk=wkWeek(),n=wk.length,td=wkToday(),tot=WKP.length*WK
   <div class="wknow"><span class="mute">المرحلة ${p.i+1} من ${WKP.length}</span><div class="wkv"><div><small>السرعة</small><b>${sp}</b></div><div><small>الميلان</small><b>${inc}</b></div></div><b class="wkbig" id="wkbig">${mmss(p.left)}</b>${nx?`<small class="mute">بعدها: سرعة ${nx[0]} · ميلان ${nx[1]}</small>`:'<small class="mute">آخر مرحلة! 🔥</small>'}</div>
   <div class="row"><button class="btn pri grow" data-act="wkpause">${WK.paused?'▶ كمّلي':'⏸ إيقاف'}</button>${nx?'<button class="btn grow" data-act="wkskip">⏭ التالية</button>':''}<button class="btn ghost grow" data-act="wkstop">✓ خلّصت</button></div></section>`}
  const [k,tip]=wkWhen();
- return `<section class="card wkc" id="wkcard">${head}<ol class="wkl">${WKP.map(([sp,inc],i)=>`<li><span>${WKM} د</span><span>سرعة <b>${sp}</b></span><span>ميلان <b>${inc}</b></span></li>`).join('')}</ol>
- ${td.length?`<p class="tip">✓ مشيتي اليوم ${td.reduce((a,w)=>a+w.mins,0)} دقيقة 💚 <button class="btn ghost sm" data-act="wkundo">تراجعي</button></p>`:`<p class="${k==='ok'?'tip':'mute'}" style="font-size:13.5px">${tip}</p>`}
- <div class="row"><button class="btn go grow" data-act="wkgo">▶ ابدئي مع العدّاد</button><button class="btn grow" data-act="wklog">✓ سويته</button></div></section>`}
+ return `<section class="card wkc" id="wkcard">${head}<ol class="wkl wks">${WKP.map(([sp,inc],i)=>{const on=UI.wkSel?.includes(i);return `<li class="${on?'on':''}"><span>${WKM} د</span><span>سرعة <b>${sp}</b></span><span>ميلان <b>${inc}</b></span><button class="wkck" data-act="wkst" data-i="${i}" aria-label="خلصت المرحلة">${on?'✓':''}</button></li>`}).join('')}</ol>
+ <p class="mute" style="font-size:12.5px;margin:4px 2px">☑️ علّمي المراحل اللي خلصتيها، ولو ما علّمتي شي تنحسب كلها</p>
+ <div class="wkd"><label>📅 متى مشيتي؟<input type="date" class="inp" id="wkdt" value="${UI.wkDate||dkey()}" max="${dkey()}"></label><button class="btn pri" data-act="wklog">✓ سجّليه${UI.wkSel?.length?` (${UI.wkSel.length*WKM} د)`:''}</button></div>
+ ${wk.length?`<div class="wkh">${wk.slice().sort((a,b)=>a.t-b.t).map(w=>`<span>🚶‍♀️ ${new Date(w.t).toLocaleDateString(LOC,{weekday:'long'})} · ${w.mins} د<button data-act="wkdel" data-t="${w.t}" aria-label="حذف">✕</button></span>`).join('')}</div>`:`<p class="${k==='ok'?'tip':'mute'}" style="font-size:13px">${tip}</p>`}
+ <button class="btn go" style="width:100%;margin-top:8px" data-act="wkgo">▶ ابدئي مع العدّاد</button></section>`}
 function funcCard(){const n=fxDay().length;return `<a class="card fcard flink" href="#func"><i>🩺</i><div><b>تمارين وظيفية وتأهيلية</b><span class="mute">الركبة، الكتف، الرسغ، الرقبة، الظهر، الكاحل${n?` · ✓ سويتي ${ar(n)} ${n===1?'تمرين':'تمارين'} اليوم`:''}</span></div><em>←</em></a>`}
 const fxs=id=>UI.fx[id]||(UI.fx[id]={r:0,c:0});
 const sideTxt=(c,r)=>c[4]?(r%2?' · الجهة الثانية':' · الجهة الأولى'):'';
@@ -1665,7 +1670,9 @@ const A={
  wkpause(){if(!WK.on)return;if(WK.paused){WK.pTot+=Date.now()-WK.pAt;WK.paused=false;wake(true)}else{WK.pAt=Date.now();WK.paused=true}render()},
  wkskip(){if(!WK.on)return;const p=wkPos();WK.t0-=p.left*1000;wkTick()},
  wkstop(){if(!WK.on)return;const m=wkEl()/60;if(m<5&&!confirm('أقل من 5 دقايق ما تنحسب. توقفين؟'))return;wkEnd(m)},
- wklog(){S.walks.push({t:Date.now(),mins:WKP.length*WKM,full:true});save();toast('🚶‍♀️ انحسب مشيك 30 دقيقة 💚');cheer('🚶‍♀️');render()},
+ wkst(b){const i=+b.dataset.i;UI.wkDate=$('#wkdt')?.value||UI.wkDate;UI.wkSel=UI.wkSel||[];UI.wkSel=UI.wkSel.includes(i)?UI.wkSel.filter(x=>x!==i):UI.wkSel.concat(i).sort();render()},
+ wklog(){const d=$('#wkdt')?.value||dkey(),sel=UI.wkSel?.length?UI.wkSel:WKP.map((x,i)=>i),mins=sel.length*WKM;let t=d===dkey()?Date.now():pday(d).getTime()+18*3600e3;if(t>Date.now())t=Date.now();while(S.walks.some(w=>w.t===t))t++;S.walks.push({t,mins,full:sel.length===WKP.length,st:sel});UI.wkSel=[];UI.wkDate=null;save();toast(`🚶‍♀️ انحسب مشيك ${mins} دقيقة${d!==dkey()?' يوم '+pday(d).toLocaleDateString(LOC,{weekday:'long'}):''} 💚`);cheer('🚶‍♀️');render()},
+ wkdel(b){const t=+b.dataset.t;ask('تحذفين هذا المشي؟','احذفي',()=>{S.walks=S.walks.filter(w=>w.t!==t);save();render()})},
  wkundo(){const t=wkToday().at(-1);if(t){S.walks=S.walks.filter(w=>w!==t);save();render()}},
  hksname(){const v=(document.getElementById('hksn').value||'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim();if(!v)return;S.settings.hks=v;save();toast('انحفظ الاسم ✅');render()},
  hrdel(b){S.hr=S.hr.filter(x=>x.id!==b.dataset.id);save();closeSheet();render()},
