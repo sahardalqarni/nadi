@@ -468,6 +468,7 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .fmac{margin-top:8px}.fmac>summary{font-size:13px;font-weight:600;color:var(--pri);cursor:pointer;padding:4px 0}.fmac .row{margin-top:6px;gap:6px}.fmac .inp{min-width:0;padding:8px;font-size:13.5px}
 .mbx{margin:10px 0 6px}.mbar{display:flex;height:9px;border-radius:9px;overflow:hidden;background:var(--soft)}.mbar i{display:block;height:100%}.mch{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.mch span{font-size:12px;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);border-radius:20px;padding:3px 9px}.mnote{font-size:12.5px;margin:6px 0 0;color:#1E7A4E}.mnote.w{color:#9A6A10}
 .insc{background:linear-gradient(170deg,#F4EFFF,#F2FBF5)}.ins{font-size:13px;border-radius:12px;padding:7px 10px;margin:5px 0 0;line-height:1.5}.ins.g{background:#DDF5E8;color:#1E7A4E}.ins.w{background:#FFF6DC;color:#7A5608}.ins.r{background:#fff;color:var(--ink);font-weight:600}
+.vpk{margin:10px 0 2px;background:var(--soft);border-radius:14px;padding:8px 10px;display:grid;gap:4px}.vpk>b{font-size:13px}.vch{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.vch::-webkit-scrollbar{display:none}.vch button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}.vch button.on{background:var(--pri);color:#fff;border-color:var(--pri)}.vpk small{font-size:12px}.vpk small b{color:var(--pri)}.sets small{opacity:.75;font-size:11px}
 </style>
 </head>
 <body>
@@ -718,6 +719,8 @@ function covCard(day){const g=DCOV[day];if(!g)return'';const hit=new Set;dayEx(d
  <div class="shuf"><button class="btn sm grow" data-act="shuf" data-day="${day}">🔀 نوّعي لي تمارين العزل</button></div>
  <label class="tog"><span>🔄 تتغير تمارين العزل لحالها كل أسبوعين</span><input type="checkbox" data-act="rottog" ${S.settings.rot?'checked':''}></label>
  <p class="mute" style="font-size:12.5px">🏋️ التمارين الأساسية تظل ثابتة عشان تقيسين تقدمك وتزيدين الوزن 📈</p></section>`}
+function vPick(id,cv,done){const O=vOpts(id);if(!O)return'';const lv=hist(id).length?lastV(id):null;
+ return `<div class="vpk"><b>🎯 الوضعية</b><div class="vch">${O.map(([n],i)=>`<button class="${i===cv?'on':''}" data-act="vsel" data-ex="${id}" data-v="${i}">${esc(n)}</button>`).join('')}</div>${O[cv][1]?`<small>← تستهدف <b>${esc(O[cv][1])}</b></small>`:''}${lv!=null&&lv!==cv?`<small class="mute">آخر مرة سويتيه: ${esc(O[lv][0])}</small>`:''}${done?'<small class="mute">💡 تبين تكملين بوضعية ثانية؟ اختاريها فوق وتنحسب جولاتها لحالها</small>':''}</div>`}
 function varBox(id,done){const v=VAR[id];if(!v)return'';const ul=`<ul>${v.map(([a,b])=>`<li><span>${a}</span><b>← ${b}</b></li>`).join('')}</ul>`;if(!done)return UI.vop?.[id]?`<div class="vars vpan"><b class="vh">🎯 غيّري الوضعية واستهدفي منطقة ثانية</b>${ul}</div>`:'';return `<details class="vars"><summary>🎯 غيّري الوضعية واستهدفي منطقة ثانية</summary><ul>${v.map(([a,b])=>`<li><span>${a}</span><b>← ${b}</b></li>`).join('')}</ul></details>`}
 function altSheet(base){const cur=effId(base),used=new Set(dayEx(S.draft?.day||UI.day||nextDay()).filter(b=>b!==base).map(effId));
  const ids=[base,...(ALTS[base]||[])].filter((x,i,a)=>a.indexOf(x)===i&&EX[x]&&!used.has(x));const groups={};ids.forEach(id=>{const k=KIND(EX[id].m);(groups[k[1]]=groups[k[1]]||{ic:k[0],l:[]}).l.push(id)});
@@ -736,10 +739,14 @@ const nextDay=()=>{const ss=sorted();if(!ss.length)return({A:'B',B:'C',C:'D',D:'
  return DK.filter(d=>low(d)!==low(last)).sort((a,b)=>ld(a)-ld(b)||DK.indexOf(a)-DK.indexOf(b))[0]};
 const sorted=()=>S.sessions.slice().sort((a,b)=>a.date<b.date?-1:1);
 const stepOf=e=>e.m==='dumbbell'?1:2.5;
-function hist(id){return sorted().filter(s=>s.sets.some(x=>x.ex===id)).map(s=>({date:s.date,sets:s.sets.filter(x=>x.ex===id)}))}
+function hist(id,v){const m=x=>x.ex===id&&(v==null||(x.v||0)===v);return sorted().filter(s=>s.sets.some(m)).map(s=>({date:s.date,sets:s.sets.filter(m)}))}
+/* الوضعيات: 0 = العادية، والباقي من VAR */
+const vOpts=id=>VAR[id]?[['العادية','']].concat(VAR[id]):null;
+function lastV(id){const h=hist(id).at(-1);return h?(h.sets.at(-1).v||0):0}
+function curV(id){if(!VAR[id])return null;UI.vs=UI.vs||{};return UI.vs[id]??lastV(id)}
 const topW=h=>Math.max(...h.sets.map(x=>x.w));
 function suggest(e){
- const h=hist(e.id);if(!h.length)return{first:true,w:e.w};
+ const h=hist(e.id,curV(e.id)??undefined);if(!h.length){const any=hist(e.id).at(-1);return{first:true,w:any?topW(any):e.w,nv:!!any}}
  const L=h.at(-1),P=h.at(-2),t=topW(L);
  const hit=s=>s.sets.length>=e.s&&s.sets.every(x=>x.r>=e.r[1]&&x.w>=topW(s));
  if(P&&hit(L)&&hit(P)&&topW(P)===t)return{up:true,w:t,next:t+stepOf(e),last:L};
@@ -960,28 +967,28 @@ function vToday(){
 
 function exCard(bid,ix=0){
  const sw=effId(bid)!==bid?effId(bid):null,e=exOf(sw||bid,bid),m=mach(e.m);
- const sets=(S.draft?.sets||[]).map((x,i)=>({...x,i})).filter(x=>x.base===bid);
+ const cv=curV((effId(bid)!==bid?effId(bid):bid)),allSets=(S.draft?.sets||[]).map((x,i)=>({...x,i})).filter(x=>x.base===bid),sets=cv==null?allSets:allSets.filter(x=>(x.v||0)===cv);
  const sg=suggest(e),c=UI.cur[e.id]||(UI.cur[e.id]={w:sg.w,r:e.r[1]});
  const done=sets.length>=e.s;
  const lastTxt=sg.last?`${fmt(topW(sg.last))} كجم<small class="mute"> × ${sg.last.sets.map(x=>ar(x.r)).join('، ')}</small>`:'—';
- const tip=sg.first?`🌱 أول مرة: الوزن المقترح تقديري. اختاري وزن تقدرين تسوين فيه ${ar(e.r[1])} صح وآخر تكرارين صعبين.`
+ const tip=sg.nv?`🎯 أول مرة بهالوضعية: بدأنا من آخر وزن شلتيه، خففيه لو حسيتي إنه ثقيل.`:sg.first?`🌱 أول مرة: الوزن المقترح تقديري. اختاري وزن تقدرين تسوين فيه ${ar(e.r[1])} صح وآخر تكرارين صعبين.`
   :sg.up?`🔥 كمّلتي كل الجولات بأعلى تكرار مرتين ورا بعض! الوزن باقي مثل ما هو، ولو حاسة إنك قدها جربي ${fmt(sg.next)} كجم 💪 (التحدي في الكرت فوق)`
   :sg.once?'⭐️ كمّلتيها مرة. لو كمّلتيها اليوم بعد، المرة الجاية نزيد الوزن.'
   :`🎯 ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
  return `<article class="card ex${done?' done':''}">
  <div class="exh"><span class="thm" style="--tb:${THC[ix%6][0]};--tc:${THC[ix%6][1]}">${MUE(m.mu)}</span><div class="grow"><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${ROLE[bid]?`<span class="chip ${ROLN[ROLE[bid]][1]}">${ar(ix+1)}. ${ROLN[ROLE[bid]][0]}</span>`:''}${sw?`<span class="chip warn">${!S.draft?.swaps?.[bid]&&rotId(bid)===sw?'🔄 تنويع الأسبوعين':'⇄ بديل'}</span>`:''}${(t=>t==='c'?'<span class="chip wkc1">✅ مكمّل للمشي</span>':t==='x'?'<span class="chip wkx1">➕ إضافي بعد المشي</span>':'')(wkTag(e.id,S.draft?.day||UI.day||nextDay()))}${zChips(e.id)}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
  ${sets.length?'':dupNote(e,S.draft?.day||UI.day||nextDay())}${m.id&&m.id!=='dumbbell'&&(MSV[m.id]||m.img||S.mimg[m.id])?`<button class="mchip" data-act="minfo" data-m="${m.id}" data-ex="${e.id}">🏋️‍♀️ ${esc(m.name)} <small>· العضلات 💪</small></button>`:''}
- <p class="mline"><span>🕘 آخر مرة: <b>${lastTxt}</b></span><span>💡 المقترح: <b>${fmt(sg.w)} كجم</b>${sg.up?' <span class="chip ok">جاهزة لـ '+fmt(sg.next)+'؟</span>':''}</span></p>
+ ${vPick(e.id,cv,done)}<p class="mline"><span>🕘 آخر مرة: <b>${lastTxt}</b></span><span>💡 المقترح: <b>${fmt(sg.w)} كجم</b>${sg.up?' <span class="chip ok">جاهزة لـ '+fmt(sg.next)+'؟</span>':''}</span></p>
  <p class="tip${sg.up?' up':''}">${tip}</p>
  ${done?'':`<div class="steps">
   <div class="step"><button data-act="st" data-ex="${e.id}" data-f="w" data-d="1" aria-label="زيادة الوزن">+</button><label class="wtin"><input type="number" inputmode="decimal" step="0.5" min="0" data-wex="${e.id}" value="${c.w}" aria-label="الوزن"><small>كجم ✏️</small></label><button data-act="st" data-ex="${e.id}" data-f="w" data-d="-1" aria-label="نقص الوزن">−</button></div>
   <div class="step"><button data-act="st" data-ex="${e.id}" data-f="r" data-d="1" aria-label="زيادة التكرار">+</button><output>${ar(c.r)}<small>تكرار</small></output><button data-act="st" data-ex="${e.id}" data-f="r" data-d="-1" aria-label="نقص التكرار">−</button></div></div>
- <div class="lrow"><button class="btn pri logb" data-act="log" data-ex="${e.id}" data-base="${bid}">✅ سجّلي الجولة ${ar(sets.length+1)} من ${ar(e.s)}</button>${VAR[e.id]?`<button class="btn vbtn${UI.vop?.[e.id]?' on':''}" data-act="vtog" data-ex="${e.id}">🎯 الوضعية</button>`:''}</div>`}
- ${sets.length?`<div class="sets">${sets.map((x,k)=>`<button data-act="delset" data-i="${x.i}" title="اضغطي للحذف">${ar(k+1)}: ${fmt(x.w)} × ${ar(x.r)} ✕</button>`).join('')}</div>`:''}
- ${varBox(e.id,done)}<div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${ALTS[bid]?`<button class="btn sm" data-act="alts" data-base="${bid}">⇄ بدائل (${ar(ALTS[bid].length)})</button>`:''}${sw?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${bid}">↩ الأصلي</button>`:''}${hist(e.id).length?`<button class="btn sm" data-act="exprog" data-ex="${e.id}">📈 تقدّمي</button>`:''}</div>
+ <div class="lrow"><button class="btn pri logb" data-act="log" data-ex="${e.id}" data-base="${bid}">✅ سجّلي الجولة ${ar(sets.length+1)} من ${ar(e.s)}</button></div>`}
+ ${allSets.length?`<div class="sets">${allSets.map((x,k)=>`<button data-act="delset" data-i="${x.i}" title="اضغطي للحذف">${ar(k+1)}: ${fmt(x.w)} × ${ar(x.r)}${cv!=null&&x.v?` <small>(${esc(vOpts(e.id)[x.v][0])})</small>`:''} ✕</button>`).join('')}</div>`:''}
+ <div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${ALTS[bid]?`<button class="btn sm" data-act="alts" data-base="${bid}">⇄ بدائل (${ar(ALTS[bid].length)})</button>`:''}${sw?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${bid}">↩ الأصلي</button>`:''}${hist(e.id).length?`<button class="btn sm" data-act="exprog" data-ex="${e.id}">📈 تقدّمي</button>`:''}</div>
  </article>`}
 
-function saveDraft(){const d=S.draft,s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r})=>({ex,w,r}))};S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.lastSaved=d.day;S.draft=null;UI.cur={};UI.rest=null;paintRest();return s}
+function saveDraft(){const d=S.draft,s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r,v})=>({ex,w,r,...(v?{v}:{})}))};S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.lastSaved=d.day;S.draft=null;UI.cur={};UI.rest=null;paintRest();return s}
 /* تمارين سويتيها اليوم في يوم ثاني (لما تجمعين يومين) */
 function doneElsewhere(day){const k=dkey(),L=[];S.sessions.filter(x=>dkey(new Date(x.date))===k&&x.day!==day).forEach(x=>x.sets.forEach(st=>L.push({...st,day:x.day})));if(S.draft&&S.draft.day!==day)S.draft.sets.forEach(st=>L.push({...st,day:S.draft.day}));return L}
 const WKZ=['gl','gm','h'];
@@ -1700,9 +1707,10 @@ const A={
  wst(){UI.wup=1;UI.wupDay=null;render();scrollTo(0,0)},
  wsd(b){UI.wupDay=b.dataset.day;render()},
  vtog(b){const k=b.dataset.ex;UI.vop=UI.vop||{};UI.vop[k]=!UI.vop[k];render()},
+ vsel(b){const id=b.dataset.ex;UI.vs=UI.vs||{};UI.vs[id]=+b.dataset.v;delete UI.cur[id];render()},
  pick(b){UI.wup=0;const d=b.dataset.day;if(S.draft&&S.draft.sets.length&&S.draft.day!==d){ask(`عندك جولات مسجّلة في ${DS[S.draft.day]}. نحفظها وننتقل لـ ${DS[d]}؟ (تقدرين تجمعين يومين بنفس اليوم 💪)`,'احفظي وانتقلي',()=>{saveDraft();UI.day=d;save();render();toast(`انحفظ ${DS[S.lastSaved]} ✓ يلا ${DS[d]} 💪`)});return}S.draft=null;UI.day=d;save();render()},
  st(b){const e=exOf(b.dataset.ex),c=UI.cur[b.dataset.ex],d=+b.dataset.d;if(b.dataset.f==='w')c.w=Math.max(0,Math.round((c.w+d*stepOf(e))*10)/10);else c.r=Math.max(1,Math.min(50,c.r+d));render()},
- log(b){setTimeout(()=>cheer('💪'),60);const id=b.dataset.ex,base=b.dataset.base,e=exOf(id,base),c=UI.cur[id],dr=ensureDraft();dr.sets.push({ex:id,base,w:c.w,r:c.r});S.gymDays[dkey()]=true;save();
+ log(b){setTimeout(()=>cheer('💪'),60);const id=b.dataset.ex,base=b.dataset.base,e=exOf(id,base),c=UI.cur[id],dr=ensureDraft();dr.sets.push({ex:id,base,w:c.w,r:c.r,...(curV(id)?{v:curV(id)}:{})});S.gymDays[dkey()]=true;save();
   const n=dr.sets.filter(x=>x.base===base).length;if(n<e.s){ac();startRest(e.rest,e.n)}else{UI.rest=null;paintRest();toast(`برافو ${NM()}! خلّصتي `+e.n+' 🎉💪')}render()},
  delset(b){ask('تحذفين هالجولة؟','احذفي',()=>{S.draft.sets.splice(+b.dataset.i,1);save();render()})},
  clsch(b){const v=b.dataset.v;S.settings.clsChoice=S.settings.clsChoice||{};S.settings.clsChoice[dkey()]=v;if(S.settings.forceEx)delete S.settings.forceEx[dkey()];if(v==='class'){if(S.draft?.sets?.length){toast('عندك جولات مسجّلة اليوم، كمّلي تمرينك 💪');return}UI.day=null}save();render();scrollTo({top:0,behavior:'smooth'});toast(v==='class'?'تمام، الكلاس تمرينك اليوم 🧘‍♀️💜':'يلا نتمرن برضو 💪')},
