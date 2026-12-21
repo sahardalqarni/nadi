@@ -461,6 +461,7 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .wkd{display:flex;gap:8px;align-items:flex-end;margin-top:6px}.wkd label{flex:1;display:grid;gap:3px;font-size:12.5px;color:var(--mute)}.wkd .inp{padding:7px 10px;min-height:0;font-size:14px}.wkd .btn{min-height:40px}
 .wkh{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wkh span{background:#DDF5E8;color:#1E7A4E;border-radius:20px;padding:3px 4px 3px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}.wkh button{border:0;background:none;color:#1E7A4E;cursor:pointer;font-size:12px;padding:0 4px}
 .fm{font-size:12.5px;color:var(--pri);font-weight:600;margin:4px 0 0}
+.dupn{font-size:12.5px;background:#FFF6DC;color:#7A5608;border-radius:12px;padding:6px 10px;margin:8px 0 0;line-height:1.5}.dupn.ok{background:#DDF5E8;color:#1E7A4E}
 </style>
 </head>
 <body>
@@ -963,7 +964,7 @@ function exCard(bid,ix=0){
   :`🎯 ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
  return `<article class="card ex${done?' done':''}">
  <div class="exh"><span class="thm" style="--tb:${THC[ix%6][0]};--tc:${THC[ix%6][1]}">${MUE(m.mu)}</span><div class="grow"><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${ROLE[bid]?`<span class="chip ${ROLN[ROLE[bid]][1]}">${ar(ix+1)}. ${ROLN[ROLE[bid]][0]}</span>`:''}${sw?`<span class="chip warn">${!S.draft?.swaps?.[bid]&&rotId(bid)===sw?'🔄 تنويع الأسبوعين':'⇄ بديل'}</span>`:''}${zChips(e.id)}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
- ${m.id&&m.id!=='dumbbell'&&(MSV[m.id]||m.img||S.mimg[m.id])?`<button class="mchip" data-act="minfo" data-m="${m.id}" data-ex="${e.id}">🏋️‍♀️ ${esc(m.name)} <small>· العضلات 💪</small></button>`:''}
+ ${sets.length?'':dupNote(e,S.draft?.day||UI.day||nextDay())}${m.id&&m.id!=='dumbbell'&&(MSV[m.id]||m.img||S.mimg[m.id])?`<button class="mchip" data-act="minfo" data-m="${m.id}" data-ex="${e.id}">🏋️‍♀️ ${esc(m.name)} <small>· العضلات 💪</small></button>`:''}
  <p class="mline"><span>🕘 آخر مرة: <b>${lastTxt}</b></span><span>💡 المقترح: <b>${fmt(sg.w)} كجم</b>${sg.up?' <span class="chip ok">جاهزة لـ '+fmt(sg.next)+'؟</span>':''}</span></p>
  <p class="tip${sg.up?' up':''}">${tip}</p>
  ${done?'':`<div class="steps">
@@ -974,6 +975,13 @@ function exCard(bid,ix=0){
  ${varBox(e.id,done)}<div class="acts"><a class="btn sm" href="${esc(e.video||yt(e.q))}" target="_blank" rel="noopener">▶ فيديو</a>${ALTS[bid]?`<button class="btn sm" data-act="alts" data-base="${bid}">⇄ بدائل (${ar(ALTS[bid].length)})</button>`:''}${sw?`<button class="btn sm" data-act="swap" data-base="${bid}" data-to="${bid}">↩ الأصلي</button>`:''}${hist(e.id).length?`<button class="btn sm" data-act="exprog" data-ex="${e.id}">📈 تقدّمي</button>`:''}</div>
  </article>`}
 
+function saveDraft(){const d=S.draft,s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r})=>({ex,w,r}))};S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.lastSaved=d.day;S.draft=null;UI.cur={};UI.rest=null;paintRest();return s}
+/* تمارين سويتيها اليوم في يوم ثاني (لما تجمعين يومين) */
+function doneElsewhere(day){const k=dkey(),L=[];S.sessions.filter(x=>dkey(new Date(x.date))===k&&x.day!==day).forEach(x=>x.sets.forEach(st=>L.push({...st,day:x.day})));if(S.draft&&S.draft.day!==day)S.draft.sets.forEach(st=>L.push({...st,day:S.draft.day}));return L}
+function dupNote(e,day){const L=doneElsewhere(day);if(!L.length)return'';const same=L.filter(x=>x.ex===e.id);
+ if(same.length)return `<p class="dupn ok">✓ سويتيه اليوم في <b>${DS[same[0].day]}</b>: ${ar(same.length)} ${same.length===1?'جولة':'جولات'} · ${fmt(Math.max(...same.map(x=>x.w)))} كجم. ما يحتاج ترجعين له 💚</p>`;
+ const z=ezOf(e.id)[0];if(!z)return'';const hit=L.find(x=>x.ex!==e.id&&ezOf(x.ex).includes(z));
+ return hit?`<p class="dupn">💡 اشتغلتي اليوم على <b>${ZN[z]}</b> في «${esc(exOf(hit.ex).n)}» (${DS[hit.day]}). لو حاسة بتعب تخطيه أو خففي الوزن 🌿</p>`:''}
 function ensureDraft(){const day=S.draft?.day||UI.day||nextDay();if(!S.draft)S.draft={day,start:Date.now(),sets:[],swaps:{}};return S.draft}
 
 /* ---------- مؤقت الراحة بين الجولات ---------- */
@@ -1656,7 +1664,7 @@ const A={
  wst(){UI.wup=1;UI.wupDay=null;render();scrollTo(0,0)},
  wsd(b){UI.wupDay=b.dataset.day;render()},
  vtog(b){const k=b.dataset.ex;UI.vop=UI.vop||{};UI.vop[k]=!UI.vop[k];render()},
- pick(b){UI.wup=0;const d=b.dataset.day;if(S.draft&&S.draft.sets.length&&S.draft.day!==d){ask('عندك جولات مسجّلة لليوم. تبين تحذفينها وتبدلين اليوم؟','احذفي وبدّلي',()=>{S.draft=null;UI.day=d;save();render()});return}S.draft=null;UI.day=d;save();render()},
+ pick(b){UI.wup=0;const d=b.dataset.day;if(S.draft&&S.draft.sets.length&&S.draft.day!==d){ask(`عندك جولات مسجّلة في ${DS[S.draft.day]}. نحفظها وننتقل لـ ${DS[d]}؟ (تقدرين تجمعين يومين بنفس اليوم 💪)`,'احفظي وانتقلي',()=>{saveDraft();UI.day=d;save();render();toast(`انحفظ ${DS[S.lastSaved]} ✓ يلا ${DS[d]} 💪`)});return}S.draft=null;UI.day=d;save();render()},
  st(b){const e=exOf(b.dataset.ex),c=UI.cur[b.dataset.ex],d=+b.dataset.d;if(b.dataset.f==='w')c.w=Math.max(0,Math.round((c.w+d*stepOf(e))*10)/10);else c.r=Math.max(1,Math.min(50,c.r+d));render()},
  log(b){setTimeout(()=>cheer('💪'),60);const id=b.dataset.ex,base=b.dataset.base,e=exOf(id,base),c=UI.cur[id],dr=ensureDraft();dr.sets.push({ex:id,base,w:c.w,r:c.r});S.gymDays[dkey()]=true;save();
   const n=dr.sets.filter(x=>x.base===base).length;if(n<e.s){ac();startRest(e.rest,e.n)}else{UI.rest=null;paintRest();toast(`برافو ${NM()}! خلّصتي `+e.n+' 🎉💪')}render()},
@@ -1684,8 +1692,7 @@ const A={
 
  totimer(b){const e=exOf(b.dataset.ex,b.dataset.base),st=S.settings;st.reps=e.r[1];st.sets=e.s;st.rest=Math.min(120,Math.max(60,e.rest));st.from=e.n+(e.en?' · '+e.en:'');save();location.hash='timer'},
  finish(){const d=S.draft;if(!d||!d.sets.length){toast('سجّلي جولة وحدة على الأقل');return}
-  const s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r})=>({ex,w,r}))};
-  S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.draft=null;UI.day=null;UI.cur={};UI.rest=null;paintRest();save();render();toast(`انحفظ تمرين ${DS[s.day]} 💪 ${ar(s.sets.length)} جولة 🎉`);cheer('🏋️‍♀️')},
+  const s=saveDraft();UI.day=null;save();render();toast(`انحفظ تمرين ${DS[s.day]} 💪 ${ar(s.sets.length)} جولة 🎉`);cheer('🏋️‍♀️')},
  dropdraft(){ask('تلغين تمرين اليوم وتحذفين الجولات المسجّلة؟','ألغي',()=>{S.draft=null;UI.cur={};save();render()})},
  restskip(){UI.rest=null;clearInterval(restIv);paintRest()},
  hrsave(b){const dv=$('#hD').value,o={label:$('#hL').value.trim(),date:new Date(dv||Date.now()).toISOString(),avg:toNum($('#hA').value),max:toNum($('#hM').value),kcal:toNum($('#hK').value)};
