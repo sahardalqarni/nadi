@@ -1685,7 +1685,7 @@ const A={
  totimer(b){const e=exOf(b.dataset.ex,b.dataset.base),st=S.settings;st.reps=e.r[1];st.sets=e.s;st.rest=Math.min(120,Math.max(60,e.rest));st.from=e.n+(e.en?' · '+e.en:'');save();location.hash='timer'},
  finish(){const d=S.draft;if(!d||!d.sets.length){toast('سجّلي جولة وحدة على الأقل');return}
   const s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r})=>({ex,w,r}))};
-  S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.draft=null;UI.day=null;UI.cur={};UI.rest=null;paintRest();save();render();hrForm(null,{sid:s.id,label:'تمرين '+DS[s.day],date:s.date})},
+  S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.draft=null;UI.day=null;UI.cur={};UI.rest=null;paintRest();save();render();toast(`انحفظ تمرين ${DS[s.day]} 💪 ${ar(s.sets.length)} جولة 🎉`);cheer('🏋️‍♀️')},
  dropdraft(){ask('تلغين تمرين اليوم وتحذفين الجولات المسجّلة؟','ألغي',()=>{S.draft=null;UI.cur={};save();render()})},
  restskip(){UI.rest=null;clearInterval(restIv);paintRest()},
  hrsave(b){const dv=$('#hD').value,o={label:$('#hL').value.trim(),date:new Date(dv||Date.now()).toISOString(),avg:toNum($('#hA').value),max:toNum($('#hM').value),kcal:toNum($('#hK').value)};
