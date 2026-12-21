@@ -463,6 +463,8 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .fm{font-size:12.5px;color:var(--pri);font-weight:600;margin:4px 0 0}
 .dupn{font-size:12.5px;background:#FFF6DC;color:#7A5608;border-radius:12px;padding:6px 10px;margin:8px 0 0;line-height:1.5}.dupn.ok{background:#DDF5E8;color:#1E7A4E}
 .wkmu{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px;color:var(--mute);margin:6px 0 4px}.wkmu span{background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);border-radius:20px;padding:2px 9px;font-weight:600;font-size:12px}.dupn.wkn{background:#EEF6FF;color:#2A5C8A}
+.wkn2{background:linear-gradient(170deg,#EEF6FF,#F4EFFF);border:1px solid #DCE8FA}.wkn2 h3{font-size:16px;margin:0}.wkg{border-radius:14px;padding:8px 10px;margin-top:6px;display:grid;gap:2px}.wkg b{font-size:13.5px}.wkg small{font-size:11.5px;opacity:.85}.wkg span{font-size:12.5px;font-weight:600}.wkg.c{background:#DDF5E8;color:#1E7A4E}.wkg.x{background:#fff;color:#5B4BB0}
+.chip.wkc1{background:#DDF5E8;color:#1E7A4E}.chip.wkx1{background:#EEEAFB;color:#5B4BB0}
 </style>
 </head>
 <body>
@@ -964,7 +966,7 @@ function exCard(bid,ix=0){
   :sg.once?'⭐️ كمّلتيها مرة. لو كمّلتيها اليوم بعد، المرة الجاية نزيد الوزن.'
   :`🎯 ثبّتي الوزن لين توصلين ${ar(e.r[1])} تكرار في كل الجولات.`;
  return `<article class="card ex${done?' done':''}">
- <div class="exh"><span class="thm" style="--tb:${THC[ix%6][0]};--tc:${THC[ix%6][1]}">${MUE(m.mu)}</span><div class="grow"><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${ROLE[bid]?`<span class="chip ${ROLN[ROLE[bid]][1]}">${ar(ix+1)}. ${ROLN[ROLE[bid]][0]}</span>`:''}${sw?`<span class="chip warn">${!S.draft?.swaps?.[bid]&&rotId(bid)===sw?'🔄 تنويع الأسبوعين':'⇄ بديل'}</span>`:''}${zChips(e.id)}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
+ <div class="exh"><span class="thm" style="--tb:${THC[ix%6][0]};--tc:${THC[ix%6][1]}">${MUE(m.mu)}</span><div class="grow"><h3>${esc(e.n)}</h3>${e.en?`<p class="en">${esc(e.en)}</p>`:''}<p class="mute">${esc(m.name)} · ${ar(e.s)} جولات × ${ar(e.r[0])}–${ar(e.r[1])} · راحة ${ar(e.rest)} ث</p>${ROLE[bid]?`<span class="chip ${ROLN[ROLE[bid]][1]}">${ar(ix+1)}. ${ROLN[ROLE[bid]][0]}</span>`:''}${sw?`<span class="chip warn">${!S.draft?.swaps?.[bid]&&rotId(bid)===sw?'🔄 تنويع الأسبوعين':'⇄ بديل'}</span>`:''}${(t=>t==='c'?'<span class="chip wkc1">✅ مكمّل للمشي</span>':t==='x'?'<span class="chip wkx1">➕ إضافي بعد المشي</span>':'')(wkTag(e.id,S.draft?.day||UI.day||nextDay()))}${zChips(e.id)}</div>${done?'<span class="chip ok">✓ تم</span>':`<span class="chip">${ar(sets.length)}/${ar(e.s)}</span>`}</div>
  ${sets.length?'':dupNote(e,S.draft?.day||UI.day||nextDay())}${m.id&&m.id!=='dumbbell'&&(MSV[m.id]||m.img||S.mimg[m.id])?`<button class="mchip" data-act="minfo" data-m="${m.id}" data-ex="${e.id}">🏋️‍♀️ ${esc(m.name)} <small>· العضلات 💪</small></button>`:''}
  <p class="mline"><span>🕘 آخر مرة: <b>${lastTxt}</b></span><span>💡 المقترح: <b>${fmt(sg.w)} كجم</b>${sg.up?' <span class="chip ok">جاهزة لـ '+fmt(sg.next)+'؟</span>':''}</span></p>
  <p class="tip${sg.up?' up':''}">${tip}</p>
@@ -979,8 +981,12 @@ function exCard(bid,ix=0){
 function saveDraft(){const d=S.draft,s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r})=>({ex,w,r}))};S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.lastSaved=d.day;S.draft=null;UI.cur={};UI.rest=null;paintRest();return s}
 /* تمارين سويتيها اليوم في يوم ثاني (لما تجمعين يومين) */
 function doneElsewhere(day){const k=dkey(),L=[];S.sessions.filter(x=>dkey(new Date(x.date))===k&&x.day!==day).forEach(x=>x.sets.forEach(st=>L.push({...st,day:x.day})));if(S.draft&&S.draft.day!==day)S.draft.sets.forEach(st=>L.push({...st,day:S.draft.day}));return L}
-const WKZ=['gl','gm','gu','h','q'];
-function wkNote(day){const w=wkToday();if(!w.length)return'';const zs=[...new Set(dayEx(day).map(b=>ezOf(effId(b))[0]).filter(z=>WKZ.includes(z)))];if(!zs.length)return'';const m=w.reduce((a,x)=>a+x.mins,0);return `<p class="dupn wkn">🚶‍♀️ مشيتي اليوم ${ar(m)} دقيقة على السير المائل، وهو شغّل <b>${zs.map(z=>ZN[z]).join('، ')}</b> والسمانة. عادي تكملين تمرينك، بس لو حسيتي رجولك تعبانة خففي الأوزان شوي 🌿</p>`}
+const WKZ=['gl','gm','h'];
+function wkTag(id,day){if(!wkToday().length)return'';const zs=dayEx(day).map(b=>ezOf(effId(b))[0]);if(!zs.some(z=>WKZ.includes(z)))return'';const z=ezOf(id)[0];if(!z)return'';return WKZ.includes(z)?'x':'c'}
+function wkNote(day){const w=wkToday();if(!w.length)return'';const ex=dayEx(day).map(effId),zs=[...new Set(ex.map(id=>ezOf(id)[0]).filter(z=>WKZ.includes(z)))];if(!zs.length)return'';const m=w.reduce((a,x)=>a+x.mins,0),C=ex.filter(id=>wkTag(id,day)==='c'),X=ex.filter(id=>wkTag(id,day)==='x');
+ return `<section class="card wkn2"><h3>🚶‍♀️ مشيتي اليوم ${ar(m)} دقيقة</h3><p class="mute" style="font-size:12.5px;margin:2px 0 8px">المشي المائل شغّل <b>الأرداف وخلفية الفخذ والسمانة</b>، فرتبت لك تمارين اليوم:</p>
+ ${C.length?`<div class="wkg c"><b>✅ مكمّلة للمشي</b><small>عضلات ما اشتغلت في المشي، لا تفوتينها 💪</small><span>${C.map(id=>esc(exOf(id).n)).join(' · ')}</span></div>`:''}
+ ${X.length?`<div class="wkg x"><b>➕ إضافية</b><small>نفس عضلات المشي. سويها لو مو حاسة بتعب 🌿</small><span>${X.map(id=>esc(exOf(id).n)).join(' · ')}</span></div>`:''}</section>`}
 function dupNote(e,day){const L=doneElsewhere(day),z0=ezOf(e.id)[0];if(!L.length)return'';const same=L.filter(x=>x.ex===e.id);
  if(same.length)return `<p class="dupn ok">✓ سويتيه اليوم في <b>${DS[same[0].day]}</b>: ${ar(same.length)} ${same.length===1?'جولة':'جولات'} · ${fmt(Math.max(...same.map(x=>x.w)))} كجم. ما يحتاج ترجعين له 💚</p>`;
  const z=ezOf(e.id)[0];if(!z)return'';const hit=L.find(x=>x.ex!==e.id&&ezOf(x.ex).includes(z));
