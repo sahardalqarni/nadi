@@ -462,6 +462,7 @@ button.chip{border:0;cursor:pointer;font:inherit;font-size:12.5px}
 .wkh{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wkh span{background:#DDF5E8;color:#1E7A4E;border-radius:20px;padding:3px 4px 3px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}.wkh button{border:0;background:none;color:#1E7A4E;cursor:pointer;font-size:12px;padding:0 4px}
 .fm{font-size:12.5px;color:var(--pri);font-weight:600;margin:4px 0 0}
 .dupn{font-size:12.5px;background:#FFF6DC;color:#7A5608;border-radius:12px;padding:6px 10px;margin:8px 0 0;line-height:1.5}.dupn.ok{background:#DDF5E8;color:#1E7A4E}
+.wkmu{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px;color:var(--mute);margin:6px 0 4px}.wkmu span{background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 75%,#000);border-radius:20px;padding:2px 9px;font-weight:600;font-size:12px}.dupn.wkn{background:#EEF6FF;color:#2A5C8A}
 </style>
 </head>
 <body>
@@ -946,7 +947,7 @@ function vToday(){
  const ups=cycOn()?[]:dayEx(day).map(b=>{const e=exOf(effId(b),b),sg=suggest(e);return{e,sg}}).filter(x=>x.sg.up&&!(UI.cur[x.e.id]?.w>=x.sg.next));
  h+=pageHead('curl',`تمرين اليوم 💪`,`${esc(DAYS[day].n)}${ups.length?`<span class="dare">🔥 ${NM()}! <b>${esc(ups[0].e.n)}</b> صار خفيف عليك… تتحدين نفسك بـ <b>${fmt(ups[0].sg.next)} كجم</b>؟<button class="btn sm go" data-act="tryup" data-ex="${ups[0].e.id}" data-w="${ups[0].sg.next}" data-r="${ups[0].e.r[0]}">يلا أجرب 💪</button>${ups.length>1?`<small>و${ups.length-1===1?' تمرين ثاني':' '+(ups.length-1)+' تمارين ثانية'} جاهزة بعد ✨</small>`:''}</span>`:''}<br><small>${ls?'آخر مرة: '+fdate(ls.date):'أول مرة تلعبين هذا اليوم 🌱'}${d?' · بدأتي '+ftime(d.start):''}</small>`,'p-lav');
  {const r=hkRhrTxt();if(r?.k==='warn'&&!(d&&d.sets.length))h+=banner('',`❤️ ساعتك تقول نبض الراحة اليوم أعلى من عادتك بـ ${ar(r.d)}. جسمك ممكن تعبان، خففي الأوزان أو خليه يوم مشي أو تمارين وظيفية 💜`,`<a class="btn sm" href="#func">🩺 تمارين وظيفية</a>`)}
- rotEnsure();h+=cycCard()+cc+musCard(day,rc)+dayEx(day).map((b,i)=>exCard(b,i)).join('');
+ rotEnsure();h+=wkNote(day)+cycCard()+cc+musCard(day,rc)+dayEx(day).map((b,i)=>exCard(b,i)).join('');
  h+=clsToday()+walkCard();
  h+=`<div class="finish"><button class="btn ok big" data-act="finish">خلّصت التمرين</button></div>`;
  if(d&&d.sets.length)h+=`<p style="text-align:center"><button class="btn ghost sm" data-act="dropdraft">إلغاء تمرين اليوم</button></p>`;
@@ -978,7 +979,9 @@ function exCard(bid,ix=0){
 function saveDraft(){const d=S.draft,s={id:uid(),date:new Date().toISOString(),day:d.day,sets:d.sets.map(({ex,w,r})=>({ex,w,r}))};S.sessions.push(s);S.settings.lastDay=d.day;S.gymDays[dkey()]=true;S.lastSaved=d.day;S.draft=null;UI.cur={};UI.rest=null;paintRest();return s}
 /* تمارين سويتيها اليوم في يوم ثاني (لما تجمعين يومين) */
 function doneElsewhere(day){const k=dkey(),L=[];S.sessions.filter(x=>dkey(new Date(x.date))===k&&x.day!==day).forEach(x=>x.sets.forEach(st=>L.push({...st,day:x.day})));if(S.draft&&S.draft.day!==day)S.draft.sets.forEach(st=>L.push({...st,day:S.draft.day}));return L}
-function dupNote(e,day){const L=doneElsewhere(day);if(!L.length)return'';const same=L.filter(x=>x.ex===e.id);
+const WKZ=['gl','gm','gu','h','q'];
+function wkNote(day){const w=wkToday();if(!w.length)return'';const zs=[...new Set(dayEx(day).map(b=>ezOf(effId(b))[0]).filter(z=>WKZ.includes(z)))];if(!zs.length)return'';const m=w.reduce((a,x)=>a+x.mins,0);return `<p class="dupn wkn">🚶‍♀️ مشيتي اليوم ${ar(m)} دقيقة على السير المائل، وهو شغّل <b>${zs.map(z=>ZN[z]).join('، ')}</b> والسمانة. عادي تكملين تمرينك، بس لو حسيتي رجولك تعبانة خففي الأوزان شوي 🌿</p>`}
+function dupNote(e,day){const L=doneElsewhere(day),z0=ezOf(e.id)[0];if(!L.length)return'';const same=L.filter(x=>x.ex===e.id);
  if(same.length)return `<p class="dupn ok">✓ سويتيه اليوم في <b>${DS[same[0].day]}</b>: ${ar(same.length)} ${same.length===1?'جولة':'جولات'} · ${fmt(Math.max(...same.map(x=>x.w)))} كجم. ما يحتاج ترجعين له 💚</p>`;
  const z=ezOf(e.id)[0];if(!z)return'';const hit=L.find(x=>x.ex!==e.id&&ezOf(x.ex).includes(z));
  return hit?`<p class="dupn">💡 اشتغلتي اليوم على <b>${ZN[z]}</b> في «${esc(exOf(hit.ex).n)}» (${DS[hit.day]}). لو حاسة بتعب تخطيه أو خففي الوزن 🌿</p>`:''}
@@ -1552,7 +1555,7 @@ function walkCard(){const wk=wkWeek(),n=wk.length,td=wkToday(),tot=WKP.length*WK
   <div class="wknow"><span class="mute">المرحلة ${p.i+1} من ${WKP.length}</span><div class="wkv"><div><small>السرعة</small><b>${sp}</b></div><div><small>الميلان</small><b>${inc}</b></div></div><b class="wkbig" id="wkbig">${mmss(p.left)}</b>${nx?`<small class="mute">بعدها: سرعة ${nx[0]} · ميلان ${nx[1]}</small>`:'<small class="mute">آخر مرحلة! 🔥</small>'}</div>
   <div class="row"><button class="btn pri grow" data-act="wkpause">${WK.paused?'▶ كمّلي':'⏸ إيقاف'}</button>${nx?'<button class="btn grow" data-act="wkskip">⏭ التالية</button>':''}<button class="btn ghost grow" data-act="wkstop">✓ خلّصت</button></div></section>`}
  const [k,tip]=wkWhen();
- return `<section class="card wkc" id="wkcard">${head}<ol class="wkl wks">${WKP.map(([sp,inc],i)=>{const on=UI.wkSel?.includes(i);return `<li class="${on?'on':''}"><span>${WKM} د</span><span>سرعة <b>${sp}</b></span><span>ميلان <b>${inc}</b></span><button class="wkck" data-act="wkst" data-i="${i}" aria-label="خلصت المرحلة">${on?'✓':''}</button></li>`}).join('')}</ol>
+ return `<section class="card wkc" id="wkcard">${head}<p class="wkmu">💪 يشتغل على: <span style="--c:#E2648F">🍑 الأرداف</span><span style="--c:#C9A227">🦵 خلفية الفخذ</span><span style="--c:#3DA5D9">🦶 السمانة</span><span style="--c:#3DBE80">أمامية الفخذ شوي</span><span style="--c:#9B7BE0">❤️ القلب والحرق</span></p><ol class="wkl wks">${WKP.map(([sp,inc],i)=>{const on=UI.wkSel?.includes(i);return `<li class="${on?'on':''}"><span>${WKM} د</span><span>سرعة <b>${sp}</b></span><span>ميلان <b>${inc}</b></span><button class="wkck" data-act="wkst" data-i="${i}" aria-label="خلصت المرحلة">${on?'✓':''}</button></li>`}).join('')}</ol>
  <p class="mute" style="font-size:12.5px;margin:4px 2px">☑️ علّمي المراحل اللي خلصتيها، ولو ما علّمتي شي تنحسب كلها</p>
  <div class="wkd"><label>📅 متى مشيتي؟<input type="date" class="inp" id="wkdt" value="${UI.wkDate||dkey()}" max="${dkey()}"></label><button class="btn pri" data-act="wklog">✓ سجّليه${UI.wkSel?.length?` (${UI.wkSel.length*WKM} د)`:''}</button></div>
  ${wk.length?`<div class="wkh">${wk.slice().sort((a,b)=>a.t-b.t).map(w=>`<span>🚶‍♀️ ${new Date(w.t).toLocaleDateString(LOC,{weekday:'long'})} · ${w.mins} د<button data-act="wkdel" data-t="${w.t}" aria-label="حذف">✕</button></span>`).join('')}</div>`:`<p class="${k==='ok'?'tip':'mute'}" style="font-size:13px">${tip}</p>`}
